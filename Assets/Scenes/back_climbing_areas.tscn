@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cu8yhs4x5l437"]
+
+[node name="BackClimbingAreas" type="Area2D"]
+collision_layer = 64
+collision_mask = 64
