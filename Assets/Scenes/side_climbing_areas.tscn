@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cqq3oyhnx7y2k"]
+
+[node name="SideClimbingAreas" type="Area2D"]
+collision_layer = 32
+collision_mask = 32
