@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=4 uid="uid://cv38kt10375vl"]
+[gd_scene load_steps=10 format=4 uid="uid://cv38kt10375vl"]
 
 [ext_resource type="Texture2D" uid="uid://mly6j82e4r8g" path="res://Assets/Sprites/Tiles/Assets_City.png" id="1_nbu75"]
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
 [ext_resource type="PackedScene" uid="uid://cqq3oyhnx7y2k" path="res://Assets/Scenes/side_climbing_areas.tscn" id="3_pb48a"]
 [ext_resource type="PackedScene" uid="uid://cu8yhs4x5l437" path="res://Assets/Scenes/back_climbing_areas.tscn" id="4_hni1o"]
+[ext_resource type="PackedScene" uid="uid://cp4kyaml10bol" path="res://Assets/Scenes/rat.tscn" id="5_hni1o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -239,3 +240,6 @@ position = Vector2(14, -24)
 zoom = Vector2(5, 5)
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
+
+[node name="Rat" parent="." instance=ExtResource("5_hni1o")]
+position = Vector2(150, -1)
