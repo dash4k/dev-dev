@@ -15,6 +15,11 @@ run/main_scene="uid://cv38kt10375vl"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
+[global_group]
+
+enemies=""
+player=""
+
 [input]
 
 move_right={

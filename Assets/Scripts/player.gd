@@ -2,53 +2,53 @@ extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-const SPEED = 100.0
+const SPEED := 100.0
 
 # Jumping variables
-var jumping = false
-var jumping_timer = false
-var double_jump = false
-var double_jump_on_cooldown = false
-const JUMP_VELOCITY = -300.0
-const DOUBLE_JUMP_VELOCITY_MULTIPLIER = 1.5
+var jumping := false
+var jumping_timer := false
+var double_jump := false
+var double_jump_on_cooldown := false
+const JUMP_VELOCITY := -300.0
+const DOUBLE_JUMP_VELOCITY_MULTIPLIER := 1.5
 @onready var jump_timer: Timer = $JumpingTimers/JumpTimer
 @onready var double_jump_timer: Timer = $JumpingTimers/DoubleJumpTimer
 @onready var double_jump_cooldown: Timer = $JumpingTimers/DoubleJumpCooldown
 
 # Falling variables
 @onready var land_timer: Timer = $JumpingTimers/LandTimer
-var in_air = false
-var landing = false
+var in_air := false
+var landing := false
 
 # Running variables
-var running = false
-const RUNNING_SPEED_MULTIPLIER = 1.8
+var running := false
+const RUNNING_SPEED_MULTIPLIER := 1.8
 
 # Crouching variables
-var crouching = false
-const CROUCH_SPEED_MULTIPLIER = 0.5
+var crouching := false
+const CROUCH_SPEED_MULTIPLIER := 0.5
 
 # Rolling variables
-var rolling = false
-var moving_left = false
-var moving_right = false
-var roll_on_cooldown = false
-const ROLL_SPEED_MULTIPLIER = 2.5
+var rolling := false
+var moving_left := false
+var moving_right := false
+var roll_on_cooldown := false
+const ROLL_SPEED_MULTIPLIER := 2.5
 @onready var roll_timer: Timer = $RollingTimers/RollTimer
 @onready var roll_duration: Timer = $RollingTimers/RollDuration
 @onready var roll_cooldown: Timer = $RollingTimers/RollCooldown
 
 # Climbing variables
-var on_ladder = false
-var side_climbing = false
-var back_climbing = false
+var on_ladder := false
+var side_climbing := false
+var back_climbing := false
 @onready var side_climb_ray_cast: RayCast2D = $SideClimbRayCast
 @onready var back_climb_ray_cast: RayCast2D = $BackClimbRayCast
 
 # Attacking variables
-var attacking = false
-var attack_1 = false
-var attack_2 = false
+var attacking := false
+var attack_1 := false
+var attack_2 := false
 @onready var sword_hitboxes: Area2D = $SwordHitboxes
 @onready var sword_hitbox_1: CollisionShape2D = $SwordHitboxes/SwordHitbox_1
 @onready var sword_hitbox_2: CollisionShape2D = $SwordHitboxes/SwordHitbox_2
@@ -58,14 +58,33 @@ var attack_2 = false
 @onready var sword_timer_1: Timer = $SwordTimers/SwordTimer_1
 @onready var sword_timer_2: Timer = $SwordTimers/SwordTimer_2
 
+# Combat variables
+var hp_max := 100
+var hp := hp_max
+var is_dead := false
+#var hurt := false
+var knockback := Vector2.ZERO
+var knockback_strength = 200.0
+var knockback_friction = 800.0
+#@onready var hurt_timer: Timer = $CombatTimers/HurtTimer
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor() and not on_ladder:
 		velocity += get_gravity() * delta
 
+	# Detections
 	_ladder_detect()
 	_attack_detect()
+	
+	if is_dead:
+		return
+	
+	if knockback.length() > 1.0:
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
+		velocity = knockback
+		move_and_slide()
+		return
 	
 	if attacking:
 		_attack()
@@ -290,6 +309,24 @@ func _end_attack() -> void:
 	sword_hitbox_5.disabled = true
 
 
+func _take_damage(damage: int, source_position: Vector2 = global_position) -> void:
+	if is_dead:
+		return
+
+	#hurt = true
+	#hurt_timer.start(0.5)
+	hp -= damage
+	
+	var direction = (global_position - source_position).normalized()
+	knockback = direction * knockback_strength
+	
+	if hp <= 0:
+		is_dead = true
+		animated_sprite.play("death")
+	else:
+		animated_sprite.play("hurt")
+
+
 func _on_land_timer_timeout() -> void:
 	landing = false
 
@@ -328,3 +365,13 @@ func _on_sword_timer_1_timeout() -> void:
 
 func _on_sword_timer_2_timeout() -> void:
 	_end_attack()
+
+
+func _on_sword_hitboxes_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemies"):
+		var damage = 10 if attack_1 else 5
+		body._take_damage(damage, global_position)
+
+
+#func _on_hurt_timer_timeout() -> void:
+	#hurt = false
