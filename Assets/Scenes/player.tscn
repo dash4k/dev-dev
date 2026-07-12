@@ -1,4 +1,4 @@
-[gd_scene load_steps=140 format=3 uid="uid://df4ig5pg28dcd"]
+[gd_scene load_steps=156 format=3 uid="uid://df4ig5pg28dcd"]
 
 [ext_resource type="Texture2D" uid="uid://coq6j412tyj0o" path="res://Assets/Sprites/Main Character/Default Skin/Idle/Player Idle 48x48.png" id="1_6cd4h"]
 [ext_resource type="Script" uid="uid://disrxw46g3hxi" path="res://Assets/Scripts/player.gd" id="1_7dd06"]
@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://bkn0mdkbotj54" path="res://Assets/Sprites/Main Character/Default Skin/Jump/player new jump 48x48.png" id="4_c3tg1"]
 [ext_resource type="Texture2D" uid="uid://bqrrs6fod5xxq" path="res://Assets/Sprites/Main Character/Default Skin/Run/player run 48x48.png" id="6_c3tg1"]
 [ext_resource type="Texture2D" uid="uid://belqua81k1p3t" path="res://Assets/Sprites/Main Character/Default Skin/Roll/Player Roll 48x48.png" id="9_vy5gb"]
+[ext_resource type="Texture2D" uid="uid://dyp02cgbio23o" path="res://Assets/Sprites/Main Character/Default Skin/Death/Player Death 64x64.png" id="10_xka8r"]
+[ext_resource type="Texture2D" uid="uid://dopw58cjin145" path="res://Assets/Sprites/Main Character/Default Skin/Hurt-Damaged/Player Hurt 48x48.png" id="11_aq5fl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kovqw"]
 atlas = ExtResource("3_yrbh7")
@@ -258,9 +260,65 @@ region = Rect2(384, 0, 48, 48)
 atlas = ExtResource("3_vy5gb")
 region = Rect2(432, 0, 48, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_beif7"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50bui"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81lqt"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmp01"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nel2e"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cc1s"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfmc8"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4lql"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3ysw"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpuse"]
+atlas = ExtResource("10_xka8r")
+region = Rect2(432, 0, 48, 48)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ggw7w"]
 atlas = ExtResource("2_w3t24")
 region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7paa"]
+atlas = ExtResource("11_aq5fl")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3rua"]
+atlas = ExtResource("11_aq5fl")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxu8m"]
+atlas = ExtResource("11_aq5fl")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r27qu"]
+atlas = ExtResource("11_aq5fl")
+region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7dd06"]
 atlas = ExtResource("1_6cd4h")
@@ -692,11 +750,63 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_beif7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50bui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81lqt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmp01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nel2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cc1s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfmc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4lql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3ysw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpuse")
+}],
+"loop": true,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ggw7w")
 }],
 "loop": true,
 "name": &"fall",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7paa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3rua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxu8m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r27qu")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -914,16 +1024,15 @@ size = Vector2(14, 33)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xka8r"]
 size = Vector2(20, 11)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_7dd06")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"attack_sword_2"
+animation = &"death"
 autoplay = "idle"
-frame = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -14)
@@ -972,6 +1081,8 @@ collide_with_bodies = false
 
 [node name="SwordHitboxes" type="Area2D" parent="."]
 position = Vector2(0, -16)
+collision_layer = 0
+collision_mask = 2
 
 [node name="SwordHitbox_1" type="CollisionShape2D" parent="SwordHitboxes"]
 position = Vector2(23.5, 2)
@@ -1006,6 +1117,10 @@ one_shot = true
 [node name="SwordTimer_2" type="Timer" parent="SwordTimers"]
 one_shot = true
 
+[node name="CombatTimers" type="Node" parent="."]
+
+[node name="HurtTimer" type="Timer" parent="CombatTimers"]
+
 [connection signal="timeout" from="JumpingTimers/LandTimer" to="." method="_on_land_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/JumpTimer" to="." method="_on_jump_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/DoubleJumpTimer" to="." method="_on_double_jump_timer_timeout"]
@@ -1013,5 +1128,7 @@ one_shot = true
 [connection signal="timeout" from="RollingTimers/RollTimer" to="." method="_on_roll_timer_timeout"]
 [connection signal="timeout" from="RollingTimers/RollDuration" to="." method="_on_roll_duration_timeout"]
 [connection signal="timeout" from="RollingTimers/RollCooldown" to="." method="_on_roll_cooldown_timeout"]
+[connection signal="body_entered" from="SwordHitboxes" to="." method="_on_sword_hitboxes_body_entered"]
 [connection signal="timeout" from="SwordTimers/SwordTimer_1" to="." method="_on_sword_timer_1_timeout"]
 [connection signal="timeout" from="SwordTimers/SwordTimer_2" to="." method="_on_sword_timer_2_timeout"]
+[connection signal="timeout" from="CombatTimers/HurtTimer" to="." method="_on_hurt_timer_timeout"]
