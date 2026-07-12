@@ -45,25 +45,40 @@ var back_climbing = false
 @onready var side_climb_ray_cast: RayCast2D = $SideClimbRayCast
 @onready var back_climb_ray_cast: RayCast2D = $BackClimbRayCast
 
+# Attacking variables
+var attacking = false
+var attack_1 = false
+var attack_2 = false
+@onready var sword_hitboxes: Area2D = $SwordHitboxes
+@onready var sword_hitbox_1: CollisionShape2D = $SwordHitboxes/SwordHitbox_1
+@onready var sword_hitbox_2: CollisionShape2D = $SwordHitboxes/SwordHitbox_2
+@onready var sword_hitbox_3: CollisionShape2D = $SwordHitboxes/SwordHitbox_3
+@onready var sword_hitbox_4: CollisionShape2D = $SwordHitboxes/SwordHitbox_4
+@onready var sword_hitbox_5: CollisionShape2D = $SwordHitboxes/SwordHitbox_5
+@onready var sword_timer_1: Timer = $SwordTimers/SwordTimer_1
+@onready var sword_timer_2: Timer = $SwordTimers/SwordTimer_2
+
 
 func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor() and not on_ladder:
+		velocity += get_gravity() * delta
+
 	_ladder_detect()
-	print("Back: ", back_climb_ray_cast.is_colliding())
-	print("Side: ",side_climb_ray_cast.is_colliding())
+	_attack_detect()
 	
-	if on_ladder:
-		_climbing(delta)
+	if attacking:
+		_attack()
 	else:
-		_movement(delta)
+		if on_ladder:
+			_climbing(delta)
+		else:
+			_movement(delta)
 	
 	move_and_slide()
 
 
 func _movement(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-		
 	# Handle in_air
 	if velocity.y > 500.0:
 		in_air = true
@@ -81,7 +96,7 @@ func _movement(delta: float) -> void:
 		double_jump_timer.start(0.7)
 		
 	# Handle run.
-	if Input.is_action_just_pressed("run"):
+	if Input.is_action_just_pressed("run") and is_on_floor():
 		running = true
 	if Input.is_action_just_released("run"):
 		running = false
@@ -143,8 +158,10 @@ func _movement(delta: float) -> void:
 	
 	if direction < 0:
 		animated_sprite.flip_h = true
+		sword_hitboxes.scale.x = -1
 	elif direction > 0:
 		animated_sprite.flip_h = false
+		sword_hitboxes.scale.x = 1
 	
 	if !landing:
 		if direction:
@@ -202,6 +219,77 @@ func _climbing(_delta: float) -> void:
 		velocity.x = 0
 
 
+func _attack_detect() -> void:
+	if not is_on_floor():
+		return
+	if attacking:
+		return
+	if Input.is_action_just_pressed("attack_1"):
+		attacking = true
+		attack_1 = true
+		sword_timer_1.start(1)
+	elif Input.is_action_just_pressed("attack_2"):
+		attacking = true
+		attack_2 = true
+		sword_timer_2.start(0.5)
+	else:
+		attacking = false
+		attack_1 = false
+		attack_2 = false
+
+
+func _attack() -> void:
+	if is_on_floor():
+		velocity.x = 0
+	if attack_1:
+		animated_sprite.play("attack_sword_1")
+		match animated_sprite.frame:
+			4, 5, 6, 8:
+				sword_hitbox_1.disabled = false
+			9, 10, 12, 13:
+				sword_hitbox_3.disabled = false
+			_:
+				sword_hitbox_1.disabled = true
+				sword_hitbox_2.disabled = true
+				sword_hitbox_3.disabled = true
+				sword_hitbox_4.disabled = true
+				sword_hitbox_5.disabled = true
+	elif attack_2:
+		animated_sprite.play("attack_sword_2")
+		match animated_sprite.frame:
+			5, 6:
+				sword_hitbox_1.disabled = false
+			3, 4:
+				sword_hitbox_2.disabled = false
+			7, 8:
+				sword_hitbox_3.disabled = false
+			10:
+				sword_hitbox_1.disabled = false
+				sword_hitbox_2.disabled = false
+				sword_hitbox_3.disabled = false
+			11, 12:
+				sword_hitbox_3.disabled = false
+				sword_hitbox_4.disabled = false
+				sword_hitbox_5.disabled = false
+			_:
+				sword_hitbox_1.disabled = true
+				sword_hitbox_2.disabled = true
+				sword_hitbox_3.disabled = true
+				sword_hitbox_4.disabled = true
+				sword_hitbox_5.disabled = true
+
+
+func _end_attack() -> void:
+	attacking = false
+	attack_1 = false
+	attack_2 = false
+	sword_hitbox_1.disabled = true
+	sword_hitbox_2.disabled = true
+	sword_hitbox_3.disabled = true
+	sword_hitbox_4.disabled = true
+	sword_hitbox_5.disabled = true
+
+
 func _on_land_timer_timeout() -> void:
 	landing = false
 
@@ -232,3 +320,11 @@ func _on_roll_cooldown_timeout() -> void:
 func _on_roll_timer_timeout() -> void:
 	moving_left = false
 	moving_right = false
+
+
+func _on_sword_timer_1_timeout() -> void:
+	_end_attack()
+
+
+func _on_sword_timer_2_timeout() -> void:
+	_end_attack()
