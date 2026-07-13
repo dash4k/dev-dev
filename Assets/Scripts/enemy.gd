@@ -83,10 +83,11 @@ func _update_state() -> void:
 	if attacking:
 		return
 
-	var dist = attack_hitboxes.global_position.distance_to(player.global_position)
-	if dist <= attack_range:
+	var dist_to_hitbox = attack_hitboxes.global_position.distance_to(player.global_position)
+	var dist_to_body = global_position.distance_to(player.global_position)
+	if dist_to_hitbox <= attack_range:
 		current_state = State.ATTACK
-	elif (dist <= detection_range and not (player.crouching and not _is_facing_player())) or alerted:
+	elif (dist_to_hitbox <= detection_range and not (player.crouching and not _is_facing_player())) or alerted or (dist_to_body <= hitbox_range and not alerted):
 		current_state = State.CHASE
 	else:
 		current_state = State.IDLE
@@ -103,7 +104,7 @@ func _run_state() -> void:
 			velocity.x = direction_x * SPEED
 			animated_sprite.play("walk")
 			animated_sprite.flip_h = direction_x < 0
-			if abs(dx) > hitbox_range:
+			if abs(dx) - hitbox_range > 2: # 2 is the min value before dead lock occurs
 				attack_hitboxes.position.x = -abs(attack_hitboxes.position.x) if direction_x < 0 else abs(attack_hitboxes.position.x)
 		State.ATTACK:
 			if not attacking:
