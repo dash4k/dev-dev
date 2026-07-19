@@ -23,20 +23,22 @@ var is_dead := false
 var player: Node2D = null
 var alerted := false
 var attacking := false
+var hurting := false
 var hitbox_range := 0.0
+var dist_to_hitbox := 0.0
+var dist_to_body := 0.0
 
-enum State { IDLE, CHASE, ATTACK }
-var current_state: State = State.IDLE
+@onready var state_machine: StateMachine = $StateMachine
 
 
 func _ready() -> void:
 	animated_sprite.play("idle")
 	player = get_tree().get_first_node_in_group("player")
 	hitbox_range = abs(global_position.x - attack_hitboxes.global_position.x)
-	print(hitbox_range)
 
 
 func _physics_process(delta: float) -> void:
+	print(state_machine.current_state)
 	if is_dead:
 		return
 
@@ -49,16 +51,21 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	_update_state()
-	_run_state()
+	_calculate_range()
+	state_machine.physics_update(delta)
 	move_and_slide()
 
 
-func _take_damage(damage: int, source_position: Vector2 = global_position) -> void:
+func _calculate_range() -> void:
+	dist_to_hitbox = attack_hitboxes.global_position.distance_to(player.global_position)
+	dist_to_body = global_position.distance_to(player.global_position)
+
+
+func take_damage(damage: int, source_position: Vector2 = global_position) -> void:
 	if is_dead:
 		return
 	
-	_alerted()
+	alert()
 	hp -= damage
 	
 	var direction = (global_position - source_position).normalized()
@@ -66,58 +73,12 @@ func _take_damage(damage: int, source_position: Vector2 = global_position) -> vo
 	
 	if hp <= 0:
 		is_dead = true
-		animated_sprite.play("death")
+		state_machine.transition_to("death")
 	else:
-		animated_sprite.play("hurt")
+		state_machine.transition_to("hurt")
 
 
-func _update_state() -> void:
-	if player == null:
-		current_state = State.IDLE
-		return
-	
-	if not player.is_on_floor():
-		current_state = State.IDLE
-		return
-
-	if attacking:
-		return
-
-	var dist_to_hitbox = attack_hitboxes.global_position.distance_to(player.global_position)
-	var dist_to_body = global_position.distance_to(player.global_position)
-	if dist_to_hitbox <= attack_range:
-		current_state = State.ATTACK
-	elif (dist_to_hitbox <= detection_range and not (player.crouching and not _is_facing_player())) or alerted or (dist_to_body <= hitbox_range and not alerted):
-		current_state = State.CHASE
-	else:
-		current_state = State.IDLE
-
-
-func _run_state() -> void:
-	match current_state:
-		State.IDLE:
-			velocity.x = 0
-			animated_sprite.play("idle")
-		State.CHASE:
-			var dx = player.global_position.x - attack_hitboxes.global_position.x
-			var direction_x = sign(dx)
-			velocity.x = direction_x * SPEED
-			animated_sprite.play("walk")
-			animated_sprite.flip_h = direction_x < 0
-			if abs(dx) - hitbox_range > 2: # 2 is the min value before dead lock occurs
-				attack_hitboxes.position.x = -abs(attack_hitboxes.position.x) if direction_x < 0 else abs(attack_hitboxes.position.x)
-		State.ATTACK:
-			if not attacking:
-				if not _is_facing_player():
-					animated_sprite.flip_h = !animated_sprite.flip_h
-				attacking = true
-				velocity.x = 0
-				animated_sprite.play("attack")
-				attack_timer.start(1)
-				_alerted()
-
-
-func _is_facing_player() -> bool:
+func is_facing_player() -> bool:
 	if player == null:
 		return false
 	var direction_to_player = sign(player.global_position.x - global_position.x)
@@ -125,7 +86,7 @@ func _is_facing_player() -> bool:
 	return direction_to_player == facing_direction
 
 
-func _alerted() -> void:
+func alert() -> void:
 	alerted = true
 	alerted_timer.start(1.5)
 
@@ -134,7 +95,7 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	if animated_sprite.animation == "death":
 		queue_free()
 	elif animated_sprite.animation == "hurt":
-		animated_sprite.play("idle")
+		hurting = false
 	elif animated_sprite.animation == "attack":
 		attacking = false
 		main_attack_hitbox.disabled = true
@@ -148,9 +109,10 @@ func _on_attack_timer_timeout() -> void:
 	attacking = false
 	main_attack_hitbox.disabled = true
 
+
 func _on_attack_hitboxes_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		body._take_damage(5, global_position)
+		body.take_damage(5, global_position)
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
