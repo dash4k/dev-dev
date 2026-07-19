@@ -1,0 +1,29 @@
+extends State
+
+## Player rolling state: "move_left" or "move_right" input is pressed twice in a short duration
+var initial_direction := 0.0
+
+
+func enter(_msg: Dictionary = {}) -> void:
+	initial_direction = _msg.get("direction", 0.0)
+	character.animated_sprite.play("roll")
+	character.change_direction(initial_direction)
+	character.velocity.x = initial_direction * character.SPEED * character.ROLLING_SPEED_MULTIPLIER
+	character.trigger_rolling()
+
+
+func physics_update(_delta: float) -> void:
+	if character.rolling:
+		character.velocity.x = move_toward(character.velocity.x, 0, character.ROLLING_SPEED_MULTIPLIER * _delta)
+	else:
+		var direction := Input.get_axis("move_left", "move_right")
+
+		if direction == 0 :
+			state_machine.transition_to("idle")
+			return
+
+		if Input.is_action_pressed("run"):
+			state_machine.transition_to("run", {"direction": direction})
+		else:
+			state_machine.transition_to("walk", {"direction": direction})
+		return

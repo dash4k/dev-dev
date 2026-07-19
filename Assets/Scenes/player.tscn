@@ -1,4 +1,4 @@
-[gd_scene load_steps=156 format=3 uid="uid://df4ig5pg28dcd"]
+[gd_scene load_steps=171 format=3 uid="uid://df4ig5pg28dcd"]
 
 [ext_resource type="Texture2D" uid="uid://coq6j412tyj0o" path="res://Assets/Sprites/Main Character/Default Skin/Idle/Player Idle 48x48.png" id="1_6cd4h"]
 [ext_resource type="Script" uid="uid://disrxw46g3hxi" path="res://Assets/Scripts/player.gd" id="1_7dd06"]
@@ -15,10 +15,24 @@
 [ext_resource type="Texture2D" uid="uid://dojv15v0ud4i4" path="res://Assets/Sprites/Main Character/Default Skin/Crouch-Walk/player crouch-walk 48x48.png" id="3_vy5gb"]
 [ext_resource type="Texture2D" uid="uid://cygv7udchi8rr" path="res://Assets/Sprites/Main Character/Default Skin/Sword Stab/Player Sword Stab 96x48.png" id="3_yrbh7"]
 [ext_resource type="Texture2D" uid="uid://bkn0mdkbotj54" path="res://Assets/Sprites/Main Character/Default Skin/Jump/player new jump 48x48.png" id="4_c3tg1"]
+[ext_resource type="Script" uid="uid://dn4jnnsudaipa" path="res://Assets/Scripts/state_machine/player/playerRunState.gd" id="5_eprmk"]
 [ext_resource type="Texture2D" uid="uid://bqrrs6fod5xxq" path="res://Assets/Sprites/Main Character/Default Skin/Run/player run 48x48.png" id="6_c3tg1"]
+[ext_resource type="Script" uid="uid://b883lh1ilawow" path="res://Assets/Scripts/state_machine/player/playerJumpState.gd" id="6_ytees"]
+[ext_resource type="Script" uid="uid://msri4bj3eduq" path="res://Assets/Scripts/state_machine/player/playerFallState.gd" id="7_nqho8"]
+[ext_resource type="Script" uid="uid://kt70liirj0rk" path="res://Assets/Scripts/state_machine/player/playerDoubleJumpState.gd" id="8_5lpyi"]
+[ext_resource type="Script" uid="uid://qov18tt8x5vj" path="res://Assets/Scripts/state_machine/player/playerRollState.gd" id="9_fupf5"]
 [ext_resource type="Texture2D" uid="uid://belqua81k1p3t" path="res://Assets/Sprites/Main Character/Default Skin/Roll/Player Roll 48x48.png" id="9_vy5gb"]
+[ext_resource type="Script" uid="uid://ddlr2thjt86ik" path="res://Assets/Scripts/state_machine/player/playerAttack1State.gd" id="10_d6hru"]
 [ext_resource type="Texture2D" uid="uid://dyp02cgbio23o" path="res://Assets/Sprites/Main Character/Default Skin/Death/Player Death 64x64.png" id="10_xka8r"]
 [ext_resource type="Texture2D" uid="uid://dopw58cjin145" path="res://Assets/Sprites/Main Character/Default Skin/Hurt-Damaged/Player Hurt 48x48.png" id="11_aq5fl"]
+[ext_resource type="Script" uid="uid://f65d0ja2ruw5" path="res://Assets/Scripts/state_machine/player/playerAttack2State.gd" id="11_ggw7w"]
+[ext_resource type="Script" uid="uid://d26nk3pqtdqtj" path="res://Assets/Scripts/state_machine/player/playerCrouchIdleState.gd" id="12_35grl"]
+[ext_resource type="Script" uid="uid://cemfi2sgxn4j8" path="res://Assets/Scripts/state_machine/player/playerCrouchWalkState.gd" id="13_c8jh0"]
+[ext_resource type="Script" uid="uid://co06chrq2b0pt" path="res://Assets/Scripts/state_machine/player/playerClimbState.gd" id="14_5jjye"]
+[ext_resource type="Script" uid="uid://b17fmvx7w00qh" path="res://Assets/Scripts/state_machine/player/playerLandState.gd" id="15_b5624"]
+[ext_resource type="Script" uid="uid://cum141y4brui3" path="res://Assets/Scripts/state_machine/stateMachine.gd" id="20_dsi02"]
+[ext_resource type="Script" uid="uid://b7l05rb7dbknb" path="res://Assets/Scripts/state_machine/player/playerIdleState.gd" id="21_eprmk"]
+[ext_resource type="Script" uid="uid://coi4u8c8euuhb" path="res://Assets/Scripts/state_machine/player/playerWalkState.gd" id="22_ytees"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kovqw"]
 atlas = ExtResource("3_yrbh7")
@@ -917,9 +931,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d6hru")
 }],
-"loop": true,
+"loop": false,
 "name": &"land",
-"speed": 8.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1009,6 +1023,9 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o8kuu"]
 radius = 6.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jjye"]
+size = Vector2(4, 6)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahyfq"]
 size = Vector2(35, 5)
 
@@ -1028,10 +1045,53 @@ size = Vector2(20, 11)
 collision_layer = 2
 script = ExtResource("1_7dd06")
 
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("20_dsi02")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("21_eprmk")
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("22_ytees")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("5_eprmk")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("6_ytees")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("7_nqho8")
+
+[node name="DoubleJump" type="Node" parent="StateMachine"]
+script = ExtResource("8_5lpyi")
+
+[node name="Roll" type="Node" parent="StateMachine"]
+script = ExtResource("9_fupf5")
+
+[node name="Attack1" type="Node" parent="StateMachine"]
+script = ExtResource("10_d6hru")
+
+[node name="Attack2" type="Node" parent="StateMachine"]
+script = ExtResource("11_ggw7w")
+
+[node name="CrouchIdle" type="Node" parent="StateMachine"]
+script = ExtResource("12_35grl")
+
+[node name="CrouchWalk" type="Node" parent="StateMachine"]
+script = ExtResource("13_c8jh0")
+
+[node name="Climb" type="Node" parent="StateMachine"]
+script = ExtResource("14_5jjye")
+
+[node name="Land" type="Node" parent="StateMachine"]
+script = ExtResource("15_b5624")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"death"
+animation = &"hurt"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -1063,21 +1123,13 @@ one_shot = true
 [node name="RollCooldown" type="Timer" parent="RollingTimers"]
 one_shot = true
 
-[node name="SideClimbRayCast" type="RayCast2D" parent="."]
-position = Vector2(0, -20)
-target_position = Vector2(0, 5.5)
+[node name="LadderDetector" type="Area2D" parent="."]
+collision_layer = 32
 collision_mask = 32
-hit_from_inside = true
-collide_with_areas = true
-collide_with_bodies = false
 
-[node name="BackClimbRayCast" type="RayCast2D" parent="."]
-position = Vector2(0, -20)
-target_position = Vector2(0, 5.5)
-collision_mask = 64
-hit_from_inside = true
-collide_with_areas = true
-collide_with_bodies = false
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderDetector"]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_5jjye")
 
 [node name="SwordHitboxes" type="Area2D" parent="."]
 position = Vector2(0, -16)
@@ -1109,18 +1161,7 @@ position = Vector2(3, 9.5)
 shape = SubResource("RectangleShape2D_xka8r")
 disabled = true
 
-[node name="SwordTimers" type="Node" parent="."]
-
-[node name="SwordTimer_1" type="Timer" parent="SwordTimers"]
-one_shot = true
-
-[node name="SwordTimer_2" type="Timer" parent="SwordTimers"]
-one_shot = true
-
-[node name="CombatTimers" type="Node" parent="."]
-
-[node name="HurtTimer" type="Timer" parent="CombatTimers"]
-
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="JumpingTimers/LandTimer" to="." method="_on_land_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/JumpTimer" to="." method="_on_jump_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/DoubleJumpTimer" to="." method="_on_double_jump_timer_timeout"]
@@ -1128,7 +1169,6 @@ one_shot = true
 [connection signal="timeout" from="RollingTimers/RollTimer" to="." method="_on_roll_timer_timeout"]
 [connection signal="timeout" from="RollingTimers/RollDuration" to="." method="_on_roll_duration_timeout"]
 [connection signal="timeout" from="RollingTimers/RollCooldown" to="." method="_on_roll_cooldown_timeout"]
+[connection signal="area_entered" from="LadderDetector" to="." method="_on_ladder_detector_area_entered"]
+[connection signal="area_exited" from="LadderDetector" to="." method="_on_ladder_detector_area_exited"]
 [connection signal="body_entered" from="SwordHitboxes" to="." method="_on_sword_hitboxes_body_entered"]
-[connection signal="timeout" from="SwordTimers/SwordTimer_1" to="." method="_on_sword_timer_1_timeout"]
-[connection signal="timeout" from="SwordTimers/SwordTimer_2" to="." method="_on_sword_timer_2_timeout"]
-[connection signal="timeout" from="CombatTimers/HurtTimer" to="." method="_on_hurt_timer_timeout"]

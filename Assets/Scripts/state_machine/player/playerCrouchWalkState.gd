@@ -1,0 +1,36 @@
+extends State
+
+## Player is crouch walking: "move_left" or "move_right" input is pressed while "crouch" is being pressed at the same time
+
+
+func enter(_msg: Dictionary = {}) -> void:
+	character.animated_sprite.play("crouch_walk")
+
+
+func physics_update(_delta: float) -> void:
+	if Input.is_action_just_pressed("jump"):
+		state_machine.transition_to("jump", {"speed_multiplier": character.CROUCHING_SPEED_MULTIPLIER})
+		return
+
+	if Input.is_action_just_pressed("attack_1"):
+		state_machine.transition_to("attack1")
+		return
+	if Input.is_action_just_pressed("attack_2"):
+		state_machine.transition_to("attack2")
+		return
+
+	var direction := Input.get_axis("move_left", "move_right")
+	character.change_direction(direction)
+
+	if direction == 0:
+		if Input.is_action_pressed("crouch"):
+			state_machine.transition_to("crouchidle")
+			return
+		state_machine.transition_to("idle")
+		return
+
+	if not Input.is_action_pressed("crouch"):
+		state_machine.transition_to("walk")
+		return
+
+	character.velocity.x = direction * character.SPEED * character.CROUCHING_SPEED_MULTIPLIER
