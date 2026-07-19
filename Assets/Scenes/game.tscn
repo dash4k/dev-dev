@@ -1,10 +1,9 @@
-[gd_scene load_steps=10 format=4 uid="uid://cv38kt10375vl"]
+[gd_scene load_steps=9 format=4 uid="uid://cv38kt10375vl"]
 
 [ext_resource type="Texture2D" uid="uid://mly6j82e4r8g" path="res://Assets/Sprites/Tiles/Assets_City.png" id="1_nbu75"]
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
-[ext_resource type="PackedScene" uid="uid://cqq3oyhnx7y2k" path="res://Assets/Scenes/side_climbing_areas.tscn" id="3_pb48a"]
-[ext_resource type="PackedScene" uid="uid://cu8yhs4x5l437" path="res://Assets/Scenes/back_climbing_areas.tscn" id="4_hni1o"]
-[ext_resource type="PackedScene" uid="uid://cp4kyaml10bol" path="res://Assets/Scenes/rat.tscn" id="5_hni1o"]
+[ext_resource type="PackedScene" uid="uid://b4gvpj8ua3ogp" path="res://Assets/Scenes/ladder.tscn" id="3_lcp10"]
+[ext_resource type="PackedScene" uid="uid://cp4kyaml10bol" path="res://Assets/Scenes/rat.tscn" id="4_pb48a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -207,11 +206,10 @@ physics_layer_0/collision_mask = 2
 sources/0 = SubResource("TileSetAtlasSource_pfbgl")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pb48a"]
-size = Vector2(25, 160)
+size = Vector2(13, 143)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lcp10"]
-radius = 6.0
-height = 144.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcp10"]
+size = Vector2(16, 152)
 
 [node name="Game" type="Node2D"]
 
@@ -221,18 +219,6 @@ tile_set = SubResource("TileSet_lcp10")
 
 [node name="ClimbingAreas" type="Node" parent="TileMapLayer"]
 
-[node name="SideClimbingAreas" parent="TileMapLayer/ClimbingAreas" instance=ExtResource("3_pb48a")]
-
-[node name="Area1" type="CollisionShape2D" parent="TileMapLayer/ClimbingAreas/SideClimbingAreas"]
-position = Vector2(420.5, -80)
-shape = SubResource("RectangleShape2D_pb48a")
-
-[node name="BackClimbingAreas" parent="TileMapLayer/ClimbingAreas" instance=ExtResource("4_hni1o")]
-
-[node name="Area2" type="CollisionShape2D" parent="TileMapLayer/ClimbingAreas/BackClimbingAreas"]
-position = Vector2(264, -72)
-shape = SubResource("CapsuleShape2D_lcp10")
-
 [node name="Player" parent="." instance=ExtResource("1_pfbgl")]
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
@@ -241,5 +227,20 @@ zoom = Vector2(5, 5)
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 
-[node name="Rat" parent="." instance=ExtResource("5_hni1o")]
-position = Vector2(150, -1)
+[node name="Ladder_1" parent="." instance=ExtResource("3_lcp10")]
+position = Vector2(264, -14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder_1"]
+position = Vector2(0, -58.5)
+shape = SubResource("RectangleShape2D_pb48a")
+
+[node name="Ladder" parent="." instance=ExtResource("3_lcp10")]
+position = Vector2(417, -43)
+climb_type = "right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder"]
+position = Vector2(-3, -34)
+shape = SubResource("RectangleShape2D_lcp10")
+
+[node name="Rat" parent="." instance=ExtResource("4_pb48a")]
+position = Vector2(332, -16)
