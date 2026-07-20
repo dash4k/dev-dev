@@ -8,7 +8,7 @@ extends CharacterBody2D
 @export var knockback_friction = 800.0
 @export var detection_range = 150.0
 @export var attack_range = 10.0
-@export var hitbox_active_frames: Array[int] = [7]
+@export var hitbox_active_frames: Array[int] = []
 
 @onready var body: CharacterBody2D = $"."
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -34,7 +34,6 @@ var dist_to_body := 0.0
 func _ready() -> void:
 	animated_sprite.play("idle")
 	player = get_tree().get_first_node_in_group("player")
-	hitbox_range = abs(global_position.x - attack_hitboxes.global_position.x)
 
 
 func _physics_process(delta: float) -> void:
@@ -50,6 +49,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
+	hitbox_range = abs(global_position.x - attack_hitboxes.global_position.x)
 	_calculate_range()
 	state_machine.physics_update(delta)
 	move_and_slide()

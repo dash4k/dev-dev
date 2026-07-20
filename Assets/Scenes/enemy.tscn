@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://baj8e0dagax4v"]
+[gd_scene format=3 uid="uid://baj8e0dagax4v"]
 
 [ext_resource type="Script" uid="uid://361r0eo5kh1x" path="res://Assets/Scripts/enemy.gd" id="1_atlr2"]
 [ext_resource type="Script" uid="uid://cum141y4brui3" path="res://Assets/Scripts/state_machine/stateMachine.gd" id="2_e2b7p"]
@@ -9,54 +9,80 @@
 [ext_resource type="Script" uid="uid://bygfr5olqh5gf" path="res://Assets/Scripts/state_machine/enemies/enemiesDeathState.gd" id="7_bkonr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_b6wha"]
-animations = []
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
-[node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=329681865 groups=["enemies"]]
 collision_layer = 2
 script = ExtResource("1_atlr2")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1927891886]
 position = Vector2(2, -11)
 sprite_frames = SubResource("SpriteFrames_b6wha")
-animation = &""
+animation = &"attack"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=620716050]
 position = Vector2(4, -10)
 
-[node name="Timers" type="Node" parent="."]
+[node name="Timers" type="Node" parent="." unique_id=1547469270]
 
-[node name="AlertedTimer" type="Timer" parent="Timers"]
+[node name="AlertedTimer" type="Timer" parent="Timers" unique_id=1817994939]
 one_shot = true
 
-[node name="AttackTimer" type="Timer" parent="Timers"]
+[node name="AttackTimer" type="Timer" parent="Timers" unique_id=471151535]
 one_shot = true
 
-[node name="AttackHitboxes" type="Area2D" parent="."]
+[node name="AttackHitboxes" type="Area2D" parent="." unique_id=2146546361]
 collision_layer = 0
 collision_mask = 2
 
-[node name="MainAttackHitbox" type="CollisionShape2D" parent="AttackHitboxes"]
+[node name="MainAttackHitbox" type="CollisionShape2D" parent="AttackHitboxes" unique_id=1911938843]
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1860869329 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("2_e2b7p")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine"]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1797261022]
 script = ExtResource("3_7eluu")
 
-[node name="Chase" type="Node" parent="StateMachine"]
+[node name="Chase" type="Node" parent="StateMachine" unique_id=1187569296]
 script = ExtResource("4_o3fyi")
 
-[node name="Attack" type="Node" parent="StateMachine"]
+[node name="Attack" type="Node" parent="StateMachine" unique_id=114981695]
 script = ExtResource("5_yq064")
 
-[node name="Hurt" type="Node" parent="StateMachine"]
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=900747020]
 script = ExtResource("6_djtpa")
 
-[node name="Death" type="Node" parent="StateMachine"]
+[node name="Death" type="Node" parent="StateMachine" unique_id=1285190173]
 script = ExtResource("7_bkonr")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
 [connection signal="timeout" from="Timers/AlertedTimer" to="." method="_on_alerted_timer_timeout"]
 [connection signal="timeout" from="Timers/AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="body_entered" from="AttackHitboxes" to="." method="_on_attack_hitboxes_body_entered"]

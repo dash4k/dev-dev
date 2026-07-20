@@ -9,6 +9,9 @@ func enter(_msg: Dictionary = {}) -> void:
 
 
 func physics_update(_delta: float) -> void:
+	if not character.player.is_on_floor():
+		return
+
 	if character.dist_to_hitbox <= character.attack_range:
 		state_machine.transition_to("attack")
 		return

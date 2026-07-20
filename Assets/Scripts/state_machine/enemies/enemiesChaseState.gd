@@ -8,6 +8,10 @@ func enter(_msg: Dictionary = {}) -> void:
 
 
 func physics_update(_delta: float) -> void:
+	if not character.player.is_on_floor():
+		state_machine.transition_to("idle")
+		return
+
 	var dx = character.player.global_position.x - character.attack_hitboxes.global_position.x
 	var direction_x = sign(dx)
 	character.velocity.x = direction_x * character.SPEED
