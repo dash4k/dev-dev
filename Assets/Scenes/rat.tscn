@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://cp4kyaml10bol"]
+[gd_scene format=3 uid="uid://cp4kyaml10bol"]
 
 [ext_resource type="PackedScene" uid="uid://baj8e0dagax4v" path="res://Assets/Scenes/enemy.tscn" id="1_2wq36"]
 [ext_resource type="Texture2D" uid="uid://gf2wsjgigkes" path="res://Assets/Sprites/Enemies/Rat/rat-death.png" id="2_pg8n6"]
@@ -202,7 +202,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jwtbe")
 }],
-"loop": false,
+"loop": 1,
 "name": &"attack",
 "speed": 12.0
 }, {
@@ -225,7 +225,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mi5f4")
 }],
-"loop": false,
+"loop": 0,
 "name": &"death",
 "speed": 8.0
 }, {
@@ -239,7 +239,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mnhaf")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hurt",
 "speed": 8.0
 }, {
@@ -274,7 +274,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c4btu")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 8.0
 }, {
@@ -303,7 +303,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4ogwa")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 8.0
 }]
@@ -314,22 +314,24 @@ size = Vector2(20, 19)
 [sub_resource type="CircleShape2D" id="CircleShape2D_up3uw"]
 radius = 5.0
 
-[node name="Rat" instance=ExtResource("1_2wq36")]
+[node name="Rat" unique_id=2017950919 instance=ExtResource("1_2wq36")]
+hitbox_active_frames = Array[int]([7])
 
-[node name="AnimatedSprite2D" parent="." index="0"]
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
 sprite_frames = SubResource("SpriteFrames_bwffv")
 animation = &"attack"
 autoplay = "idle"
-frame = 7
+frame = 10
+frame_progress = 0.11147714
 
-[node name="CollisionShape2D" parent="." index="1"]
+[node name="CollisionShape2D" parent="." index="1" unique_id=620716050]
 position = Vector2(3, -10.5)
 shape = SubResource("RectangleShape2D_up3uw")
 
-[node name="AttackHitboxes" parent="." index="3"]
+[node name="AttackHitboxes" parent="." index="3" unique_id=2146546361]
 position = Vector2(24, -11)
 
-[node name="MainAttackHitbox" parent="AttackHitboxes" index="0"]
+[node name="MainAttackHitbox" parent="AttackHitboxes" index="0" unique_id=1911938843]
 shape = SubResource("CircleShape2D_up3uw")
 disabled = true
 
