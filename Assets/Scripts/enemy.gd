@@ -38,7 +38,6 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	print(state_machine.current_state)
 	if is_dead:
 		return
 
@@ -110,9 +109,9 @@ func _on_attack_timer_timeout() -> void:
 	main_attack_hitbox.disabled = true
 
 
-func _on_attack_hitboxes_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		body.take_damage(5, global_position)
+func _on_attack_hitboxes_body_entered(playerBody: Node2D) -> void:
+	if playerBody.is_in_group("player"):
+		playerBody.take_damage(5, global_position)
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
