@@ -1,4 +1,4 @@
-[gd_scene load_steps=171 format=3 uid="uid://df4ig5pg28dcd"]
+[gd_scene format=3 uid="uid://df4ig5pg28dcd"]
 
 [ext_resource type="Texture2D" uid="uid://coq6j412tyj0o" path="res://Assets/Sprites/Main Character/Default Skin/Idle/Player Idle 48x48.png" id="1_6cd4h"]
 [ext_resource type="Script" uid="uid://disrxw46g3hxi" path="res://Assets/Scripts/player.gd" id="1_7dd06"]
@@ -30,6 +30,8 @@
 [ext_resource type="Script" uid="uid://cemfi2sgxn4j8" path="res://Assets/Scripts/state_machine/player/playerCrouchWalkState.gd" id="13_c8jh0"]
 [ext_resource type="Script" uid="uid://co06chrq2b0pt" path="res://Assets/Scripts/state_machine/player/playerClimbState.gd" id="14_5jjye"]
 [ext_resource type="Script" uid="uid://b17fmvx7w00qh" path="res://Assets/Scripts/state_machine/player/playerLandState.gd" id="15_b5624"]
+[ext_resource type="Script" uid="uid://dtn654hb1rx3t" path="res://Assets/Scripts/state_machine/player/playerHurtState.gd" id="16_7578i"]
+[ext_resource type="Script" uid="uid://dyvebc8c2k10w" path="res://Assets/Scripts/state_machine/player/playerDeathState.gd" id="17_mdvb1"]
 [ext_resource type="Script" uid="uid://cum141y4brui3" path="res://Assets/Scripts/state_machine/stateMachine.gd" id="20_dsi02"]
 [ext_resource type="Script" uid="uid://b7l05rb7dbknb" path="res://Assets/Scripts/state_machine/player/playerIdleState.gd" id="21_eprmk"]
 [ext_resource type="Script" uid="uid://coi4u8c8euuhb" path="res://Assets/Scripts/state_machine/player/playerWalkState.gd" id="22_ytees"]
@@ -604,7 +606,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nasvs")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack_sword_1",
 "speed": 17.0
 }, {
@@ -654,7 +656,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_h88yk")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack_sword_2",
 "speed": 30.0
 }, {
@@ -671,7 +673,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_84jvb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"climb_back",
 "speed": 5.0
 }, {
@@ -688,7 +690,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ohjyx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"climb_side",
 "speed": 6.0
 }, {
@@ -723,7 +725,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1gme6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"crouch_idle",
 "speed": 8.0
 }, {
@@ -758,7 +760,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y742v")
 }],
-"loop": true,
+"loop": 1,
 "name": &"crouch_walk",
 "speed": 8.0
 }, {
@@ -793,7 +795,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kpuse")
 }],
-"loop": true,
+"loop": 0,
 "name": &"death",
 "speed": 8.0
 }, {
@@ -801,7 +803,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ggw7w")
 }],
-"loop": true,
+"loop": 1,
 "name": &"fall",
 "speed": 5.0
 }, {
@@ -818,9 +820,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_r27qu")
 }],
-"loop": true,
+"loop": 0,
 "name": &"hurt",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -853,7 +855,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vy5gb")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 8.0
 }, {
@@ -876,7 +878,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7578i")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jump",
 "speed": 8.0
 }, {
@@ -899,7 +901,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_smmal")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jump_double",
 "speed": 8.0
 }, {
@@ -931,7 +933,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d6hru")
 }],
-"loop": false,
+"loop": 0,
 "name": &"land",
 "speed": 14.0
 }, {
@@ -957,7 +959,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ewaiw")
 }],
-"loop": true,
+"loop": 1,
 "name": &"roll",
 "speed": 8.0
 }, {
@@ -986,7 +988,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cxlt4")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 8.0
 }, {
@@ -1015,7 +1017,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xka8r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 8.0
 }]
@@ -1041,122 +1043,130 @@ size = Vector2(14, 33)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xka8r"]
 size = Vector2(20, 11)
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1432088565 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_7dd06")
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1420365572 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("20_dsi02")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine"]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1943230445]
 script = ExtResource("21_eprmk")
 
-[node name="Walk" type="Node" parent="StateMachine"]
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1613667592]
 script = ExtResource("22_ytees")
 
-[node name="Run" type="Node" parent="StateMachine"]
+[node name="Run" type="Node" parent="StateMachine" unique_id=2136638660]
 script = ExtResource("5_eprmk")
 
-[node name="Jump" type="Node" parent="StateMachine"]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=2138907122]
 script = ExtResource("6_ytees")
 
-[node name="Fall" type="Node" parent="StateMachine"]
+[node name="Fall" type="Node" parent="StateMachine" unique_id=976221610]
 script = ExtResource("7_nqho8")
 
-[node name="DoubleJump" type="Node" parent="StateMachine"]
+[node name="DoubleJump" type="Node" parent="StateMachine" unique_id=1814033689]
 script = ExtResource("8_5lpyi")
 
-[node name="Roll" type="Node" parent="StateMachine"]
+[node name="Roll" type="Node" parent="StateMachine" unique_id=1922962147]
 script = ExtResource("9_fupf5")
 
-[node name="Attack1" type="Node" parent="StateMachine"]
+[node name="Attack1" type="Node" parent="StateMachine" unique_id=775546609]
 script = ExtResource("10_d6hru")
 
-[node name="Attack2" type="Node" parent="StateMachine"]
+[node name="Attack2" type="Node" parent="StateMachine" unique_id=820417140]
 script = ExtResource("11_ggw7w")
 
-[node name="CrouchIdle" type="Node" parent="StateMachine"]
+[node name="CrouchIdle" type="Node" parent="StateMachine" unique_id=358137287]
 script = ExtResource("12_35grl")
 
-[node name="CrouchWalk" type="Node" parent="StateMachine"]
+[node name="CrouchWalk" type="Node" parent="StateMachine" unique_id=1763978764]
 script = ExtResource("13_c8jh0")
 
-[node name="Climb" type="Node" parent="StateMachine"]
+[node name="Climb" type="Node" parent="StateMachine" unique_id=1379133293]
 script = ExtResource("14_5jjye")
 
-[node name="Land" type="Node" parent="StateMachine"]
+[node name="Land" type="Node" parent="StateMachine" unique_id=289595005]
 script = ExtResource("15_b5624")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Hurt" type="Node" parent="StateMachine" unique_id=1536944358]
+script = ExtResource("16_7578i")
+
+[node name="Death" type="Node" parent="StateMachine" unique_id=742623602]
+script = ExtResource("17_mdvb1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"hurt"
+animation = &"death"
 autoplay = "idle"
+frame = 9
+frame_progress = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193538259]
 position = Vector2(0, -14)
 shape = SubResource("CapsuleShape2D_o8kuu")
 
-[node name="JumpingTimers" type="Node" parent="."]
+[node name="JumpingTimers" type="Node" parent="." unique_id=357638148]
 
-[node name="LandTimer" type="Timer" parent="JumpingTimers"]
+[node name="LandTimer" type="Timer" parent="JumpingTimers" unique_id=1993498738]
 one_shot = true
 
-[node name="JumpTimer" type="Timer" parent="JumpingTimers"]
+[node name="JumpTimer" type="Timer" parent="JumpingTimers" unique_id=2057106512]
 one_shot = true
 
-[node name="DoubleJumpTimer" type="Timer" parent="JumpingTimers"]
+[node name="DoubleJumpTimer" type="Timer" parent="JumpingTimers" unique_id=677703422]
 one_shot = true
 
-[node name="DoubleJumpCooldown" type="Timer" parent="JumpingTimers"]
+[node name="DoubleJumpCooldown" type="Timer" parent="JumpingTimers" unique_id=2036586391]
 one_shot = true
 
-[node name="RollingTimers" type="Node" parent="."]
+[node name="RollingTimers" type="Node" parent="." unique_id=1752564932]
 
-[node name="RollTimer" type="Timer" parent="RollingTimers"]
+[node name="RollTimer" type="Timer" parent="RollingTimers" unique_id=104873559]
 one_shot = true
 
-[node name="RollDuration" type="Timer" parent="RollingTimers"]
+[node name="RollDuration" type="Timer" parent="RollingTimers" unique_id=316229510]
 one_shot = true
 
-[node name="RollCooldown" type="Timer" parent="RollingTimers"]
+[node name="RollCooldown" type="Timer" parent="RollingTimers" unique_id=530030734]
 one_shot = true
 
-[node name="LadderDetector" type="Area2D" parent="."]
+[node name="LadderDetector" type="Area2D" parent="." unique_id=103639310]
 collision_layer = 32
 collision_mask = 32
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderDetector"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LadderDetector" unique_id=928889162]
 position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_5jjye")
 
-[node name="SwordHitboxes" type="Area2D" parent="."]
+[node name="SwordHitboxes" type="Area2D" parent="." unique_id=1193653096]
 position = Vector2(0, -16)
 collision_layer = 0
 collision_mask = 2
 
-[node name="SwordHitbox_1" type="CollisionShape2D" parent="SwordHitboxes"]
+[node name="SwordHitbox_1" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1813997990]
 position = Vector2(23.5, 2)
 shape = SubResource("RectangleShape2D_ahyfq")
 disabled = true
 
-[node name="SwordHitbox_2" type="CollisionShape2D" parent="SwordHitboxes"]
+[node name="SwordHitbox_2" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1492365272]
 position = Vector2(20, -2)
 shape = SubResource("RectangleShape2D_8qq7w")
 disabled = true
 
-[node name="SwordHitbox_3" type="CollisionShape2D" parent="SwordHitboxes"]
+[node name="SwordHitbox_3" type="CollisionShape2D" parent="SwordHitboxes" unique_id=2130503910]
 position = Vector2(7, -6)
 shape = SubResource("RectangleShape2D_yrbh7")
 disabled = true
 
-[node name="SwordHitbox_4" type="CollisionShape2D" parent="SwordHitboxes"]
+[node name="SwordHitbox_4" type="CollisionShape2D" parent="SwordHitboxes" unique_id=2145527843]
 position = Vector2(-14, -2)
 shape = SubResource("RectangleShape2D_aq5fl")
 disabled = true
 
-[node name="SwordHitbox_5" type="CollisionShape2D" parent="SwordHitboxes"]
+[node name="SwordHitbox_5" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1273018273]
 position = Vector2(3, 9.5)
 shape = SubResource("RectangleShape2D_xka8r")
 disabled = true
