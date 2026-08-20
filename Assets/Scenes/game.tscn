@@ -3,8 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://mly6j82e4r8g" path="res://Assets/Sprites/Tiles/Assets_City.png" id="1_nbu75"]
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
 [ext_resource type="PackedScene" uid="uid://b4gvpj8ua3ogp" path="res://Assets/Scenes/ladder.tscn" id="3_lcp10"]
-[ext_resource type="PackedScene" uid="uid://dp8wk3mduocje" path="res://Assets/Scenes/slime.tscn" id="5_hni1o"]
-[ext_resource type="PackedScene" uid="uid://cp4kyaml10bol" path="res://Assets/Scenes/rat.tscn" id="5_iusbg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -243,9 +241,3 @@ climb_type = "right"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder" unique_id=1284696403]
 position = Vector2(-3, -34)
 shape = SubResource("RectangleShape2D_lcp10")
-
-[node name="Slime" parent="." unique_id=329681865 instance=ExtResource("5_hni1o")]
-position = Vector2(431, -149)
-
-[node name="Rat" parent="." unique_id=2017950919 instance=ExtResource("5_iusbg")]
-position = Vector2(158, -3)
