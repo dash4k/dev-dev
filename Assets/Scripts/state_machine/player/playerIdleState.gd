@@ -33,7 +33,7 @@ func physics_update(_delta: float) -> void:
 
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction != 0:
-		if ((direction < 0 and character.moving_left) or (direction > 0 and character.moving_right)) and not character.roll_on_cooldown:
+		if (((direction < 0 and character.moving_left) and not Input.is_action_pressed("move_right")) or ((direction > 0 and character.moving_right)  and not Input.is_action_pressed("move_left"))) and not character.roll_on_cooldown:
 			state_machine.transition_to("roll", {"direction": direction})
 			return
 
