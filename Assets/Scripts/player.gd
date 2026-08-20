@@ -32,6 +32,7 @@ var rolling := false
 var moving_left := false
 var moving_right := false
 var roll_on_cooldown := false
+var on_roll_timer := false
 const ROLLING_SPEED_MULTIPLIER := 2.5
 @onready var roll_timer: Timer = $RollingTimers/RollTimer
 @onready var roll_duration: Timer = $RollingTimers/RollDuration
@@ -83,6 +84,8 @@ func _physics_process(delta: float) -> void:
 
 
 func trigger_rolling() -> void:
+	moving_left = false 
+	moving_right = false
 	rolling = true
 	roll_on_cooldown = true
 	roll_timer.stop()
@@ -126,13 +129,15 @@ func change_direction(direction: float) -> void:
 
 
 func setup_rolling(direction: float) -> void:
-	if direction < 0:
-		moving_left = true
-		moving_right = false
-	elif direction > 0:
-		moving_left = false
-		moving_right = true
-	roll_timer.start(0.5)
+		if direction != 0:
+			if direction < 0:
+				moving_left = true
+				moving_right = false
+			elif direction > 0:
+				moving_left = false
+				moving_right = true
+			roll_timer.start(0.2)
+			on_roll_timer = true
 
 
 func _on_land_timer_timeout() -> void:
@@ -165,6 +170,7 @@ func _on_roll_cooldown_timeout() -> void:
 func _on_roll_timer_timeout() -> void:
 	moving_left = false
 	moving_right = false
+	on_roll_timer = false
 
 
 func _on_sword_hitboxes_body_entered(body: Node2D) -> void:
