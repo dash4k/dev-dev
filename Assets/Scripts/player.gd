@@ -41,6 +41,7 @@ const ROLLING_SPEED_MULTIPLIER := 2.5
 # Climbing variables
 var current_ladder: Area2D = null
 var on_ladder := false
+var at_ladder_top := false
 
 # Attacking variables
 var attacking := false
@@ -190,11 +191,17 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 func _on_ladder_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("ladders"):
-			current_ladder = area
-			on_ladder = true
+		current_ladder = area
+		on_ladder = true
+	
+	if area.is_in_group("ladder_tops"):
+		at_ladder_top = true
 
 
 func _on_ladder_detector_area_exited(area: Area2D) -> void:
 	if area == current_ladder:
-			current_ladder = null
-			on_ladder = false
+		current_ladder = null
+		on_ladder = false
+	
+	if area.is_in_group("ladder_tops"):
+		at_ladder_top = false
