@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://mly6j82e4r8g" path="res://Assets/Sprites/Tiles/Assets_City.png" id="1_nbu75"]
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
 [ext_resource type="PackedScene" uid="uid://b4gvpj8ua3ogp" path="res://Assets/Scenes/ladder.tscn" id="3_lcp10"]
+[ext_resource type="PackedScene" uid="uid://javq12ob2ilr" path="res://Assets/Scenes/ladder_top.tscn" id="4_pb48a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -208,15 +209,13 @@ sources/0 = SubResource("TileSetAtlasSource_pfbgl")
 size = Vector2(13, 143)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lcp10"]
-size = Vector2(16, 152)
+size = Vector2(16, 206)
 
 [node name="Game" type="Node2D" unique_id=517282665]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=326991520]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAAAAAABAAMAAAADAAAAAAABAAMAAAAEAAAAAAABAAMAAAAFAAAAAAABAAMAAAAGAAAAAAABAAMAAAAHAAAAAAABAAMAAAAIAAAAAAABAAMAAAAJAAAAAAABAAMAAAAKAAAAAAABAAMAAAALAAAAAAABAAMAAAAMAAAAAAABAAMAAAANAAAAAAABAAMAAAAOAAAAAAABAAMAAAAPAAAAAAABAAMAAAAQAAAAAAABAAMAAAARAAAAAAABAAMAAAASAAAAAAABAAMAAAATAAAAAAABAAMAAAAUAAAAAAABAAMAAAAVAAAAAAABAAMAAAAWAAAAAAABAAMAAAAXAAAAAAABAAMAAAAYAAAAAAABAAMAAAAZAAAAAAABAAMAAAAaAAAAAAABAAMAAAAbAAAAAAABAAMAAAAcAAAAAAABAAMAAAAdAAAAAAABAAMAAAAeAAAAAAABAAMAAAAfAAAAAAABAAMAAAAgAAAAAAABAAMAAAAhAAAAAAABAAMAAAAiAAAAAAABAAMAAAAjAAAAAAACAAMAAAAQAPf/AAANAAAAAAAQAPj/AAANAAEAAAAQAPn/AAANAAIAAAAQAPr/AAANAAAAAAAQAPv/AAANAAEAAAAQAPz/AAANAAIAAAAQAP3/AAANAAAAAAAQAP7/AAANAAEAAAAQAP//AAANAAIAAAAaAPf/AAAOAAAAAAAaAPj/AAAOAAEAAAAbAPf/AAAPAAAAAAAbAPj/AAAPAAEAAAAaAPn/AAAOAAAAAAAaAPr/AAAOAAEAAAAbAPn/AAAPAAAAAAAbAPr/AAAPAAEAAAAaAPv/AAAOAAAAAAAaAPz/AAAOAAEAAAAbAPv/AAAPAAAAAAAbAPz/AAAPAAEAAAAaAP3/AAAOAAAAAAAaAP7/AAAOAAEAAAAbAP3/AAAPAAAAAAAbAP7/AAAPAAEAAAAaAP//AAAOAAAAAAAbAP//AAAPAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAAAAAABAAMAAAADAAAAAAABAAMAAAAEAAAAAAABAAMAAAAFAAAAAAABAAMAAAAGAAAAAAABAAMAAAAHAAAAAAABAAMAAAAIAAAAAAABAAMAAAAJAAAAAAABAAMAAAAKAAAAAAABAAMAAAALAAAAAAABAAMAAAAMAAAAAAABAAMAAAANAAAAAAABAAMAAAAOAAAAAAABAAMAAAAPAAAAAAABAAMAAAAQAAAAAAABAAMAAAARAAAAAAABAAMAAAASAAAAAAABAAMAAAATAAAAAAABAAMAAAAUAAAAAAABAAMAAAAVAAAAAAABAAMAAAAWAAAAAAABAAMAAAAXAAAAAAABAAMAAAAYAAAAAAABAAMAAAAZAAAAAAABAAMAAAAaAAAAAAABAAMAAAAbAAAAAAABAAMAAAAcAAAAAAABAAMAAAAdAAAAAAABAAMAAAAeAAAAAAABAAMAAAAfAAAAAAABAAMAAAAgAAAAAAABAAMAAAAhAAAAAAABAAMAAAAiAAAAAAABAAMAAAAjAAAAAAACAAMAAAAQAPf/AAANAAAAAAAQAPj/AAANAAEAAAAQAPn/AAANAAIAAAAQAPr/AAANAAAAAAAQAPv/AAANAAEAAAAQAPz/AAANAAIAAAAQAP3/AAANAAAAAAAQAP7/AAANAAEAAAAQAP//AAANAAIAAAAaAPf/AAAOAAAAAAAaAPj/AAAOAAEAAAAbAPf/AAAPAAAAAAAbAPj/AAAPAAEAAAAaAPn/AAAOAAAAAAAaAPr/AAAOAAEAAAAbAPn/AAAPAAAAAAAbAPr/AAAPAAEAAAAaAPv/AAAOAAAAAAAaAPz/AAAOAAEAAAAbAPv/AAAPAAAAAAAbAPz/AAAPAAEAAAAaAP3/AAAOAAAAAAAaAP7/AAAOAAEAAAAbAP3/AAAPAAAAAAAbAP7/AAAPAAEAAAAaAP//AAAOAAAAAAAbAP//AAAPAAAAAAAaAPX/AAAOAAAAAAAaAPb/AAAOAAEAAAAaAPP/AAAOAAAAAAAaAPT/AAAOAAEAAAA=")
 tile_set = SubResource("TileSet_lcp10")
-
-[node name="ClimbingAreas" type="Node" parent="TileMapLayer" unique_id=405480501]
 
 [node name="Player" parent="." unique_id=1397218673 instance=ExtResource("1_pfbgl")]
 
@@ -227,17 +226,27 @@ process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 
-[node name="Ladder_1" parent="." unique_id=471424321 instance=ExtResource("3_lcp10")]
+[node name="Ladder1" type="Node" parent="." unique_id=697767819]
+
+[node name="Ladder_1" parent="Ladder1" unique_id=471424321 instance=ExtResource("3_lcp10")]
 position = Vector2(264, -14)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder_1" unique_id=2065821486]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder1/Ladder_1" unique_id=2065821486]
 position = Vector2(0, -58.5)
 shape = SubResource("RectangleShape2D_pb48a")
 
-[node name="Ladder" parent="." unique_id=1048193802 instance=ExtResource("3_lcp10")]
+[node name="LadderTop" parent="Ladder1" unique_id=628935650 instance=ExtResource("4_pb48a")]
+position = Vector2(264, -142)
+
+[node name="Ladder2" type="Node" parent="." unique_id=1013602130]
+
+[node name="Ladder" parent="Ladder2" unique_id=1048193802 instance=ExtResource("3_lcp10")]
 position = Vector2(417, -43)
 climb_type = "right"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder" unique_id=1284696403]
-position = Vector2(-3, -34)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder2/Ladder" unique_id=1284696403]
+position = Vector2(-3, -61)
 shape = SubResource("RectangleShape2D_lcp10")
+
+[node name="LadderTop2" parent="Ladder2" unique_id=1656581276 instance=ExtResource("4_pb48a")]
+position = Vector2(414, -205)
