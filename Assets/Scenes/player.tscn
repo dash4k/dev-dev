@@ -1026,7 +1026,7 @@ animations = [{
 radius = 6.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5jjye"]
-size = Vector2(4, 6)
+size = Vector2(4, 5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahyfq"]
 size = Vector2(35, 5)
@@ -1134,11 +1134,11 @@ one_shot = true
 one_shot = true
 
 [node name="LadderDetector" type="Area2D" parent="." unique_id=103639310]
-collision_layer = 32
-collision_mask = 32
+collision_layer = 96
+collision_mask = 96
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LadderDetector" unique_id=928889162]
-position = Vector2(0, -18)
+position = Vector2(0, -25.5)
 shape = SubResource("RectangleShape2D_5jjye")
 
 [node name="SwordHitboxes" type="Area2D" parent="." unique_id=1193653096]
