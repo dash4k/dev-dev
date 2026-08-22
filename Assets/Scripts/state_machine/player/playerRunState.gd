@@ -9,6 +9,8 @@ func enter(_msg: Dictionary = {}) -> void:
 	initial_direction = _msg.get("direction", 0.0)
 	if not character.roll_on_cooldown:
 		character.setup_rolling(initial_direction)
+	if not character.allow_sliding and character.allow_sliding_timer.time_left == 0:
+		character.allow_sliding_timer.start(1)
 
 
 func physics_update(_delta: float) -> void:
@@ -18,10 +20,6 @@ func physics_update(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump"):
 		state_machine.transition_to("jump", {"speed_multiplier": character.RUNNING_SPEED_MULTIPLIER})
-		return
-
-	if Input.is_action_just_pressed("crouch"):
-		state_machine.transition_to("crouch")
 		return
 
 	if Input.is_action_just_pressed("attack_1"):
@@ -46,7 +44,17 @@ func physics_update(_delta: float) -> void:
 		return
 
 	if Input.is_action_pressed("crouch"):
-		state_machine.transition_to("crouchwalk")
+		if character.allow_sliding:
+			state_machine.transition_to("slide", {"direction": direction})
+		else:
+			state_machine.transition_to("crouchwalk")
 		return
 
 	character.velocity.x = direction * character.SPEED * character.RUNNING_SPEED_MULTIPLIER
+
+
+func exit() -> void:
+	if character.allow_sliding_timer.time_left > 0:
+		character.allow_sliding_timer.stop()
+	character.allow_sliding = false
+	return
