@@ -28,10 +28,24 @@ func physics_update(_delta: float) -> void:
 	if not character.on_ladder:
 		state_machine.transition_to("fall")
 		return
+	
+	if character.at_ladder_top:
+		if (
+			(character.current_ladder.climb_type == "back" and (Input.is_action_just_pressed("move_left")
+			or Input.is_action_just_pressed("move_right"))) or (character.current_ladder.climb_type == "left"
+			and Input.is_action_just_pressed("move_right")) or (character.current_ladder.climb_type == "right"
+			and Input.is_action_just_pressed("move_left"))
+		):
+				state_machine.transition_to("fall")
+				return
 
 	var direction := Input.get_axis("jump", "down")
 	if direction:
 		character.velocity.y = direction * character.SPEED
+		if character.at_ladder_top and character.velocity.y < 0:
+			character.velocity.y = 0
+			character.animated_sprite.pause()
+			return
 		character.velocity.x = 0
 		if character.current_ladder.climb_type == "back":
 			character.animated_sprite.play("climb_back")
