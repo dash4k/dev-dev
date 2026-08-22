@@ -38,6 +38,12 @@ const ROLLING_SPEED_MULTIPLIER := 2.5
 @onready var roll_duration: Timer = $RollingTimers/RollDuration
 @onready var roll_cooldown: Timer = $RollingTimers/RollCooldown
 
+# Sliding variables
+var allow_sliding := false
+var sliding := false
+const SLIDING_SPEED_MULTIPLIER := 2
+@onready var allow_sliding_timer: Timer = $SlidingTimers/AllowSlidingTimer
+
 # Climbing variables
 var current_ladder: Area2D = null
 var on_ladder := false
@@ -91,6 +97,10 @@ func trigger_rolling() -> void:
 	roll_on_cooldown = true
 	roll_timer.stop()
 	roll_duration.start(0.6)
+
+
+func trigger_sliding() -> void:
+	sliding = true
 
 
 func take_damage(damage: int, source_position: Vector2 = global_position) -> void:
@@ -187,6 +197,9 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		landing = false
 	elif animated_sprite.animation == "hurt":
 		hurting = false
+	elif animated_sprite.animation == "slide":
+		sliding = false
+	return
 
 
 func _on_ladder_detector_area_entered(area: Area2D) -> void:
@@ -205,3 +218,8 @@ func _on_ladder_detector_area_exited(area: Area2D) -> void:
 	
 	if area.is_in_group("ladder_tops"):
 		at_ladder_top = false
+
+
+func _on_allow_sliding_timer_timeout() -> void:
+	allow_sliding = true
+	return
