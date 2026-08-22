@@ -7,7 +7,6 @@ var initial_direction := 0.0
 func enter(_msg: Dictionary = {}) -> void:
 	initial_direction = _msg.get("direction", 0.0)
 	character.animated_sprite.play("roll")
-	character.change_direction(initial_direction)
 	character.velocity.x = initial_direction * character.SPEED * character.ROLLING_SPEED_MULTIPLIER
 	character.trigger_rolling()
 
