@@ -6,6 +6,11 @@ extends State
 func enter(_msg: Dictionary = {}) -> void:
 	character.velocity.x = 0.0
 	character.animated_sprite.play("crouch_idle")
+	character.ducking_hitbox.disabled = false
+
+
+func exit() -> void:
+	character.ducking_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:

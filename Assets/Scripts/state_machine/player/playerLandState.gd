@@ -7,6 +7,11 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("land")
 	character.velocity.x = 0
 	character.velocity.y = 0
+	character.ducking_hitbox.disabled = false
+
+
+func exit() -> void:
+	character.ducking_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:

@@ -69,6 +69,11 @@ var knockback := Vector2.ZERO
 var knockback_strength = 200.0
 var knockback_friction = 800.0
 
+# Hitboxes
+@onready var standing_hitbox: CollisionShape2D = $StandingHitbox
+@onready var ducking_hitbox: CollisionShape2D = $DuckingHitbox
+
+# State Machine
 @onready var state_machine: Node = $StateMachine
 
 
