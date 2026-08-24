@@ -1088,6 +1088,10 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o8kuu"]
 radius = 6.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tx0dr"]
+radius = 6.0
+height = 22.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5jjye"]
 size = Vector2(4, 5)
 
@@ -1167,12 +1171,15 @@ position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
 animation = &"slide"
 autoplay = "idle"
-frame = 7
-frame_progress = 1.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193538259]
+[node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
 position = Vector2(0, -14)
 shape = SubResource("CapsuleShape2D_o8kuu")
+
+[node name="DuckingHitbox" type="CollisionShape2D" parent="." unique_id=1034208423]
+position = Vector2(0, -10)
+shape = SubResource("CapsuleShape2D_tx0dr")
+disabled = true
 
 [node name="JumpingTimers" type="Node" parent="." unique_id=357638148]
 
