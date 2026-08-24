@@ -8,11 +8,13 @@ func enter(_msg: Dictionary = {}) -> void:
 	speed_multiplier = _msg.get("speed_multiplier", 1.0)
 	character.animated_sprite.play("jump_double")
 	character.velocity.y = character.JUMPING_VELOCITY * character.DOUBLE_JUMPING_VELOCITY_MULTIPLIER
+	character.standing_hitbox.disabled = false
 
 
 func exit() -> void:
 	character.double_jump_on_cooldown = true
 	character.double_jump_cooldown.start(2)
+	character.standing_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:

@@ -7,6 +7,11 @@ var speed_multiplier := 1.0
 func enter(_msg: Dictionary = {}) -> void:
 	speed_multiplier = _msg.get("speed_multiplier", 1.0)
 	character.animated_sprite.play("fall")
+	character.standing_hitbox.disabled = false
+
+
+func exit() -> void:
+	character.standing_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:

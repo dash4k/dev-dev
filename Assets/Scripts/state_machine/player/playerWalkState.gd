@@ -9,7 +9,11 @@ func enter(_msg: Dictionary = {}) -> void:
 	initial_direction = _msg.get("direction", 0.0)
 	if not character.roll_on_cooldown:
 		character.setup_rolling(initial_direction)
-		
+	character.standing_hitbox.disabled = false
+
+
+func exit() -> void:
+	character.standing_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:

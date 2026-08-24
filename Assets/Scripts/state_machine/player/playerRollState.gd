@@ -9,6 +9,11 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("roll")
 	character.velocity.x = initial_direction * character.SPEED * character.ROLLING_SPEED_MULTIPLIER
 	character.trigger_rolling()
+	character.ducking_hitbox.disabled = false
+
+
+func exit() -> void:
+	character.ducking_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:

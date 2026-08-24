@@ -11,6 +11,15 @@ func enter(_msg: Dictionary = {}) -> void:
 		character.setup_rolling(initial_direction)
 	if not character.allow_sliding and character.allow_sliding_timer.time_left == 0:
 		character.allow_sliding_timer.start(1)
+	character.standing_hitbox.disabled = false
+
+
+func exit() -> void:
+	if character.allow_sliding_timer.time_left > 0:
+		character.allow_sliding_timer.stop()
+	character.allow_sliding = false
+	character.standing_hitbox.disabled = true
+	return
 
 
 func physics_update(_delta: float) -> void:
@@ -51,10 +60,3 @@ func physics_update(_delta: float) -> void:
 		return
 
 	character.velocity.x = direction * character.SPEED * character.RUNNING_SPEED_MULTIPLIER
-
-
-func exit() -> void:
-	if character.allow_sliding_timer.time_left > 0:
-		character.allow_sliding_timer.stop()
-	character.allow_sliding = false
-	return

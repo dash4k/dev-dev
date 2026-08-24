@@ -10,6 +10,11 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("jump")
 	character.jump_timer.start(0.5)
 	character.jumping_timer = true
+	character.standing_hitbox.disabled = false
+
+
+func exit() -> void:
+	character.standing_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:

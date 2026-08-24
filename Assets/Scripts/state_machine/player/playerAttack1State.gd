@@ -7,6 +7,11 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("attack_sword_1")
 	character.attack_1 = true
 	character.velocity.x = 0.0
+	character.standing_hitbox.disabled = false
+
+
+func exit() -> void:
+	character.standing_hitbox.disabled = true
 
 
 func physics_update(_delta) -> void:
