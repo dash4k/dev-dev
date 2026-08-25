@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://tw4kjcg1oh58"]
+
+[ext_resource type="Texture2D" uid="uid://cgwvpgdg2lwnl" path="res://Assets/Sprites/Main Character/Default Skin/Tilemap (Super Basic)/Basic Tilemap.png" id="1_gbjqq"]
+[ext_resource type="Script" uid="uid://bj68nfvld8lfh" path="res://Assets/Scripts/bullet.gd" id="1_ry04a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ry04a"]
+atlas = ExtResource("1_gbjqq")
+region = Rect2(27, 28, 9, 4)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gn42"]
+atlas = ExtResource("1_gbjqq")
+region = Rect2(63, 28, 9, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w41u0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ry04a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gn42")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
+size = Vector2(9, 4)
+
+[node name="Bullet" type="Area2D" unique_id=692400249 groups=["player"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_ry04a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1823873168]
+sprite_frames = SubResource("SpriteFrames_w41u0")
+frame_progress = 0.9957475
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2064973467]
+shape = SubResource("RectangleShape2D_n5733")
+
+[node name="Timer" type="Timer" parent="." unique_id=846877537]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
