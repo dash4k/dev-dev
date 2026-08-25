@@ -33,9 +33,12 @@
 [ext_resource type="Script" uid="uid://dtn654hb1rx3t" path="res://Assets/Scripts/state_machine/player/playerHurtState.gd" id="16_7578i"]
 [ext_resource type="Script" uid="uid://dyvebc8c2k10w" path="res://Assets/Scripts/state_machine/player/playerDeathState.gd" id="17_mdvb1"]
 [ext_resource type="Script" uid="uid://by474lsdj1rq2" path="res://Assets/Scripts/state_machine/player/playerSlideState.gd" id="18_mdvb1"]
+[ext_resource type="Script" uid="uid://b4wbpn24t0tcm" path="res://Assets/Scripts/state_machine/player/playerPistolShootState.gd" id="19_rgkdp"]
 [ext_resource type="Script" uid="uid://cum141y4brui3" path="res://Assets/Scripts/state_machine/stateMachine.gd" id="20_dsi02"]
+[ext_resource type="Script" uid="uid://cpp85j5atrquo" path="res://Assets/Scripts/state_machine/player/playerPistolIdleState.gd" id="20_r5ifs"]
 [ext_resource type="Script" uid="uid://b7l05rb7dbknb" path="res://Assets/Scripts/state_machine/player/playerIdleState.gd" id="21_eprmk"]
 [ext_resource type="Script" uid="uid://coi4u8c8euuhb" path="res://Assets/Scripts/state_machine/player/playerWalkState.gd" id="22_ytees"]
+[ext_resource type="Texture2D" uid="uid://thuxa1c6uqsc" path="res://Assets/Sprites/Main Character/Default Skin/Shooting (two-handed)/player shoot 2H 48x48.png" id="34_tx0dr"]
 [ext_resource type="Texture2D" uid="uid://di5cr1s5oxsfp" path="res://Assets/Sprites/Main Character/Default Skin/Slide/Player Slide 48x48.png" id="36_vjh5i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kovqw"]
@@ -461,6 +464,50 @@ region = Rect2(336, 0, 48, 48)
 [sub_resource type="AtlasTexture" id="AtlasTexture_d6hru"]
 atlas = ExtResource("3_t1xgp")
 region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqoai"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ialih"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhdcl"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_am22v"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jl1fx"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0lf6e"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72t55"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlhpx"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vshk8"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5u0p1"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30s61"]
+atlas = ExtResource("34_tx0dr")
+region = Rect2(432, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qsmut"]
 atlas = ExtResource("9_vy5gb")
@@ -973,6 +1020,49 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_hqoai")
+}],
+"loop": 1,
+"name": &"pistol_idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ialih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhdcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_am22v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jl1fx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0lf6e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72t55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlhpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vshk8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5u0p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30s61")
+}],
+"loop": 0,
+"name": &"pistol_shoot",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_qsmut")
 }, {
 "duration": 1.0,
@@ -1166,10 +1256,16 @@ script = ExtResource("17_mdvb1")
 [node name="Slide" type="Node" parent="StateMachine" unique_id=23875807]
 script = ExtResource("18_mdvb1")
 
+[node name="PistolShoot" type="Node" parent="StateMachine" unique_id=1879864898]
+script = ExtResource("19_rgkdp")
+
+[node name="PistolIdle" type="Node" parent="StateMachine" unique_id=1725097917]
+script = ExtResource("20_r5ifs")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"slide"
+animation = &"pistol_shoot"
 autoplay = "idle"
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
@@ -1248,6 +1344,11 @@ position = Vector2(3, 9.5)
 shape = SubResource("RectangleShape2D_xka8r")
 disabled = true
 
+[node name="PistolMuzzle" type="Marker2D" parent="." unique_id=1578026161]
+position = Vector2(17, -23)
+
+[node name="PistolTimer" type="Timer" parent="." unique_id=1875379422]
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="JumpingTimers/LandTimer" to="." method="_on_land_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/JumpTimer" to="." method="_on_jump_timer_timeout"]
@@ -1260,3 +1361,4 @@ disabled = true
 [connection signal="area_entered" from="LadderDetector" to="." method="_on_ladder_detector_area_entered"]
 [connection signal="area_exited" from="LadderDetector" to="." method="_on_ladder_detector_area_exited"]
 [connection signal="body_entered" from="SwordHitboxes" to="." method="_on_sword_hitboxes_body_entered"]
+[connection signal="timeout" from="PistolTimer" to="." method="_on_pistol_timer_timeout"]

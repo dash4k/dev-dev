@@ -407,12 +407,13 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oklsc"]
-size = Vector2(16.5, 14)
+size = Vector2(42.5, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tauvr"]
 size = Vector2(46, 19)
 
 [node name="Slime" unique_id=329681865 instance=ExtResource("1_oklsc")]
+knockback_strength = 2.0
 hitbox_active_frames = Array[int]([10, 11, 12, 13, 14, 15, 16])
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
@@ -421,7 +422,7 @@ autoplay = "idle"
 frame = 18
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=620716050]
-position = Vector2(0.75, -9)
+position = Vector2(13.75, -18)
 shape = SubResource("RectangleShape2D_oklsc")
 
 [node name="AttackHitboxes" parent="." index="3" unique_id=2146546361]

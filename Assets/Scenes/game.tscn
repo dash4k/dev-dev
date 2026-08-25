@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
 [ext_resource type="PackedScene" uid="uid://b4gvpj8ua3ogp" path="res://Assets/Scenes/ladder.tscn" id="3_lcp10"]
 [ext_resource type="PackedScene" uid="uid://javq12ob2ilr" path="res://Assets/Scenes/ladder_top.tscn" id="4_pb48a"]
+[ext_resource type="PackedScene" uid="uid://dp8wk3mduocje" path="res://Assets/Scenes/slime.tscn" id="5_hni1o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -201,7 +202,7 @@ texture = ExtResource("1_nbu75")
 8:13/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_lcp10"]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 3
 physics_layer_0/collision_mask = 2
 sources/0 = SubResource("TileSetAtlasSource_pfbgl")
 
@@ -250,3 +251,6 @@ shape = SubResource("RectangleShape2D_lcp10")
 
 [node name="LadderTop2" parent="Ladder2" unique_id=1656581276 instance=ExtResource("4_pb48a")]
 position = Vector2(414, -205)
+
+[node name="Slime" parent="." unique_id=329681865 instance=ExtResource("5_hni1o")]
+position = Vector2(296, 1)
