@@ -60,7 +60,7 @@ func _calculate_range() -> void:
 	dist_to_body = global_position.distance_to(player.global_position)
 
 
-func take_damage(damage: int, source_position: Vector2 = global_position) -> void:
+func take_damage(damage: int, source_position: Vector2 = global_position, knockback_strength: int = knockback_strength) -> void:
 	if is_dead:
 		return
 	
