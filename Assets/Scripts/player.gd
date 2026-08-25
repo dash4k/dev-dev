@@ -60,6 +60,13 @@ var attack_2 := false
 @onready var sword_hitbox_4: CollisionShape2D = $SwordHitboxes/SwordHitbox_4
 @onready var sword_hitbox_5: CollisionShape2D = $SwordHitboxes/SwordHitbox_5
 
+# Shooting variables
+var shooting := false
+var aiming := false
+var bullet := preload("res://Assets/Scenes/bullet.tscn")
+@onready var pistol_muzzle: Marker2D = $PistolMuzzle
+@onready var pistol_timer: Timer = $PistolTimer
+
 # Combat variables
 var hp_max := 100
 var hp := hp_max
@@ -139,9 +146,11 @@ func change_direction(direction: float) -> void:
 	if direction < 0:
 		animated_sprite.flip_h = true
 		sword_hitboxes.scale.x = -1
+		pistol_muzzle.position.x = -abs(pistol_muzzle.position.x)
 	elif direction > 0:
 		animated_sprite.flip_h = false
 		sword_hitboxes.scale.x = 1
+		pistol_muzzle.position.x = abs(pistol_muzzle.position.x)
 
 
 func setup_rolling(direction: float) -> void:
@@ -154,6 +163,19 @@ func setup_rolling(direction: float) -> void:
 				moving_right = true
 			roll_timer.start(0.2)
 			on_roll_timer = true
+
+
+func trigger_shooting() -> void:
+	shooting = true
+	aiming = true
+	pistol_timer.start(1.5)
+
+
+func spawn_bullet() -> void:
+	var bullet_instance = bullet.instantiate()
+	bullet_instance.global_position = pistol_muzzle.global_position
+	bullet_instance.direction = -1.0 if animated_sprite.flip_h else 1.0
+	get_parent().add_child(bullet_instance)
 
 
 func _on_land_timer_timeout() -> void:
@@ -192,7 +214,8 @@ func _on_roll_timer_timeout() -> void:
 func _on_sword_hitboxes_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		var damage = 10 if attack_1 else 5
-		body.take_damage(damage, global_position)
+		var knockback = 150 if attack_1 else 100
+		body.take_damage(damage, global_position, knockback)
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
@@ -204,6 +227,8 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		hurting = false
 	elif animated_sprite.animation == "slide":
 		sliding = false
+	elif animated_sprite.animation == "pistol_shoot":
+		shooting = false
 	return
 
 
@@ -228,3 +253,7 @@ func _on_ladder_detector_area_exited(area: Area2D) -> void:
 func _on_allow_sliding_timer_timeout() -> void:
 	allow_sliding = true
 	return
+
+
+func _on_pistol_timer_timeout() -> void:
+	aiming = false
