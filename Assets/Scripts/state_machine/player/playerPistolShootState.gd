@@ -1,5 +1,6 @@
 extends State
 
+# Player is shooting (shoot input is pressed)
 var bullet_spawn := false
 
 
