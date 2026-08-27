@@ -46,8 +46,18 @@ const SLIDING_SPEED_MULTIPLIER := 2
 
 # Climbing variables
 var current_ladder: Area2D = null
+var current_ledge: Area2D = null
 var on_ladder := false
 var at_ladder_top := false
+var at_ledge_top := false
+var ledge_climbing := false
+var ledge_climbing_allow_ascending := false
+var ladder_detector_shape: RectangleShape2D = null
+var ladder_detector_top_local_offset := 0.0
+var ledge_top_shape: RectangleShape2D = null
+var ledge_bottom_y := 0.0
+@onready var ladder_detector_collision_shape_2d: CollisionShape2D = $LadderDetector/CollisionShape2D
+@onready var footing_hitbox: Area2D = $FootingHitbox
 
 # Attacking variables
 var attacking := false
@@ -84,8 +94,13 @@ var knockback_friction = 800.0
 @onready var state_machine: Node = $StateMachine
 
 
+func _ready() -> void:
+	ladder_detector_shape = ladder_detector_collision_shape_2d.shape
+	ladder_detector_top_local_offset = ladder_detector_collision_shape_2d.position.y - ladder_detector_shape.size.y / 2
+
+
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	 # Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -146,10 +161,12 @@ func change_direction(direction: float) -> void:
 	if direction < 0:
 		animated_sprite.flip_h = true
 		sword_hitboxes.scale.x = -1
+		footing_hitbox.scale.x = -1
 		pistol_muzzle.position.x = -abs(pistol_muzzle.position.x)
 	elif direction > 0:
 		animated_sprite.flip_h = false
 		sword_hitboxes.scale.x = 1
+		footing_hitbox.scale.x = 1
 		pistol_muzzle.position.x = abs(pistol_muzzle.position.x)
 
 
@@ -229,6 +246,8 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		sliding = false
 	elif animated_sprite.animation == "pistol_shoot":
 		shooting = false
+	elif animated_sprite.animation == "ledge_climb" or animated_sprite.animation == "ledge_grab_climb":
+		ledge_climbing = false
 	return
 
 
@@ -240,6 +259,13 @@ func _on_ladder_detector_area_entered(area: Area2D) -> void:
 	if area.is_in_group("ladder_tops"):
 		at_ladder_top = true
 
+	if area.is_in_group("ledge_tops"):
+			current_ledge = area
+			at_ledge_top = true
+			var ladder_collision_shape_2d: CollisionShape2D = area.get_node("CollisionShape2D")
+			ledge_top_shape = ladder_collision_shape_2d.shape
+			ledge_bottom_y = ladder_collision_shape_2d.global_position.y + ledge_top_shape.size.y / 2
+
 
 func _on_ladder_detector_area_exited(area: Area2D) -> void:
 	if area == current_ladder:
@@ -249,6 +275,9 @@ func _on_ladder_detector_area_exited(area: Area2D) -> void:
 	if area.is_in_group("ladder_tops"):
 		at_ladder_top = false
 
+	if area.is_in_group("ledge_tops"):
+		at_ledge_top = false
+
 
 func _on_allow_sliding_timer_timeout() -> void:
 	allow_sliding = true
@@ -257,3 +286,8 @@ func _on_allow_sliding_timer_timeout() -> void:
 
 func _on_pistol_timer_timeout() -> void:
 	aiming = false
+
+
+func _on_footing_hitbox_area_entered(area: Area2D) -> void:
+	if area.is_in_group("ledge_tops"):
+		ledge_climbing_allow_ascending = false
