@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b4gvpj8ua3ogp" path="res://Assets/Scenes/ladder.tscn" id="3_lcp10"]
 [ext_resource type="PackedScene" uid="uid://javq12ob2ilr" path="res://Assets/Scenes/ladder_top.tscn" id="4_pb48a"]
 [ext_resource type="PackedScene" uid="uid://dp8wk3mduocje" path="res://Assets/Scenes/slime.tscn" id="5_hni1o"]
+[ext_resource type="PackedScene" uid="uid://de5sp84qj4kse" path="res://Assets/Scenes/ledge_top.tscn" id="5_iusbg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -52,6 +53,7 @@ texture = ExtResource("1_nbu75")
 7:2/0 = 0
 8:2/0 = 0
 9:2/0 = 0
+9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 10:2/0 = 0
 11:2/0 = 0
 12:2/0 = 0
@@ -71,6 +73,7 @@ texture = ExtResource("1_nbu75")
 7:3/0 = 0
 8:3/0 = 0
 9:3/0 = 0
+9:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 10:3/0 = 0
 11:3/0 = 0
 12:3/0 = 0
@@ -88,6 +91,7 @@ texture = ExtResource("1_nbu75")
 7:4/0 = 0
 8:4/0 = 0
 9:4/0 = 0
+9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 10:4/0 = 0
 11:4/0 = 0
 12:4/0 = 0
@@ -210,12 +214,15 @@ sources/0 = SubResource("TileSetAtlasSource_pfbgl")
 size = Vector2(13, 143)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lcp10"]
-size = Vector2(16, 206)
+size = Vector2(16, 143)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w41u0"]
+size = Vector2(16, 143)
 
 [node name="Game" type="Node2D" unique_id=517282665]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=326991520]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAAAAAABAAMAAAADAAAAAAABAAMAAAAEAAAAAAABAAMAAAAFAAAAAAABAAMAAAAGAAAAAAABAAMAAAAHAAAAAAABAAMAAAAIAAAAAAABAAMAAAAJAAAAAAABAAMAAAAKAAAAAAABAAMAAAALAAAAAAABAAMAAAAMAAAAAAABAAMAAAANAAAAAAABAAMAAAAOAAAAAAABAAMAAAAPAAAAAAABAAMAAAAQAAAAAAABAAMAAAARAAAAAAABAAMAAAASAAAAAAABAAMAAAATAAAAAAABAAMAAAAUAAAAAAABAAMAAAAVAAAAAAABAAMAAAAWAAAAAAABAAMAAAAXAAAAAAABAAMAAAAYAAAAAAABAAMAAAAZAAAAAAABAAMAAAAaAAAAAAABAAMAAAAbAAAAAAABAAMAAAAcAAAAAAABAAMAAAAdAAAAAAABAAMAAAAeAAAAAAABAAMAAAAfAAAAAAABAAMAAAAgAAAAAAABAAMAAAAhAAAAAAABAAMAAAAiAAAAAAABAAMAAAAjAAAAAAACAAMAAAAQAPf/AAANAAAAAAAQAPj/AAANAAEAAAAQAPn/AAANAAIAAAAQAPr/AAANAAAAAAAQAPv/AAANAAEAAAAQAPz/AAANAAIAAAAQAP3/AAANAAAAAAAQAP7/AAANAAEAAAAQAP//AAANAAIAAAAaAPf/AAAOAAAAAAAaAPj/AAAOAAEAAAAbAPf/AAAPAAAAAAAbAPj/AAAPAAEAAAAaAPn/AAAOAAAAAAAaAPr/AAAOAAEAAAAbAPn/AAAPAAAAAAAbAPr/AAAPAAEAAAAaAPv/AAAOAAAAAAAaAPz/AAAOAAEAAAAbAPv/AAAPAAAAAAAbAPz/AAAPAAEAAAAaAP3/AAAOAAAAAAAaAP7/AAAOAAEAAAAbAP3/AAAPAAAAAAAbAP7/AAAPAAEAAAAaAP//AAAOAAAAAAAbAP//AAAPAAAAAAAaAPX/AAAOAAAAAAAaAPb/AAAOAAEAAAAaAPP/AAAOAAAAAAAaAPT/AAAOAAEAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAAAAAABAAMAAAADAAAAAAABAAMAAAAEAAAAAAABAAMAAAAFAAAAAAABAAMAAAAGAAAAAAABAAMAAAAHAAAAAAABAAMAAAAIAAAAAAABAAMAAAAJAAAAAAABAAMAAAAKAAAAAAABAAMAAAALAAAAAAABAAMAAAAMAAAAAAABAAMAAAANAAAAAAABAAMAAAAOAAAAAAABAAMAAAAPAAAAAAABAAMAAAAQAAAAAAABAAMAAAARAAAAAAABAAMAAAASAAAAAAABAAMAAAATAAAAAAABAAMAAAAUAAAAAAABAAMAAAAVAAAAAAABAAMAAAAWAAAAAAABAAMAAAAXAAAAAAABAAMAAAAYAAAAAAABAAMAAAAZAAAAAAABAAMAAAAaAAAAAAABAAMAAAAbAAAAAAABAAMAAAAcAAAAAAABAAMAAAAdAAAAAAABAAMAAAAeAAAAAAABAAMAAAAfAAAAAAABAAMAAAAgAAAAAAABAAMAAAAhAAAAAAABAAMAAAAiAAAAAAABAAMAAAAjAAAAAAACAAMAAAAQAPf/AAANAAAAAAAQAPj/AAANAAEAAAAQAPn/AAANAAIAAAAQAPr/AAANAAAAAAAQAPv/AAANAAEAAAAQAPz/AAANAAIAAAAQAP3/AAANAAAAAAAQAP7/AAANAAEAAAAQAP//AAANAAIAAAAaAPf/AAAOAAAAAAAaAPj/AAAOAAEAAAAaAPn/AAAOAAAAAAAaAPr/AAAOAAEAAAAaAPv/AAAOAAAAAAAaAPz/AAAOAAEAAAAaAP3/AAAOAAAAAAAaAP7/AAAOAAEAAAAbAPf/AAAOAAEAAAAbAPj/AAAOAAAAAAAbAPn/AAAOAAEAAAAbAPr/AAAOAAAAAAAbAPv/AAAOAAEAAAAbAPz/AAAOAAAAAAAbAP3/AAAOAAEAAAAbAP7/AAAOAAAAAAAbAP//AAAOAAEAAAAaAP//AAAOAAAAAAAKAPv/AAAJAAIAAAAKAPz/AAAJAAMAAAAKAP3/AAAJAAMAAAAKAP//AAAJAAQAAAAKAP7/AAAJAAMAAAA=")
 tile_set = SubResource("TileSet_lcp10")
 
 [node name="Player" parent="." unique_id=1397218673 instance=ExtResource("1_pfbgl")]
@@ -246,11 +253,27 @@ position = Vector2(417, -43)
 climb_type = "right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder2/Ladder" unique_id=1284696403]
-position = Vector2(-3, -61)
+position = Vector2(-3, -29.5)
 shape = SubResource("RectangleShape2D_lcp10")
 
-[node name="LadderTop2" parent="Ladder2" unique_id=1656581276 instance=ExtResource("4_pb48a")]
-position = Vector2(414, -205)
+[node name="LedgeTop" parent="Ladder2" unique_id=30110827 instance=ExtResource("5_iusbg")]
+position = Vector2(413, -142)
 
 [node name="Slime" parent="." unique_id=329681865 instance=ExtResource("5_hni1o")]
 position = Vector2(296, 1)
+
+[node name="Ladder3" type="Node" parent="." unique_id=1092830786]
+
+[node name="Ladder" parent="Ladder3" unique_id=480824707 instance=ExtResource("3_lcp10")]
+position = Vector2(455, -73)
+climb_type = "left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder3/Ladder" unique_id=1682706703]
+position = Vector2(-1, 0.5)
+shape = SubResource("RectangleShape2D_w41u0")
+
+[node name="LedgeTop" parent="Ladder3/Ladder" unique_id=1752154834 instance=ExtResource("5_iusbg")]
+position = Vector2(0, -69)
+
+[node name="LedgeTop" parent="." unique_id=1830771248 instance=ExtResource("5_iusbg")]
+position = Vector2(155, -74)
