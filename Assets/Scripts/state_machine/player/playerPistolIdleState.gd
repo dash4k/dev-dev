@@ -1,5 +1,7 @@
 extends State
 
+# Player is idling with pistol (seconds after player was shooting)
+
 
 func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("pistol_idle")

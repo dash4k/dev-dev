@@ -8,13 +8,17 @@ func enter(_msg: Dictionary = {}) -> void:
 
 	character.global_position.x = character.current_ladder.global_position.x
 
+	if character.at_ledge_top:
+		character.global_position.y = character.ledge_bottom_y - character.ladder_detector_top_local_offset
+
 	if character.current_ladder.climb_type == "back":
 		character.animated_sprite.play("climb_back")
 	else:
 		character.animated_sprite.play("climb_side")
 		if character.current_ladder.climb_type == "left":
 			character.change_direction(-1.0)
-		character.change_direction(1.0)
+		else:
+			character.change_direction(1.0)
 
 	character.velocity.x = 0.0
 	character.velocity.y = 0.0
@@ -45,10 +49,23 @@ func physics_update(_delta: float) -> void:
 				state_machine.transition_to("fall")
 				return
 
+	if character.at_ledge_top:
+		if Input.is_action_just_pressed("jump"):
+			state_machine.transition_to("ledgeclimb")
+			return
+		elif (
+			(character.current_ladder.climb_type == "left"
+			and Input.is_action_just_pressed("move_right"))
+			or (character.current_ladder.climb_type == "right"
+			and Input.is_action_just_pressed("move_left"))
+		):
+			state_machine.transition_to("fall")
+			return
+
 	var direction := Input.get_axis("jump", "down")
 	if direction:
 		character.velocity.y = direction * character.SPEED
-		if character.at_ladder_top and character.velocity.y < 0:
+		if (character.at_ladder_top or character.at_ledge_top) and character.velocity.y < 0:
 			character.velocity.y = 0
 			character.animated_sprite.pause()
 			return

@@ -36,9 +36,11 @@
 [ext_resource type="Script" uid="uid://b4wbpn24t0tcm" path="res://Assets/Scripts/state_machine/player/playerPistolShootState.gd" id="19_rgkdp"]
 [ext_resource type="Script" uid="uid://cum141y4brui3" path="res://Assets/Scripts/state_machine/stateMachine.gd" id="20_dsi02"]
 [ext_resource type="Script" uid="uid://cpp85j5atrquo" path="res://Assets/Scripts/state_machine/player/playerPistolIdleState.gd" id="20_r5ifs"]
+[ext_resource type="Script" uid="uid://d004lubyscowg" path="res://Assets/Scripts/state_machine/player/playerLedgeClimbState.gd" id="21_c0qrj"]
 [ext_resource type="Script" uid="uid://b7l05rb7dbknb" path="res://Assets/Scripts/state_machine/player/playerIdleState.gd" id="21_eprmk"]
 [ext_resource type="Script" uid="uid://coi4u8c8euuhb" path="res://Assets/Scripts/state_machine/player/playerWalkState.gd" id="22_ytees"]
 [ext_resource type="Texture2D" uid="uid://thuxa1c6uqsc" path="res://Assets/Sprites/Main Character/Default Skin/Shooting (two-handed)/player shoot 2H 48x48.png" id="34_tx0dr"]
+[ext_resource type="Texture2D" uid="uid://dltw4pn0mge3c" path="res://Assets/Sprites/Main Character/Default Skin/Ledge Grab-Climb/player ledge climb 48x48.png" id="36_tk7rj"]
 [ext_resource type="Texture2D" uid="uid://di5cr1s5oxsfp" path="res://Assets/Sprites/Main Character/Default Skin/Slide/Player Slide 48x48.png" id="36_vjh5i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kovqw"]
@@ -464,6 +466,26 @@ region = Rect2(336, 0, 48, 48)
 [sub_resource type="AtlasTexture" id="AtlasTexture_d6hru"]
 atlas = ExtResource("3_t1xgp")
 region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqy0n"]
+atlas = ExtResource("36_tk7rj")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_veqq0"]
+atlas = ExtResource("36_tk7rj")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffora"]
+atlas = ExtResource("36_tk7rj")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61jbc"]
+atlas = ExtResource("36_tk7rj")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5r3h"]
+atlas = ExtResource("36_tk7rj")
+region = Rect2(0, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqoai"]
 atlas = ExtResource("34_tx0dr")
@@ -1020,6 +1042,43 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_yqy0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_veqq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffora")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61jbc")
+}],
+"loop": 0,
+"name": &"ledge_climb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v5r3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqy0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_veqq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffora")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61jbc")
+}],
+"loop": 0,
+"name": &"ledge_grab_climb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_hqoai")
 }],
 "loop": 1,
@@ -1200,6 +1259,9 @@ size = Vector2(14, 33)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xka8r"]
 size = Vector2(20, 11)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
+size = Vector2(4, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=1432088565 groups=["player"]]
 collision_layer = 2
 script = ExtResource("1_7dd06")
@@ -1262,11 +1324,15 @@ script = ExtResource("19_rgkdp")
 [node name="PistolIdle" type="Node" parent="StateMachine" unique_id=1725097917]
 script = ExtResource("20_r5ifs")
 
+[node name="LedgeClimb" type="Node" parent="StateMachine" unique_id=473078886]
+script = ExtResource("21_c0qrj")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"pistol_shoot"
+animation = &"ledge_climb"
 autoplay = "idle"
+frame = 2
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
 position = Vector2(0, -14)
@@ -1349,6 +1415,12 @@ position = Vector2(17, -23)
 
 [node name="PistolTimer" type="Timer" parent="." unique_id=1875379422]
 
+[node name="FootingHitbox" type="Area2D" parent="." unique_id=261674202]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FootingHitbox" unique_id=553394164]
+position = Vector2(8, -8.5)
+shape = SubResource("RectangleShape2D_n5733")
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="JumpingTimers/LandTimer" to="." method="_on_land_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/JumpTimer" to="." method="_on_jump_timer_timeout"]
@@ -1362,3 +1434,4 @@ position = Vector2(17, -23)
 [connection signal="area_exited" from="LadderDetector" to="." method="_on_ladder_detector_area_exited"]
 [connection signal="body_entered" from="SwordHitboxes" to="." method="_on_sword_hitboxes_body_entered"]
 [connection signal="timeout" from="PistolTimer" to="." method="_on_pistol_timer_timeout"]
+[connection signal="area_entered" from="FootingHitbox" to="." method="_on_footing_hitbox_area_entered"]

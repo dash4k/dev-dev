@@ -23,9 +23,13 @@ func physics_update(_delta: float) -> void:
 
 	character.velocity.x = direction * character.SPEED * speed_multiplier
 
-	if character.jumping_timer and not character.double_jump_on_cooldown and Input.is_action_just_pressed("jump"):
-		state_machine.transition_to("doublejump", {"speed_multiplier": speed_multiplier})
-		return
+	if Input.is_action_just_pressed("jump"):
+		if character.at_ledge_top:
+			state_machine.transition_to("ledgeclimb")
+			return
+		elif character.jumping_timer and not character.double_jump_on_cooldown:
+			state_machine.transition_to("doublejump", {"speed_multiplier": speed_multiplier})
+			return
 
 	if character.velocity.y >= 0:
 		state_machine.transition_to("fall", {"speed_multiplier": speed_multiplier})

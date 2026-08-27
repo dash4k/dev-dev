@@ -29,6 +29,7 @@ enemies=""
 player=""
 ladders=""
 ladder_tops=""
+ledge_tops=""
 
 [input]
 

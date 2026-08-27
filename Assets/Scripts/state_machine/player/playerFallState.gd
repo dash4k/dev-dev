@@ -15,6 +15,10 @@ func exit() -> void:
 
 
 func physics_update(_delta: float) -> void:
+	if character.at_ledge_top and Input.is_action_just_pressed("jump"):
+		state_machine.transition_to("ledgeclimb")
+		return
+
 	if character.on_ladder and (Input.is_action_pressed("jump") or Input.is_action_pressed("down")):
 		state_machine.transition_to("climb")
 		return
