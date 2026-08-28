@@ -244,7 +244,6 @@ position_smoothing_speed = 4.0
 
 [node name="Ladder_1" parent="Ladder1" unique_id=471424321 instance=ExtResource("3_lcp10")]
 position = Vector2(264, -14)
-climb_type = "back"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder1/Ladder_1" unique_id=2065821486]
 position = Vector2(0, -58.5)
@@ -273,6 +272,7 @@ position = Vector2(296, 1)
 
 [node name="Ladder" parent="Ladder3" unique_id=480824707 instance=ExtResource("3_lcp10")]
 position = Vector2(455, -73)
+climb_type = "left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder3/Ladder" unique_id=1682706703]
 position = Vector2(-1, 0.5)
