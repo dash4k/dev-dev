@@ -13,7 +13,7 @@ func enter(_msg: Dictionary = {}) -> void:
 
 func exit() -> void:
 	character.double_jump_on_cooldown = true
-	character.double_jump_cooldown.start(2)
+	character.double_jump_cooldown.start(10)
 	character.standing_hitbox.disabled = true
 
 
