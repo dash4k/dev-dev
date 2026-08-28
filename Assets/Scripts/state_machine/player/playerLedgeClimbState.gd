@@ -27,16 +27,21 @@ func physics_update(_delta: float) -> void:
 	character.velocity.x = 0
 	character.velocity.y = 0
 	if character.ledge_climbing:
-		if character.ledge_climbing_allow_ascending:
-			character.global_position.y -= 0.7
-		if character.animated_sprite.animation == "ledge_climb":
+		if character.animated_sprite.animation == "ledge_grab_climb":
+			match character.animated_sprite.frame:
+				0:
+					return
+				4:
+					character.global_position.x += (2 * direction)
+		elif character.animated_sprite.animation == "ledge_climb":
 			match character.animated_sprite.frame:
 				3:
 					character.global_position.x += (2 * direction)
-		elif character.animated_sprite.animation == "ledge_grab_climb":
-			match character.animated_sprite.frame:
-				4:
-					character.global_position.x += (2 * direction)
+		if character.ledge_climbing_allow_ascending:
+			if character.on_ladder:
+				character.global_position.y -= 0.7
+			else:
+				character.global_position.y -= 0.8
 	else:
 		state_machine.transition_to("land")
 		return

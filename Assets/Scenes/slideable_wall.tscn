@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://vjyxr74kve1h"]
+
+[ext_resource type="Script" uid="uid://ckauyujsx1kfv" path="res://Assets/Scripts/slideable_wall.gd" id="1_w1ygy"]
+
+[node name="slide_wall" type="Area2D" unique_id=480824707 groups=["slide_walls"]]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_w1ygy")

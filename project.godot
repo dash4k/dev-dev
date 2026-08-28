@@ -30,6 +30,7 @@ player=""
 ladders=""
 ladder_tops=""
 ledge_tops=""
+slide_walls=""
 
 [input]
 

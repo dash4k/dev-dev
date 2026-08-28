@@ -4,6 +4,7 @@ extends State
 
 func enter(_msg: Dictionary = {}) -> void:
 	if not character.current_ladder:
+		state_machine.transition_to("idle")
 		return
 
 	character.global_position.x = character.current_ladder.global_position.x
@@ -49,6 +50,9 @@ func physics_update(_delta: float) -> void:
 				state_machine.transition_to("fall")
 				return
 
+		if character.current_ladder.climb_type == "back" and Input.is_action_just_pressed("jump"):
+			state_machine.transition_to("jump", {"speed_multiplier": 1.0})
+			return
 	if character.at_ledge_top:
 		if Input.is_action_just_pressed("jump"):
 			state_machine.transition_to("ledgeclimb")

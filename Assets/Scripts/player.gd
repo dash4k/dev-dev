@@ -59,6 +59,12 @@ var ledge_bottom_y := 0.0
 @onready var ladder_detector_collision_shape_2d: CollisionShape2D = $LadderDetector/CollisionShape2D
 @onready var footing_hitbox: Area2D = $FootingHitbox
 
+# Wall sliding variables
+var current_wall: Area2D = null
+var on_slideable_wall := false
+var wall_slide_cooldown := false
+@onready var wall_detector: Area2D = $WallDetector
+
 # Attacking variables
 var attacking := false
 var attack_1 := false
@@ -162,11 +168,13 @@ func change_direction(direction: float) -> void:
 		animated_sprite.flip_h = true
 		sword_hitboxes.scale.x = -1
 		footing_hitbox.scale.x = -1
+		wall_detector.scale.x = -1
 		pistol_muzzle.position.x = -abs(pistol_muzzle.position.x)
 	elif direction > 0:
 		animated_sprite.flip_h = false
 		sword_hitboxes.scale.x = 1
 		footing_hitbox.scale.x = 1
+		wall_detector.scale.x = 1
 		pistol_muzzle.position.x = abs(pistol_muzzle.position.x)
 
 
@@ -291,3 +299,16 @@ func _on_pistol_timer_timeout() -> void:
 func _on_footing_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("ledge_tops"):
 		ledge_climbing_allow_ascending = false
+
+
+func _on_wall_detector_area_entered(area: Area2D) -> void:
+	if area.is_in_group("slide_walls"):
+		current_wall = area
+		on_slideable_wall = true
+
+
+func _on_wall_detector_area_exited(area: Area2D) -> void:
+	if area.is_in_group("slide_walls"):
+		current_wall = null
+		on_slideable_wall = false
+		wall_slide_cooldown = false
