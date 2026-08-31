@@ -92,6 +92,10 @@ var knockback := Vector2.ZERO
 var knockback_strength = 200.0
 var knockback_friction = 800.0
 
+# Object variables
+var interacting := false
+var current_box: CharacterBody2D = null
+
 # Hitboxes
 @onready var standing_hitbox: CollisionShape2D = $StandingHitbox
 @onready var ducking_hitbox: CollisionShape2D = $DuckingHitbox
@@ -147,9 +151,9 @@ func take_damage(damage: int, source_position: Vector2 = global_position) -> voi
 
 	if hp <= 0:
 		is_dead = true
-		state_machine.transition_to("death")
+		state_machine.call_deferred("transition_to", "death")
 	else:
-		state_machine.transition_to("hurt")
+		state_machine.call_deferred("transition_to", "hurt")
 
 
 func end_attack() -> void:
@@ -203,6 +207,15 @@ func spawn_bullet() -> void:
 	get_parent().add_child(bullet_instance)
 
 
+func turn_on_interaction(box: CharacterBody2D) -> void:
+	interacting = true
+	current_box = box
+
+
+func turn_off_interaction() -> void:
+	interacting = false
+
+
 func _on_land_timer_timeout() -> void:
 	landing = false
 
@@ -239,8 +252,8 @@ func _on_roll_timer_timeout() -> void:
 func _on_sword_hitboxes_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		var damage = 10 if attack_1 else 5
-		var knockback = 150 if attack_1 else 100
-		body.take_damage(damage, global_position, knockback)
+		var sword_knockback = 150 if attack_1 else 100
+		body.take_damage(damage, global_position, sword_knockback)
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
