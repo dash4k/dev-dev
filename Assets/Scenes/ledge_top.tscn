@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://de5sp84qj4kse"]
 
+[ext_resource type="Script" uid="uid://b7qcmo2nfar3w" path="res://Assets/Scripts/ledge_top.gd" id="1_s13ku"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
-size = Vector2(20, 4)
+size = Vector2(19, 4)
 
 [node name="LedgeTop" type="Area2D" unique_id=628935650 groups=["ledge_tops"]]
 collision_layer = 64
 collision_mask = 64
+script = ExtResource("1_s13ku")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=806206447]
 shape = SubResource("RectangleShape2D_n5733")
