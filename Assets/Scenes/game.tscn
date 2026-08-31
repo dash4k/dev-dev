@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dp8wk3mduocje" path="res://Assets/Scenes/slime.tscn" id="5_hni1o"]
 [ext_resource type="PackedScene" uid="uid://de5sp84qj4kse" path="res://Assets/Scenes/ledge_top.tscn" id="5_iusbg"]
 [ext_resource type="PackedScene" uid="uid://vjyxr74kve1h" path="res://Assets/Scenes/slideable_wall.tscn" id="7_of3jj"]
+[ext_resource type="PackedScene" uid="uid://b82sqh5j4en0w" path="res://Assets/Scenes/box.tscn" id="8_fw1vi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -264,6 +265,7 @@ shape = SubResource("RectangleShape2D_lcp10")
 
 [node name="LedgeTop" parent="Ladder2" unique_id=30110827 instance=ExtResource("5_iusbg")]
 position = Vector2(413, -142)
+climb_type = "right"
 
 [node name="Slime" parent="." unique_id=329681865 instance=ExtResource("5_hni1o")]
 position = Vector2(296, 1)
@@ -281,11 +283,9 @@ shape = SubResource("RectangleShape2D_w41u0")
 [node name="LedgeTop" parent="Ladder3/Ladder" unique_id=1752154834 instance=ExtResource("5_iusbg")]
 position = Vector2(0, -69)
 
-[node name="LedgeTop" parent="." unique_id=1830771248 instance=ExtResource("5_iusbg")]
-position = Vector2(155, -74)
-
 [node name="LedgeTop2" parent="." unique_id=1168001144 instance=ExtResource("5_iusbg")]
-position = Vector2(605, 23)
+position = Vector2(609, 23)
+climb_type = "right"
 
 [node name="slide_wall" parent="." unique_id=1305728049 instance=ExtResource("7_of3jj")]
 position = Vector2(-43, 38)
@@ -293,3 +293,10 @@ position = Vector2(-43, 38)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="slide_wall" unique_id=202822073]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_n5733")
+
+[node name="Box" parent="." unique_id=289699765 instance=ExtResource("8_fw1vi")]
+position = Vector2(62, -31)
+
+[node name="LedgeTop2" parent="Box" unique_id=2014309809 instance=ExtResource("5_iusbg")]
+position = Vector2(-11, -61)
+climb_type = "right"
