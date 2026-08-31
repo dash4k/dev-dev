@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b82sqh5j4en0w"]
+
+[ext_resource type="Texture2D" uid="uid://c45cv2ux0ygay" path="res://icon.svg" id="1_eb7ec"]
+[ext_resource type="Script" uid="uid://bychnky3i5kmq" path="res://Assets/Scripts/box.gd" id="1_vpanj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l87sl"]
+size = Vector2(22, 79)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
+size = Vector2(1, 22)
+
+[node name="Box" type="CharacterBody2D" unique_id=289699765]
+script = ExtResource("1_vpanj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1146709593]
+position = Vector2(0, -28.5)
+scale = Vector2(0.17187499, 0.6171875)
+texture = ExtResource("1_eb7ec")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=786770434]
+position = Vector2(0, -28.5)
+shape = SubResource("RectangleShape2D_l87sl")
+
+[node name="PlayerDetect" type="Area2D" parent="." unique_id=476930061]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetect" unique_id=56540302]
+position = Vector2(-11.5, 0)
+shape = SubResource("RectangleShape2D_n5733")
+
+[connection signal="body_entered" from="PlayerDetect" to="." method="_on_player_detect_body_entered"]
+[connection signal="body_exited" from="PlayerDetect" to="." method="_on_player_detect_body_exited"]
