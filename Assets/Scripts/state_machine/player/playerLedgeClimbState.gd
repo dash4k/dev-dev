@@ -6,6 +6,9 @@ var direction := 0.0
 
 func enter(_msg: Dictionary = {}) -> void:
 	direction = -1.0 if character.animated_sprite.flip_h else 1.0
+	if (direction == -1.0 and character.current_ledge.climb_type == "right") or (direction == 1.0 and character.current_ledge.climb_type == "left"):
+		state_machine.transition_to("fall")
+		return
 	if character.on_ladder:
 		character.animated_sprite.play("ledge_climb")
 	else:
