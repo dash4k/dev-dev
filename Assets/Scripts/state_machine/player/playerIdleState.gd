@@ -39,6 +39,10 @@ func physics_update(_delta: float) -> void:
 		state_machine.transition_to("crouchidle")
 		return
 
+	if character.interacting and Input.is_action_just_pressed("interact"):
+		state_machine.transition_to("objectgrabidle")
+		return
+
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction != 0:
 		if (((direction < 0 and character.moving_left) and not Input.is_action_pressed("move_right")) or ((direction > 0 and character.moving_right)  and not Input.is_action_pressed("move_left"))) and not character.roll_on_cooldown:
