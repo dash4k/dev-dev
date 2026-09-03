@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cp4kyaml10bol"]
+[gd_scene format=3 uid="uid://dbl20y2dy603d"]
 
 [ext_resource type="PackedScene" uid="uid://baj8e0dagax4v" path="res://Assets/Scenes/enemy.tscn" id="1_2wq36"]
 [ext_resource type="Texture2D" uid="uid://gf2wsjgigkes" path="res://Assets/Sprites/Enemies/Rat/rat-death.png" id="2_pg8n6"]
@@ -163,7 +163,7 @@ region = Rect2(420, 0, 70, 70)
 atlas = ExtResource("6_vxb5r")
 region = Rect2(490, 0, 70, 70)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_bwffv"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_up3uw"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -202,9 +202,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jwtbe")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
-"speed": 12.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -308,31 +308,26 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_up3uw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
 size = Vector2(20, 19)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_up3uw"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_w41u0"]
 radius = 5.0
 
-[node name="Rat" unique_id=2017950919 instance=ExtResource("1_2wq36")]
-hitbox_active_frames = Array[int]([7])
+[node name="Rat" unique_id=329681865 instance=ExtResource("1_2wq36")]
+hitbox_active_frames = Array[int]([7, 8, 9])
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
-sprite_frames = SubResource("SpriteFrames_bwffv")
-animation = &"attack"
+sprite_frames = SubResource("SpriteFrames_up3uw")
+animation = &"walk"
 autoplay = "idle"
-frame = 10
-frame_progress = 0.11147714
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=620716050]
-position = Vector2(3, -10.5)
-shape = SubResource("RectangleShape2D_up3uw")
+shape = SubResource("RectangleShape2D_n5733")
 
 [node name="AttackHitboxes" parent="." index="3" unique_id=2146546361]
 position = Vector2(24, -11)
 
 [node name="MainAttackHitbox" parent="AttackHitboxes" index="0" unique_id=1911938843]
-shape = SubResource("CircleShape2D_up3uw")
+shape = SubResource("CircleShape2D_w41u0")
 disabled = true
-
-[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]

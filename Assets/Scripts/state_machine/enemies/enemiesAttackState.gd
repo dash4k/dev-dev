@@ -9,7 +9,6 @@ func enter(_msg: Dictionary = {}) -> void:
 	if not character.is_facing_player():
 		character.animated_sprite.flip_h = !character.animated_sprite.flip_h
 	character.attacking = true
-	character.attack_timer.start(1)
 	character.alert()
 
 
