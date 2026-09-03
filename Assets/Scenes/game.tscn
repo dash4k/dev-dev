@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://de5sp84qj4kse" path="res://Assets/Scenes/ledge_top.tscn" id="5_iusbg"]
 [ext_resource type="PackedScene" uid="uid://vjyxr74kve1h" path="res://Assets/Scenes/slideable_wall.tscn" id="7_of3jj"]
 [ext_resource type="PackedScene" uid="uid://b82sqh5j4en0w" path="res://Assets/Scenes/box.tscn" id="8_fw1vi"]
+[ext_resource type="PackedScene" uid="uid://dbl20y2dy603d" path="res://Assets/Scenes/rat.tscn" id="9_tpq0m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -300,3 +301,6 @@ position = Vector2(62, -31)
 [node name="LedgeTop2" parent="Box" unique_id=2014309809 instance=ExtResource("5_iusbg")]
 position = Vector2(-11, -61)
 climb_type = "right"
+
+[node name="Rat" parent="." unique_id=1279244804 instance=ExtResource("9_tpq0m")]
+position = Vector2(250, 96)
