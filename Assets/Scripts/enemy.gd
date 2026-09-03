@@ -14,7 +14,6 @@ extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var alerted_timer: Timer = $Timers/AlertedTimer
-@onready var attack_timer: Timer = $Timers/AttackTimer
 @onready var attack_hitboxes: Area2D = $AttackHitboxes
 @onready var main_attack_hitbox: CollisionShape2D = $AttackHitboxes/MainAttackHitbox
 
@@ -102,11 +101,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 func _on_alerted_timer_timeout() -> void:
 	alerted = false
-
-
-func _on_attack_timer_timeout() -> void:
-	attacking = false
-	main_attack_hitbox.disabled = true
 
 
 func _on_attack_hitboxes_body_entered(playerBody: Node2D) -> void:
