@@ -19,6 +19,10 @@ run/main_scene="uid://cv38kt10375vl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Constants="*uid://dn3htpmbbcg4j"
+
 [display]
 
 window/vsync/vsync_mode=0
