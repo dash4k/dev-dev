@@ -79,7 +79,7 @@ var attack_2 := false
 # Shooting variables
 var shooting := false
 var aiming := false
-var bullet := preload("res://Assets/Scenes/bullet.tscn")
+var bullet := preload(Constants.SCENE_PATH.bullet)
 @onready var pistol_muzzle: Marker2D = $PistolMuzzle
 @onready var pistol_timer: Timer = $PistolTimer
 
