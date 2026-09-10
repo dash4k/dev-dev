@@ -71,9 +71,9 @@ func take_damage(damage: int, source_position: Vector2 = global_position, enemy_
 	
 	if hp <= 0:
 		is_dead = true
-		state_machine.transition_to("death")
+		state_machine.call_deferred("transition_to", "death")
 	else:
-		state_machine.transition_to("hurt")
+		state_machine.call_deferred("transition_to", "hurt")
 
 
 func is_facing_player() -> bool:

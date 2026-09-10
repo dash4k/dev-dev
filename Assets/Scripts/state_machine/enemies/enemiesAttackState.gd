@@ -12,6 +12,10 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.alert()
 
 
+func exit() -> void:
+	character.main_attack_hitbox.disabled = true
+
+
 func physics_update(_delta: float) -> void:
 	if character.attacking:
 		return

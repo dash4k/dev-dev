@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://0rau7vxo08oc"]
+
+[ext_resource type="PackedScene" uid="uid://c2rqiovw2r325" path="res://Assets/Scenes/moving_object.tscn" id="1_t1310"]
+[ext_resource type="Texture2D" uid="uid://cm4nwlx7or1j" path="res://Assets/Sprites/Extras/platform1_large.png" id="2_itnhw"]
+
+[sub_resource type="Curve2D" id="Curve2D_t1310"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -40)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
+size = Vector2(32, 4)
+
+[node name="SmallMovingPlatform" unique_id=296181038 instance=ExtResource("1_t1310")]
+curve = SubResource("Curve2D_t1310")
+
+[node name="RemoteTransform2D" parent="PathFollow2D" parent_id_path=PackedInt32Array(845175786) index="0" unique_id=87881402]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimatableBody2D" parent="." index="1" unique_id=1228777492]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" index="0" unique_id=543875639]
+texture = ExtResource("2_itnhw")
+
+[node name="CollisionShape2D" parent="AnimatableBody2D" index="1" unique_id=968674820]
+shape = SubResource("RectangleShape2D_n5733")

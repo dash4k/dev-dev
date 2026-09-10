@@ -39,10 +39,14 @@ const ROLLING_SPEED_MULTIPLIER := 2.5
 @onready var roll_cooldown: Timer = $RollingTimers/RollCooldown
 
 # Sliding variables
+var sliding_damage := 5.0
+var sliding_knockback_strength := 400.0
 var allow_sliding := false
 var sliding := false
 const SLIDING_SPEED_MULTIPLIER := 2
 @onready var allow_sliding_timer: Timer = $SlidingTimers/AllowSlidingTimer
+@onready var kick_hitbox: Area2D = $KickHitbox
+@onready var sliding_hitbox: CollisionShape2D = $KickHitbox/SlidingHitbox
 
 # Climbing variables
 var current_ladder: Area2D = null
@@ -172,12 +176,14 @@ func change_direction(direction: float) -> void:
 		animated_sprite.flip_h = true
 		sword_hitboxes.scale.x = -1
 		footing_hitbox.scale.x = -1
+		kick_hitbox.scale.x = -1
 		wall_detector.scale.x = -1
 		pistol_muzzle.position.x = -abs(pistol_muzzle.position.x)
 	elif direction > 0:
 		animated_sprite.flip_h = false
 		sword_hitboxes.scale.x = 1
 		footing_hitbox.scale.x = 1
+		kick_hitbox.scale.x = 1
 		wall_detector.scale.x = 1
 		pistol_muzzle.position.x = abs(pistol_muzzle.position.x)
 
@@ -325,3 +331,8 @@ func _on_wall_detector_area_exited(area: Area2D) -> void:
 		current_wall = null
 		on_slideable_wall = false
 		wall_slide_cooldown = false
+
+
+func _on_kick_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemies"):
+		body.take_damage(sliding_damage, global_position, sliding_knockback_strength)

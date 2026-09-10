@@ -1606,8 +1606,12 @@ size = Vector2(4, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w41u0"]
 size = Vector2(2, 4)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l87sl"]
+size = Vector2(19, 2.5)
+
 [node name="Player" type="CharacterBody2D" unique_id=1432088565 groups=["player"]]
 collision_layer = 2
+collision_mask = 17
 script = ExtResource("1_7dd06")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1420365572 node_paths=PackedStringArray("initial_state")]
@@ -1689,7 +1693,7 @@ script = ExtResource("26_ukllu")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"idle"
+animation = &"slide"
 autoplay = "idle"
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
@@ -1788,6 +1792,15 @@ collision_mask = 128
 position = Vector2(5, -31)
 shape = SubResource("RectangleShape2D_w41u0")
 
+[node name="KickHitbox" type="Area2D" parent="." unique_id=1216891594]
+collision_layer = 0
+collision_mask = 2
+
+[node name="SlidingHitbox" type="CollisionShape2D" parent="KickHitbox" unique_id=1075521589]
+position = Vector2(4.5, -1.25)
+shape = SubResource("RectangleShape2D_l87sl")
+disabled = true
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="JumpingTimers/LandTimer" to="." method="_on_land_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/JumpTimer" to="." method="_on_jump_timer_timeout"]
@@ -1804,3 +1817,4 @@ shape = SubResource("RectangleShape2D_w41u0")
 [connection signal="area_entered" from="FootingHitbox" to="." method="_on_footing_hitbox_area_entered"]
 [connection signal="area_entered" from="WallDetector" to="." method="_on_wall_detector_area_entered"]
 [connection signal="area_exited" from="WallDetector" to="." method="_on_wall_detector_area_exited"]
+[connection signal="body_entered" from="KickHitbox" to="." method="_on_kick_hitbox_body_entered"]

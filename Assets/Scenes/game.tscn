@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://vjyxr74kve1h" path="res://Assets/Scenes/slideable_wall.tscn" id="7_of3jj"]
 [ext_resource type="PackedScene" uid="uid://b82sqh5j4en0w" path="res://Assets/Scenes/box.tscn" id="8_fw1vi"]
 [ext_resource type="PackedScene" uid="uid://dbl20y2dy603d" path="res://Assets/Scenes/rat.tscn" id="9_tpq0m"]
+[ext_resource type="PackedScene" uid="uid://0rau7vxo08oc" path="res://Assets/Scenes/small_moving_platform.tscn" id="10_n7mev"]
+[ext_resource type="PackedScene" uid="uid://3i7xo8q4fqqp" path="res://Assets/Scenes/spike_wall_controller.tscn" id="11_xf01c"]
+[ext_resource type="PackedScene" uid="uid://dsufsci2kcg8a" path="res://Assets/Scenes/spike_wall.tscn" id="12_nvds3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -227,6 +230,41 @@ size = Vector2(16, 143)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
 size = Vector2(20, 158)
 
+[sub_resource type="Curve2D" id="Curve2D_yhnra"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 94, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_xf01c"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_nvds3"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_wknnu"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_g77ca"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
 [node name="Game" type="Node2D" unique_id=517282665]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=326991520]
@@ -234,6 +272,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAMAAAABAAAAAAABAAMAAAACAAAAAAABAAM
 tile_set = SubResource("TileSet_lcp10")
 
 [node name="Player" parent="." unique_id=1397218673 instance=ExtResource("1_pfbgl")]
+position = Vector2(732, -10)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=2038508188]
 position = Vector2(14, -24)
@@ -304,3 +343,33 @@ climb_type = "right"
 
 [node name="Rat" parent="." unique_id=1279244804 instance=ExtResource("9_tpq0m")]
 position = Vector2(250, 96)
+
+[node name="SmallMovingPlatform" parent="." unique_id=296181038 instance=ExtResource("10_n7mev")]
+position = Vector2(293, -142)
+curve = SubResource("Curve2D_yhnra")
+path_time = 5.0
+looping = true
+ease = 2
+transition = 7
+
+[node name="SpikeWallController" parent="." unique_id=1495775723 instance=ExtResource("11_xf01c")]
+path_time = 0.6
+stagger_delay = 0.5
+pause_at_bottom = 0.2
+ease = 0
+
+[node name="SpikeWall" parent="SpikeWallController" unique_id=869772948 instance=ExtResource("12_nvds3")]
+position = Vector2(634, -25)
+curve = SubResource("Curve2D_xf01c")
+
+[node name="SpikeWall2" parent="SpikeWallController" unique_id=1953292792 instance=ExtResource("12_nvds3")]
+position = Vector2(654, -25)
+curve = SubResource("Curve2D_nvds3")
+
+[node name="SpikeWall3" parent="SpikeWallController" unique_id=1736204822 instance=ExtResource("12_nvds3")]
+position = Vector2(674, -25)
+curve = SubResource("Curve2D_wknnu")
+
+[node name="SpikeWall4" parent="SpikeWallController" unique_id=277847489 instance=ExtResource("12_nvds3")]
+position = Vector2(694, -25)
+curve = SubResource("Curve2D_g77ca")
