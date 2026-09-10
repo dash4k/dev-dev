@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://3i7xo8q4fqqp"]
+
+[ext_resource type="Script" uid="uid://cas2y5f1xw71c" path="res://Assets/Scripts/spike_wall_controller.gd" id="1_57q50"]
+
+[node name="SpikeWallController" type="Node" unique_id=1495775723]
+script = ExtResource("1_57q50")
