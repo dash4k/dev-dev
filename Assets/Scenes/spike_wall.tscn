@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dsufsci2kcg8a"]
+
+[ext_resource type="Texture2D" uid="uid://c45cv2ux0ygay" path="res://icon.svg" id="1_j181u"]
+[ext_resource type="PackedScene" uid="uid://c2rqiovw2r325" path="res://Assets/Scenes/moving_object.tscn" id="1_jswj2"]
+[ext_resource type="Script" uid="uid://bh2p70ptfmutd" path="res://Assets/Scripts/spike.gd" id="3_f0v8v"]
+
+[sub_resource type="Curve2D" id="Curve2D_jswj2"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
+size = Vector2(20, 128)
+
+[node name="SpikeWall" unique_id=296181038 instance=ExtResource("1_jswj2")]
+curve = SubResource("Curve2D_jswj2")
+script = null
+
+[node name="RemoteTransform2D" parent="PathFollow2D" parent_id_path=PackedInt32Array(845175786) index="0" unique_id=87881402]
+remote_path = NodePath("../../AnimatableBody2D")
+
+[node name="AnimatableBody2D" parent="." index="1" unique_id=1228777492]
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" index="0" unique_id=1911032406]
+position = Vector2(1, -65)
+scale = Vector2(0.1640625, 1)
+texture = ExtResource("1_j181u")
+
+[node name="CollisionShape2D" parent="AnimatableBody2D" index="1" unique_id=968674820]
+position = Vector2(1, -65)
+shape = SubResource("RectangleShape2D_n5733")
+
+[node name="Area2D" type="Area2D" parent="AnimatableBody2D" index="2" unique_id=1847170928]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_f0v8v")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AnimatableBody2D/Area2D" index="0" unique_id=1188245201]
+polygon = PackedVector2Array(0, 0, -9, -9, 11, -9)
+
+[connection signal="body_entered" from="AnimatableBody2D/Area2D" to="AnimatableBody2D/Area2D" method="_on_body_entered"]
