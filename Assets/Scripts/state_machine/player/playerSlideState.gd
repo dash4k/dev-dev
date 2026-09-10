@@ -10,10 +10,12 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.velocity.x = initial_direction * character.SPEED * character.SLIDING_SPEED_MULTIPLIER
 	character.trigger_sliding()
 	character.ducking_hitbox.disabled = false
+	character.sliding_hitbox.disabled = false
 
 
 func exit() -> void:
 	character.ducking_hitbox.disabled = true
+	character.sliding_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:
