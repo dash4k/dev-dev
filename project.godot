@@ -94,6 +94,7 @@ interact={
 2d_physics/layer_1="environment"
 2d_physics/layer_2="entity"
 2d_physics/layer_3="Layer 3"
+2d_physics/layer_5="one_way_ground"
 2d_physics/layer_6="ladder"
 2d_physics/layer_7="ledge_top"
 2d_physics/layer_8="slideable_wall"
