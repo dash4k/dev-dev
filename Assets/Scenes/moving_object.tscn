@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c2rqiovw2r325"]
+
+[ext_resource type="Script" uid="uid://2w85w5dep1ns" path="res://Assets/Scripts/moving_object.gd" id="1_n7i40"]
+
+[sub_resource type="Curve2D" id="Curve2D_nxhtq"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -40)
+}
+point_count = 2
+
+[node name="MovingPlatform" type="Path2D" unique_id=296181038 node_paths=PackedStringArray("path_follow_2d")]
+curve = SubResource("Curve2D_nxhtq")
+script = ExtResource("1_n7i40")
+transition = 3
+path_follow_2d = NodePath("PathFollow2D")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=845175786]
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="PathFollow2D" unique_id=87881402]
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=1228777492]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" unique_id=968674820]
