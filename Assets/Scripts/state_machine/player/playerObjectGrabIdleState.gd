@@ -18,6 +18,10 @@ func physics_update(_delta: float) -> void:
 	if not character.is_on_floor():
 		state_machine.transition_to("fall")
 		return
+		
+	if not character.current_box:
+		state_machine.transition_to("idle")
+		return
 
 	if Input.is_action_just_pressed("interact"):
 		state_machine.transition_to("idle")
