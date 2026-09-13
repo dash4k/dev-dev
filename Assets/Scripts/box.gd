@@ -7,30 +7,9 @@ var interacting := false
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		turn_off_interaction()
 
-	if interacting:
-		_movement()
-	else:
-		velocity.x = 0.0
 	move_and_slide()
-
-
-func _movement() -> void:
-	var direction = Input.get_axis("move_left", "move_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = 0.0
-
-
-func _on_player_detect_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		body.turn_on_interaction(box)
-
-
-func _on_player_detect_body_exited(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		body.turn_off_interaction()
 
 
 func turn_on_interaction() -> void:
