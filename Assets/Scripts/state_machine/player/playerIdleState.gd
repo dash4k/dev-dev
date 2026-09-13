@@ -40,7 +40,10 @@ func physics_update(_delta: float) -> void:
 		return
 
 	if character.interacting and Input.is_action_just_pressed("interact"):
-		state_machine.transition_to("objectgrabidle")
+		if character.current_box:
+			state_machine.transition_to("objectgrabidle")
+		elif character.current_flower:
+			state_machine.transition_to("flowergrab")
 		return
 
 	var direction := Input.get_axis("move_left", "move_right")

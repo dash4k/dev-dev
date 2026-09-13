@@ -13,12 +13,20 @@ func enter(_msg: Dictionary = {}) -> void:
 
 func exit() -> void:
 	character.standing_hitbox.disabled = true
-	character.current_box.turn_off_interaction()
+	character.velocity.x = 0.0
+	if character.current_box:
+		character.current_box.velocity.x = 0.0
+		character.current_box.turn_off_interaction()
 
 
 func physics_update(_delta: float) -> void:
 	if not character.is_on_floor():
 		state_machine.transition_to("fall")
+		return
+
+	if not character.current_box.interacting:
+		state_machine.transition_to("idle")
+		character.turn_off_interaction_box()
 		return
 
 	if Input.is_action_just_pressed("interact"):
@@ -30,3 +38,4 @@ func physics_update(_delta: float) -> void:
 		return
 
 	character.velocity.x = pushing_speed
+	character.current_box.velocity.x = character.velocity.x

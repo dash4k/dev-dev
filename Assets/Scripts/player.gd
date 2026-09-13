@@ -98,11 +98,16 @@ var knockback_friction = 800.0
 
 # Object variables
 var interacting := false
+var grabbing := false
 var current_box: CharacterBody2D = null
+var current_flower: StaticBody2D = null
+@onready var flower_detector: Area2D = $FlowerDetector
+@onready var box_detector: Area2D = $BoxDetector
 
 # Hitboxes
 @onready var standing_hitbox: CollisionShape2D = $StandingHitbox
 @onready var ducking_hitbox: CollisionShape2D = $DuckingHitbox
+@onready var head_hitbox: CollisionShape2D = $HeadHitbox
 
 # State Machine
 @onready var state_machine: Node = $StateMachine
@@ -114,6 +119,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	print(velocity.y)
 	 # Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -178,6 +184,8 @@ func change_direction(direction: float) -> void:
 		footing_hitbox.scale.x = -1
 		kick_hitbox.scale.x = -1
 		wall_detector.scale.x = -1
+		flower_detector.scale.x = -1
+		box_detector.scale.x = -1
 		pistol_muzzle.position.x = -abs(pistol_muzzle.position.x)
 	elif direction > 0:
 		animated_sprite.flip_h = false
@@ -185,6 +193,8 @@ func change_direction(direction: float) -> void:
 		footing_hitbox.scale.x = 1
 		kick_hitbox.scale.x = 1
 		wall_detector.scale.x = 1
+		flower_detector.scale.x = 1
+		box_detector.scale.x = 1
 		pistol_muzzle.position.x = abs(pistol_muzzle.position.x)
 
 
@@ -213,13 +223,27 @@ func spawn_bullet() -> void:
 	get_parent().add_child(bullet_instance)
 
 
-func turn_on_interaction(box: CharacterBody2D) -> void:
+func turn_on_interaction_box(box: CharacterBody2D) -> void:
 	interacting = true
 	current_box = box
 
 
-func turn_off_interaction() -> void:
+func turn_off_interaction_box() -> void:
 	interacting = false
+	if current_box:
+		current_box.turn_off_interaction()
+		current_box = null
+
+
+func turn_on_interaction_flower(flower: StaticBody2D) -> void:
+	interacting = true
+	current_flower = flower
+
+
+func turn_off_interaction_flower() -> void:
+	interacting = false
+	current_flower = null
+
 
 
 func _on_land_timer_timeout() -> void:
@@ -275,6 +299,8 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		shooting = false
 	elif animated_sprite.animation == "ledge_climb" or animated_sprite.animation == "ledge_grab_climb":
 		ledge_climbing = false
+	elif animated_sprite.animation == "flower_grab":
+		grabbing = false
 	return
 
 
@@ -336,3 +362,19 @@ func _on_wall_detector_area_exited(area: Area2D) -> void:
 func _on_kick_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		body.take_damage(sliding_damage, global_position, sliding_knockback_strength)
+
+
+func _on_flower_detector_body_entered(body: Node2D) -> void:
+	turn_on_interaction_flower(body)
+
+
+func _on_flower_detector_body_exited(_body: Node2D) -> void:
+	turn_off_interaction_flower()
+
+
+func _on_box_detector_body_entered(body: Node2D) -> void:
+	turn_on_interaction_box(body)
+
+
+func _on_box_detector_body_exited(body: Node2D) -> void:
+	turn_off_interaction_box()

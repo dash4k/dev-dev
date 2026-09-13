@@ -44,6 +44,7 @@
 [ext_resource type="Script" uid="uid://itkxk4tqvwcl" path="res://Assets/Scripts/state_machine/player/playerObjectGrabIdleState.gd" id="24_gmr2b"]
 [ext_resource type="Script" uid="uid://cp03y3thmvpqq" path="res://Assets/Scripts/state_machine/player/playerObjectGrabPullState.gd" id="25_4i0g1"]
 [ext_resource type="Script" uid="uid://dr7gyh7i65e7h" path="res://Assets/Scripts/state_machine/player/playerObjectGrabPushState.gd" id="26_ukllu"]
+[ext_resource type="Script" uid="uid://nphc2va16eku" path="res://Assets/Scripts/state_machine/player/playerFlowerGrabState.gd" id="27_mkm62"]
 [ext_resource type="Texture2D" uid="uid://thuxa1c6uqsc" path="res://Assets/Sprites/Main Character/Default Skin/Shooting (two-handed)/player shoot 2H 48x48.png" id="34_tx0dr"]
 [ext_resource type="Texture2D" uid="uid://dltw4pn0mge3c" path="res://Assets/Sprites/Main Character/Default Skin/Ledge Grab-Climb/player ledge climb 48x48.png" id="36_tk7rj"]
 [ext_resource type="Texture2D" uid="uid://di5cr1s5oxsfp" path="res://Assets/Sprites/Main Character/Default Skin/Slide/Player Slide 48x48.png" id="36_vjh5i"]
@@ -338,6 +339,46 @@ region = Rect2(432, 0, 48, 48)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ggw7w"]
 atlas = ExtResource("2_w3t24")
 region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyeh5"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7eojh"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afx72"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgr80"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sf68s"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wscx2"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1e8w"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rum3l"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56p2r"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3g6yf"]
+atlas = ExtResource("2_ecf78")
+region = Rect2(432, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y7paa"]
 atlas = ExtResource("11_aq5fl")
@@ -1092,6 +1133,41 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_fyeh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7eojh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afx72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgr80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sf68s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wscx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1e8w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rum3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56p2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3g6yf")
+}],
+"loop": 0,
+"name": &"flower_grab",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_y7paa")
 }, {
 "duration": 1.0,
@@ -1582,8 +1658,8 @@ radius = 6.0
 radius = 6.0
 height = 22.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jjye"]
-size = Vector2(4, 5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lgjfi"]
+size = Vector2(6, 7)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahyfq"]
 size = Vector2(35, 5)
@@ -1600,18 +1676,27 @@ size = Vector2(14, 33)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xka8r"]
 size = Vector2(20, 11)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l87sl"]
+size = Vector2(19, 2.5)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
 size = Vector2(4, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jjye"]
+size = Vector2(4, 5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w41u0"]
 size = Vector2(2, 4)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_l87sl"]
-size = Vector2(19, 2.5)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eldyb"]
+size = Vector2(6, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gjbkw"]
+size = Vector2(3, 20)
 
 [node name="Player" type="CharacterBody2D" unique_id=1432088565 groups=["player"]]
 collision_layer = 2
-collision_mask = 17
+collision_mask = 21
 script = ExtResource("1_7dd06")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1420365572 node_paths=PackedStringArray("initial_state")]
@@ -1690,10 +1775,13 @@ script = ExtResource("25_4i0g1")
 [node name="ObjectGrabPush" type="Node" parent="StateMachine" unique_id=1477459614]
 script = ExtResource("26_ukllu")
 
+[node name="FlowerGrab" type="Node" parent="StateMachine" unique_id=1636091814]
+script = ExtResource("27_mkm62")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"slide"
+animation = &"idle"
 autoplay = "idle"
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
@@ -1701,9 +1789,70 @@ position = Vector2(0, -14)
 shape = SubResource("CapsuleShape2D_o8kuu")
 
 [node name="DuckingHitbox" type="CollisionShape2D" parent="." unique_id=1034208423]
+visible = false
 position = Vector2(0, -10)
 shape = SubResource("CapsuleShape2D_tx0dr")
 disabled = true
+
+[node name="HeadHitbox" type="CollisionShape2D" parent="." unique_id=1492737889]
+position = Vector2(-6, -23.5)
+shape = SubResource("RectangleShape2D_lgjfi")
+disabled = true
+
+[node name="SwordHitboxes" type="Area2D" parent="." unique_id=1193653096]
+visible = false
+position = Vector2(0, -16)
+collision_layer = 0
+collision_mask = 2
+
+[node name="SwordHitbox_1" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1813997990]
+position = Vector2(23.5, 2)
+shape = SubResource("RectangleShape2D_ahyfq")
+disabled = true
+
+[node name="SwordHitbox_2" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1492365272]
+position = Vector2(20, -2)
+shape = SubResource("RectangleShape2D_8qq7w")
+disabled = true
+
+[node name="SwordHitbox_3" type="CollisionShape2D" parent="SwordHitboxes" unique_id=2130503910]
+position = Vector2(7, -6)
+shape = SubResource("RectangleShape2D_yrbh7")
+disabled = true
+
+[node name="SwordHitbox_4" type="CollisionShape2D" parent="SwordHitboxes" unique_id=2145527843]
+position = Vector2(-14, -2)
+shape = SubResource("RectangleShape2D_aq5fl")
+disabled = true
+
+[node name="SwordHitbox_5" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1273018273]
+position = Vector2(3, 9.5)
+shape = SubResource("RectangleShape2D_xka8r")
+disabled = true
+
+[node name="KickHitbox" type="Area2D" parent="." unique_id=1216891594]
+visible = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="SlidingHitbox" type="CollisionShape2D" parent="KickHitbox" unique_id=1075521589]
+position = Vector2(4.5, -1.25)
+shape = SubResource("RectangleShape2D_l87sl")
+disabled = true
+
+[node name="FootingHitbox" type="Area2D" parent="." unique_id=261674202]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FootingHitbox" unique_id=553394164]
+position = Vector2(8, -8.5)
+shape = SubResource("RectangleShape2D_n5733")
+
+[node name="PistolMuzzle" type="Marker2D" parent="." unique_id=1578026161]
+visible = false
+position = Vector2(17, -23)
+
+[node name="PistolTimer" type="Timer" parent="." unique_id=1875379422]
 
 [node name="JumpingTimers" type="Node" parent="." unique_id=357638148]
 
@@ -1735,6 +1884,7 @@ one_shot = true
 [node name="AllowSlidingTimer" type="Timer" parent="SlidingTimers" unique_id=1860518841]
 
 [node name="LadderDetector" type="Area2D" parent="." unique_id=103639310]
+visible = false
 collision_layer = 0
 collision_mask = 96
 
@@ -1742,49 +1892,8 @@ collision_mask = 96
 position = Vector2(0, -25.5)
 shape = SubResource("RectangleShape2D_5jjye")
 
-[node name="SwordHitboxes" type="Area2D" parent="." unique_id=1193653096]
-position = Vector2(0, -16)
-collision_layer = 0
-collision_mask = 2
-
-[node name="SwordHitbox_1" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1813997990]
-position = Vector2(23.5, 2)
-shape = SubResource("RectangleShape2D_ahyfq")
-disabled = true
-
-[node name="SwordHitbox_2" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1492365272]
-position = Vector2(20, -2)
-shape = SubResource("RectangleShape2D_8qq7w")
-disabled = true
-
-[node name="SwordHitbox_3" type="CollisionShape2D" parent="SwordHitboxes" unique_id=2130503910]
-position = Vector2(7, -6)
-shape = SubResource("RectangleShape2D_yrbh7")
-disabled = true
-
-[node name="SwordHitbox_4" type="CollisionShape2D" parent="SwordHitboxes" unique_id=2145527843]
-position = Vector2(-14, -2)
-shape = SubResource("RectangleShape2D_aq5fl")
-disabled = true
-
-[node name="SwordHitbox_5" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1273018273]
-position = Vector2(3, 9.5)
-shape = SubResource("RectangleShape2D_xka8r")
-disabled = true
-
-[node name="PistolMuzzle" type="Marker2D" parent="." unique_id=1578026161]
-position = Vector2(17, -23)
-
-[node name="PistolTimer" type="Timer" parent="." unique_id=1875379422]
-
-[node name="FootingHitbox" type="Area2D" parent="." unique_id=261674202]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FootingHitbox" unique_id=553394164]
-position = Vector2(8, -8.5)
-shape = SubResource("RectangleShape2D_n5733")
-
 [node name="WallDetector" type="Area2D" parent="." unique_id=776465315]
+visible = false
 collision_layer = 0
 collision_mask = 128
 
@@ -1792,16 +1901,27 @@ collision_mask = 128
 position = Vector2(5, -31)
 shape = SubResource("RectangleShape2D_w41u0")
 
-[node name="KickHitbox" type="Area2D" parent="." unique_id=1216891594]
+[node name="FlowerDetector" type="Area2D" parent="." unique_id=2010549333]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 8
 
-[node name="SlidingHitbox" type="CollisionShape2D" parent="KickHitbox" unique_id=1075521589]
-position = Vector2(4.5, -1.25)
-shape = SubResource("RectangleShape2D_l87sl")
-disabled = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlowerDetector" unique_id=1519789505]
+position = Vector2(5, -5)
+shape = SubResource("RectangleShape2D_eldyb")
+
+[node name="BoxDetector" type="Area2D" parent="." unique_id=1119580157]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoxDetector" unique_id=1150978119]
+position = Vector2(6.5, -10)
+shape = SubResource("RectangleShape2D_gjbkw")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="SwordHitboxes" to="." method="_on_sword_hitboxes_body_entered"]
+[connection signal="body_entered" from="KickHitbox" to="." method="_on_kick_hitbox_body_entered"]
+[connection signal="area_entered" from="FootingHitbox" to="." method="_on_footing_hitbox_area_entered"]
+[connection signal="timeout" from="PistolTimer" to="." method="_on_pistol_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/LandTimer" to="." method="_on_land_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/JumpTimer" to="." method="_on_jump_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/DoubleJumpTimer" to="." method="_on_double_jump_timer_timeout"]
@@ -1812,9 +1932,9 @@ disabled = true
 [connection signal="timeout" from="SlidingTimers/AllowSlidingTimer" to="." method="_on_allow_sliding_timer_timeout"]
 [connection signal="area_entered" from="LadderDetector" to="." method="_on_ladder_detector_area_entered"]
 [connection signal="area_exited" from="LadderDetector" to="." method="_on_ladder_detector_area_exited"]
-[connection signal="body_entered" from="SwordHitboxes" to="." method="_on_sword_hitboxes_body_entered"]
-[connection signal="timeout" from="PistolTimer" to="." method="_on_pistol_timer_timeout"]
-[connection signal="area_entered" from="FootingHitbox" to="." method="_on_footing_hitbox_area_entered"]
 [connection signal="area_entered" from="WallDetector" to="." method="_on_wall_detector_area_entered"]
 [connection signal="area_exited" from="WallDetector" to="." method="_on_wall_detector_area_exited"]
-[connection signal="body_entered" from="KickHitbox" to="." method="_on_kick_hitbox_body_entered"]
+[connection signal="body_entered" from="FlowerDetector" to="." method="_on_flower_detector_body_entered"]
+[connection signal="body_exited" from="FlowerDetector" to="." method="_on_flower_detector_body_exited"]
+[connection signal="body_entered" from="BoxDetector" to="." method="_on_box_detector_body_entered"]
+[connection signal="body_exited" from="BoxDetector" to="." method="_on_box_detector_body_exited"]

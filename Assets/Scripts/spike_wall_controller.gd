@@ -4,7 +4,7 @@ class_name SpikeWallController
 @export var path_time := 1.0
 @export var stagger_delay := 0.15
 @export var pause_at_bottom := 0.0
-@export var ease: Tween.EaseType = Tween.EASE_OUT
+@export var ease_type: Tween.EaseType = Tween.EASE_OUT
 @export var transition: Tween.TransitionType = Tween.TRANS_QUAD
 @export var extend_together := false
 @export var retract_together := false
@@ -33,7 +33,7 @@ func move_sequence() -> void:
 		for i in path_follows.size():
 			var pf := path_follows[i]
 			tween.tween_property(pf, "progress_ratio", 1.0, path_time) \
-				.set_ease(ease) \
+				.set_ease(ease_type) \
 				.set_trans(transition)
 	else:
 		tween.set_parallel(true)
@@ -41,7 +41,7 @@ func move_sequence() -> void:
 			var pf := path_follows[i]
 			tween.tween_property(pf, "progress_ratio", 1.0, path_time) \
 				.set_delay(i * stagger_delay) \
-				.set_ease(ease) \
+				.set_ease(ease_type) \
 				.set_trans(transition)
 
 	tween.chain()
@@ -54,7 +54,7 @@ func move_sequence() -> void:
 		for i in path_follows.size():
 			var pf := path_follows[i]
 			tween.tween_property(pf, "progress_ratio", 0.0, path_time) \
-				.set_ease(ease) \
+				.set_ease(ease_type) \
 				.set_trans(transition)
 	else:
 		tween.set_parallel(true)
@@ -62,5 +62,5 @@ func move_sequence() -> void:
 			var pf := path_follows[i]
 			tween.tween_property(pf, "progress_ratio", 0.0, path_time) \
 				.set_delay(i * stagger_delay) \
-				.set_ease(ease) \
+				.set_ease(ease_type) \
 				.set_trans(transition)
