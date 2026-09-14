@@ -19,6 +19,11 @@ func exit() -> void:
 
 
 func physics_update(_delta: float) -> void:
+	if not character.is_on_floor():
+		character.start_coyote_time()
+		state_machine.transition_to("fall")
+		return
+
 	if character.sliding:
 		character.velocity.x = move_toward(character.velocity.x, 0, character.SLIDING_SPEED_MULTIPLIER * _delta)
 	else:
