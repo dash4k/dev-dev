@@ -1699,6 +1699,13 @@ collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_7dd06")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=892164322]
+position = Vector2(14, -24)
+zoom = Vector2(4, 4)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 4.0
+
 [node name="StateMachine" type="Node" parent="." unique_id=1420365572 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("20_dsi02")
 initial_state = NodePath("Idle")
@@ -1781,7 +1788,7 @@ script = ExtResource("27_mkm62")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"idle"
+animation = &"attack_sword_1"
 autoplay = "idle"
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
@@ -1868,6 +1875,8 @@ one_shot = true
 [node name="DoubleJumpCooldown" type="Timer" parent="JumpingTimers" unique_id=2036586391]
 one_shot = true
 
+[node name="CoyoteTimer" type="Timer" parent="JumpingTimers" unique_id=109619195]
+
 [node name="RollingTimers" type="Node" parent="." unique_id=1752564932]
 
 [node name="RollTimer" type="Timer" parent="RollingTimers" unique_id=104873559]
@@ -1882,6 +1891,13 @@ one_shot = true
 [node name="SlidingTimers" type="Node" parent="." unique_id=868957457]
 
 [node name="AllowSlidingTimer" type="Timer" parent="SlidingTimers" unique_id=1860518841]
+
+[node name="ResetPositionTimers" type="Node" parent="." unique_id=1578252427]
+
+[node name="ResetPositionCooldown" type="Timer" parent="ResetPositionTimers" unique_id=1568023261]
+one_shot = true
+
+[node name="ResetPositionTimer" type="Timer" parent="ResetPositionTimers" unique_id=626978313]
 
 [node name="LadderDetector" type="Area2D" parent="." unique_id=103639310]
 visible = false
@@ -1926,10 +1942,13 @@ shape = SubResource("RectangleShape2D_gjbkw")
 [connection signal="timeout" from="JumpingTimers/JumpTimer" to="." method="_on_jump_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/DoubleJumpTimer" to="." method="_on_double_jump_timer_timeout"]
 [connection signal="timeout" from="JumpingTimers/DoubleJumpCooldown" to="." method="_on_double_jump_cooldown_timeout"]
+[connection signal="timeout" from="JumpingTimers/CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
 [connection signal="timeout" from="RollingTimers/RollTimer" to="." method="_on_roll_timer_timeout"]
 [connection signal="timeout" from="RollingTimers/RollDuration" to="." method="_on_roll_duration_timeout"]
 [connection signal="timeout" from="RollingTimers/RollCooldown" to="." method="_on_roll_cooldown_timeout"]
 [connection signal="timeout" from="SlidingTimers/AllowSlidingTimer" to="." method="_on_allow_sliding_timer_timeout"]
+[connection signal="timeout" from="ResetPositionTimers/ResetPositionCooldown" to="." method="_on_reset_position_cooldown_timeout"]
+[connection signal="timeout" from="ResetPositionTimers/ResetPositionTimer" to="." method="_on_reset_position_timer_timeout"]
 [connection signal="area_entered" from="LadderDetector" to="." method="_on_ladder_detector_area_entered"]
 [connection signal="area_exited" from="LadderDetector" to="." method="_on_ladder_detector_area_exited"]
 [connection signal="area_entered" from="WallDetector" to="." method="_on_wall_detector_area_entered"]
