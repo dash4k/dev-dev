@@ -89,6 +89,11 @@ func alert() -> void:
 	alerted_timer.start(1.5)
 
 
+func death() -> void:
+	queue_free()
+	return
+
+
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if animated_sprite.animation == "death":
 		queue_free()
