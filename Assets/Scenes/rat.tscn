@@ -315,6 +315,7 @@ size = Vector2(20, 19)
 radius = 5.0
 
 [node name="Rat" unique_id=329681865 instance=ExtResource("1_2wq36")]
+detection_range = 100.0
 hitbox_active_frames = Array[int]([7, 8, 9])
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
