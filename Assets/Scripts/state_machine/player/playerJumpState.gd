@@ -5,6 +5,8 @@ var speed_multiplier := 1.0
 
 
 func enter(_msg: Dictionary = {}) -> void:
+	if character.on_coyote_time:
+		character.stop_coyote_time()
 	speed_multiplier = _msg.get("speed_multiplier", 1.0)
 	character.velocity.y = character.JUMPING_VELOCITY
 	character.animated_sprite.play("jump")

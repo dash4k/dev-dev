@@ -18,7 +18,6 @@ func physics_update(_delta: float) -> void:
 		match character.animated_sprite.frame:
 			9:
 				if character.current_flower:
-					print(character.current_flower.flower_type)
 					character.current_flower.grabbed()
 			_:
 				return

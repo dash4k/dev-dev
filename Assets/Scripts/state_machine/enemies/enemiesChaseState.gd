@@ -8,7 +8,7 @@ func enter(_msg: Dictionary = {}) -> void:
 
 
 func physics_update(_delta: float) -> void:
-	if not character.player.is_on_floor():
+	if (absf(character.global_position.y - character.player.global_position.y) > 10.0 and character.player.on_ladder) or absf(character.global_position.y - character.player.global_position.y) > 60.0:
 		state_machine.transition_to("idle")
 		return
 

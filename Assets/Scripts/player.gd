@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var camera: Camera2D = $Camera2D
 
 const SPEED := 100.0
 
@@ -8,11 +9,13 @@ const SPEED := 100.0
 var jumping_timer := false
 var double_jump := false
 var double_jump_on_cooldown := false
+var on_coyote_time := false
 const JUMPING_VELOCITY := -300.0
 const DOUBLE_JUMPING_VELOCITY_MULTIPLIER := 1.5
 @onready var jump_timer: Timer = $JumpingTimers/JumpTimer
 @onready var double_jump_timer: Timer = $JumpingTimers/DoubleJumpTimer
 @onready var double_jump_cooldown: Timer = $JumpingTimers/DoubleJumpCooldown
+@onready var coyote_timer: Timer = $JumpingTimers/CoyoteTimer
 
 # Falling variables
 @onready var land_timer: Timer = $JumpingTimers/LandTimer
@@ -109,17 +112,23 @@ var current_flower: StaticBody2D = null
 @onready var ducking_hitbox: CollisionShape2D = $DuckingHitbox
 @onready var head_hitbox: CollisionShape2D = $HeadHitbox
 
+# Reset position variables
+var allow_reset_position := true
+var prev_position : Vector2 = position
+@onready var reset_position_cooldown: Timer = $ResetPositionTimers/ResetPositionCooldown
+@onready var reset_position_timer: Timer = $ResetPositionTimers/ResetPositionTimer
+
 # State Machine
 @onready var state_machine: Node = $StateMachine
 
 
 func _ready() -> void:
+	reset_position_timer.start(5)
 	ladder_detector_shape = ladder_detector_collision_shape_2d.shape
 	ladder_detector_top_local_offset = ladder_detector_collision_shape_2d.position.y - ladder_detector_shape.size.y / 2
 
 
 func _physics_process(delta: float) -> void:
-	print(velocity.y)
 	 # Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -131,6 +140,10 @@ func _physics_process(delta: float) -> void:
 		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
 		velocity = knockback
 		move_and_slide()
+		return
+
+	if Input.is_action_just_pressed("reset") and allow_reset_position:
+		reset_player_position()
 		return
 
 	state_machine.physics_update(delta)
@@ -244,6 +257,49 @@ func turn_off_interaction_flower() -> void:
 	interacting = false
 	current_flower = null
 
+
+func teleport_to_location(new_location: Vector2) -> void:
+	position = new_location
+	await get_tree().physics_frame
+	return
+
+
+func teleport_to_spawn_point() -> void:
+	var player_start_position = get_tree().get_first_node_in_group("player_start_position")
+	position = player_start_position.position
+	return
+
+
+func check_one_way_ground_collision() -> bool:
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+
+		if collider is TileMapLayer:
+			var rid = collision.get_collider_rid()
+			var layer = PhysicsServer2D.body_get_collision_layer(rid)
+			if layer & (1 << 4):
+				return true
+		elif collider.has_method("get_collision_layer_value") and collider.get_collision_layer_value(5):
+			return true
+	return false
+
+
+func reset_player_position() -> void:
+	teleport_to_location(prev_position)
+	allow_reset_position = false
+	reset_position_cooldown.start(10)
+	return
+
+
+func start_coyote_time() -> void:
+	on_coyote_time = true
+	coyote_timer.start(1)
+
+
+func stop_coyote_time() -> void:
+	on_coyote_time = false
+	coyote_timer.stop()
 
 
 func _on_land_timer_timeout() -> void:
@@ -376,5 +432,18 @@ func _on_box_detector_body_entered(body: Node2D) -> void:
 	turn_on_interaction_box(body)
 
 
-func _on_box_detector_body_exited(body: Node2D) -> void:
+func _on_box_detector_body_exited(_body: Node2D) -> void:
 	turn_off_interaction_box()
+
+
+func _on_reset_position_cooldown_timeout() -> void:
+	allow_reset_position = true
+
+
+func _on_reset_position_timer_timeout() -> void:
+	if is_on_floor():
+		prev_position = position
+
+
+func _on_coyote_timer_timeout() -> void:
+	on_coyote_time = false

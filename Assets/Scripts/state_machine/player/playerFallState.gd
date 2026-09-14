@@ -11,6 +11,8 @@ func enter(_msg: Dictionary = {}) -> void:
 
 
 func exit() -> void:
+	if not character.get_collision_mask_value(5):
+		character.set_collision_mask_value(5, true)
 	character.standing_hitbox.disabled = true
 
 
@@ -21,6 +23,9 @@ func physics_update(_delta: float) -> void:
 			return
 		if character.at_ledge_top:
 			state_machine.transition_to("ledgeclimb")
+			return
+		if character.on_coyote_time:
+			state_machine.transition_to("jump", {"speed_multiplier": 1.0})
 			return
 
 	if character.on_ladder and (Input.is_action_pressed("jump") or Input.is_action_pressed("down")):

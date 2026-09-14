@@ -32,6 +32,7 @@ func physics_update(_delta: float) -> void:
 	character.velocity.y = 5.0
 	
 	if not character.on_slideable_wall:
+		character.start_coyote_time()
 		state_machine.transition_to("fall")
 		return
 
