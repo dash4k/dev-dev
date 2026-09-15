@@ -22,9 +22,12 @@ config/icon="res://icon.svg"
 [autoload]
 
 Constants="*uid://dn3htpmbbcg4j"
+EventBus="*uid://bx2s7dcqgokgh"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/vsync/vsync_mode=0
 
 [global_group]
