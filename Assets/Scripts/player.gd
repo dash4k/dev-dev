@@ -126,6 +126,7 @@ func _ready() -> void:
 	reset_position_timer.start(5)
 	ladder_detector_shape = ladder_detector_collision_shape_2d.shape
 	ladder_detector_top_local_offset = ladder_detector_collision_shape_2d.position.y - ladder_detector_shape.size.y / 2
+	EventBus.start_health.emit(hp_max)
 
 
 func _physics_process(delta: float) -> void:
@@ -168,7 +169,8 @@ func take_damage(damage: int, source_position: Vector2 = global_position) -> voi
 		return
 
 	hp -= damage
-	
+	EventBus.health_change.emit(hp)
+
 	var direction = (global_position - source_position).normalized()
 	knockback = direction * knockback_strength
 
@@ -289,6 +291,7 @@ func reset_player_position() -> void:
 	teleport_to_location(prev_position)
 	allow_reset_position = false
 	reset_position_cooldown.start(10)
+	EventBus.cooldown_started.emit("reset_position", reset_position_cooldown.wait_time)
 	return
 
 
@@ -310,6 +313,7 @@ func _on_double_jump_timer_timeout() -> void:
 	double_jump = false
 	double_jump_on_cooldown = true
 	double_jump_cooldown.start(2)
+	EventBus.cooldown_started.emit("double_jump", double_jump_cooldown.wait_time)
 
 
 func _on_jump_timer_timeout() -> void:
@@ -318,15 +322,18 @@ func _on_jump_timer_timeout() -> void:
 
 func _on_double_jump_cooldown_timeout() -> void:
 	double_jump_on_cooldown = false
+	EventBus.cooldown_finished.emit("double_jump")
 
 
 func _on_roll_duration_timeout() -> void:
 	rolling = false
 	roll_cooldown.start(2)
+	EventBus.cooldown_started.emit("roll", roll_cooldown.wait_time)
 
 
 func _on_roll_cooldown_timeout() -> void:
 	roll_on_cooldown = false
+	EventBus.cooldown_finished.emit("roll")
 
 
 func _on_roll_timer_timeout() -> void:
@@ -438,6 +445,7 @@ func _on_box_detector_body_exited(_body: Node2D) -> void:
 
 func _on_reset_position_cooldown_timeout() -> void:
 	allow_reset_position = true
+	EventBus.cooldown_finished.emit("reset_position")
 
 
 func _on_reset_position_timer_timeout() -> void:
