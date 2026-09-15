@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cfa503a1plpv4"]
+
+[ext_resource type="Script" uid="uid://tdwjah5eo40l" path="res://Assets/Scripts/health_bar.gd" id="1_3iw1p"]
+[ext_resource type="Texture2D" uid="uid://dp0t1b7680jvh" path="res://Assets/Sprites/UI/Progress Bar/Horizontal_Chopped/horizontal_chopped_progress_bar.png" id="1_5nmq1"]
+[ext_resource type="Texture2D" uid="uid://c4j6oengnpdcc" path="res://Assets/Sprites/UI/Progress Bar/Horizontal_Chopped/horizontal_chopped_progress_bar_border.png" id="2_3iw1p"]
+
+[node name="HealthBar" type="Control" unique_id=1199493245]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1620.0
+offset_bottom = -960.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3iw1p")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=482058347]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.0
+offset_top = -143.0
+offset_right = 918.0
+offset_bottom = 937.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+max_value = 91.0
+value = 83.0
+texture_under = ExtResource("1_5nmq1")
+texture_over = ExtResource("2_3iw1p")
+texture_progress = ExtResource("1_5nmq1")
+tint_under = Color(0.3584668, 0.3584668, 0.3584668, 1)
+tint_over = Color(0.25452763, 0.25452763, 0.25452763, 1)
+tint_progress = Color(0, 1, 0, 1)
