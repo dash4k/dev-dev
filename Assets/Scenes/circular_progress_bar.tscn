@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://c2cam6nx35js2"]
+
+[ext_resource type="Texture2D" uid="uid://rusastpk2cak" path="res://Assets/Sprites/UI/Progress Bar/circle_progress_bar_cropped.png" id="1_8rerk"]
+[ext_resource type="Script" uid="uid://bwqqwn7pgycxs" path="res://Assets/Scripts/circular_progress_bar.gd" id="1_t8tha"]
+
+[node name="CircularProgressBar" type="Control" unique_id=1241206544]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_t8tha")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=321265854]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -54.0
+offset_right = 1026.0
+offset_bottom = 1026.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.1, 0.1)
+value = 100.0
+fill_mode = 4
+radial_initial_angle = 223.5
+radial_fill_degrees = 272.7
+texture_progress = ExtResource("1_8rerk")
+tint_progress = Color(0, 1, 1, 1)
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=2082713805]
+position = Vector2(518, 552)
+scale = Vector2(16.791668, 16.791668)
+region_enabled = true
+region_rect = Rect2(43.333374, 0, 49.333313, 48.333344)
