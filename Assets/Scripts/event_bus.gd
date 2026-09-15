@@ -1,0 +1,13 @@
+extends Node
+
+@warning_ignore("unused_signal")
+signal cooldown_started(ability_name: String, duration: float)
+
+@warning_ignore("unused_signal")
+signal cooldown_finished(ability_name: String)
+
+@warning_ignore("unused_signal")
+signal start_health(health: float)
+
+@warning_ignore("unused_signal")
+signal health_change(health: float)
