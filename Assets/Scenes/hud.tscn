@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dmewt7giwbggw"]
+
+[ext_resource type="Script" uid="uid://coomkcy7g2klb" path="res://Assets/Scripts/hud.gd" id="1_x7y1r"]
+[ext_resource type="PackedScene" uid="uid://2hmhi02r8cre" path="res://Assets/Scenes/jumping_cooldown_progress_bar.tscn" id="1_xs5ck"]
+[ext_resource type="PackedScene" uid="uid://bgmbvtr7wkw38" path="res://Assets/Scenes/rolling_cooldown_progress_bar.tscn" id="2_x7y1r"]
+[ext_resource type="PackedScene" uid="uid://rb7yijh72xbv" path="res://Assets/Scenes/reset_position_cooldown_progress_bar.tscn" id="3_l5nkk"]
+[ext_resource type="PackedScene" uid="uid://cfa503a1plpv4" path="res://Assets/Scenes/health_bar.tscn" id="5_l5nkk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vy1te"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5733"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w41u0"]
+
+[node name="HUD" type="Control" unique_id=1188939913]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x7y1r")
+
+[node name="CooldownProgressBar" type="Panel" parent="." unique_id=1748003345]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -374.0
+offset_top = -120.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vy1te")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CooldownProgressBar" unique_id=556051516]
+layout_mode = 0
+offset_right = 378.0
+offset_bottom = 120.0
+alignment = 2
+
+[node name="JumpingCooldownProgressBar" parent="CooldownProgressBar/HBoxContainer" unique_id=1656891917 instance=ExtResource("1_xs5ck")]
+layout_mode = 2
+
+[node name="RollingCooldownProgressBar" parent="CooldownProgressBar/HBoxContainer" unique_id=217886662 instance=ExtResource("2_x7y1r")]
+layout_mode = 2
+
+[node name="ResetPositionCooldownProgressBar" parent="CooldownProgressBar/HBoxContainer" unique_id=839979966 instance=ExtResource("3_l5nkk")]
+layout_mode = 2
+
+[node name="StatusBar" type="Panel" parent="." unique_id=1480273572]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -120.0
+offset_right = 374.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_n5733")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StatusBar" unique_id=329984688]
+layout_mode = 0
+offset_right = 378.0
+offset_bottom = 120.0
+alignment = 1
+
+[node name="HealthBar" parent="StatusBar/VBoxContainer" unique_id=1199493245 instance=ExtResource("5_l5nkk")]
+layout_mode = 2
+
+[node name="FPS" type="Panel" parent="." unique_id=575767724]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_w41u0")
+
+[node name="FPSLabel" type="RichTextLabel" parent="FPS" unique_id=1359966549]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timers" type="Node" parent="." unique_id=1832063617]
+
+[node name="HealthBarTimer" type="Timer" parent="Timers" unique_id=693807916]
+
+[connection signal="timeout" from="Timers/HealthBarTimer" to="." method="_on_health_bar_timer_timeout"]
