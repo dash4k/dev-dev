@@ -14,6 +14,7 @@ func enter(_msg: Dictionary = {}) -> void:
 func exit() -> void:
 	character.double_jump_on_cooldown = true
 	character.double_jump_cooldown.start(10)
+	EventBus.cooldown_started.emit("double_jump", character.double_jump_cooldown.wait_time)
 	character.standing_hitbox.disabled = true
 
 

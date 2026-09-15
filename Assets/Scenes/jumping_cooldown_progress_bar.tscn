@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://2hmhi02r8cre"]
+
+[ext_resource type="PackedScene" uid="uid://c2cam6nx35js2" path="res://Assets/Scenes/circular_progress_bar.tscn" id="1_6ogya"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_37sm3"]
+load_path = "res://.godot/imported/player jump 48x48.png-6e1d59be9f8c7cc506df964eaea56ac2.ctex"
+
+[node name="JumpingCooldownProgressBar" unique_id=1656891917 instance=ExtResource("1_6ogya")]
+
+[node name="Icon" parent="." index="1" unique_id=2082713805]
+position = Vector2(58, 62)
+scale = Vector2(1.6041695, 1.6041698)
+texture = SubResource("CompressedTexture2D_37sm3")

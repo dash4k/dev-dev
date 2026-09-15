@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cv38kt10375vl"]
 
+[ext_resource type="PackedScene" uid="uid://dmewt7giwbggw" path="res://Assets/Scenes/hud.tscn" id="1_g77ca"]
 [ext_resource type="Texture2D" uid="uid://mly6j82e4r8g" path="res://Assets/Sprites/Tiles/Assets_City.png" id="1_nbu75"]
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
 [ext_resource type="Texture2D" uid="uid://cgwvpgdg2lwnl" path="res://Assets/Sprites/Main Character/Default Skin/Tilemap (Super Basic)/Basic Tilemap.png" id="2_yhnra"]
@@ -297,13 +298,6 @@ size = Vector2(16, 143)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
 size = Vector2(20, 158)
 
-[sub_resource type="Curve2D" id="Curve2D_wknnu"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
-}
-point_count = 2
-
 [sub_resource type="Curve2D" id="Curve2D_g77ca"]
 resource_local_to_scene = true
 _data = {
@@ -328,122 +322,135 @@ point_count = 2
 [sub_resource type="Curve2D" id="Curve2D_sqxpa"]
 resource_local_to_scene = true
 _data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_dri85"]
+resource_local_to_scene = true
+_data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -48)
 }
 point_count = 2
 
 [node name="Game" type="Node2D" unique_id=517282665]
 
-[node name="PlayerStartPosition" type="Node2D" parent="." unique_id=1956730923 groups=["player_start_position"]]
-position = Vector2(43, -4)
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1564321381]
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=326991520]
-tile_map_data = PackedByteArray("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")
-tile_set = SubResource("TileSet_lcp10")
-
-[node name="OneWayGround" type="TileMapLayer" parent="." unique_id=699362030]
-tile_map_data = PackedByteArray("AAAPAPf/AQACAAQAAAAOAPf/AQACAAQAAAANAPf/AQACAAQAAAAMAPf/AQACAAQAAAALAPf/AQACAAQAAAAKAPf/AQACAAQAAAAJAPf/AQACAAQAAAAIAPf/AQACAAQAAAAHAPf/AQACAAQAAAA=")
-tile_set = SubResource("TileSet_w41u0")
-
-[node name="WorldBoundary" parent="." unique_id=1350725141 instance=ExtResource("15_wknnu")]
-position = Vector2(-4, 351)
+[node name="HUD" parent="HUDLayer" unique_id=1188939913 instance=ExtResource("1_g77ca")]
 
 [node name="Player" parent="." unique_id=1397218673 instance=ExtResource("1_pfbgl")]
 position = Vector2(45, -2)
 
-[node name="Ladder1" type="Node" parent="." unique_id=697767819]
+[node name="Area" type="Node2D" parent="." unique_id=1529900977]
 
-[node name="Ladder_1" parent="Ladder1" unique_id=471424321 instance=ExtResource("3_lcp10")]
+[node name="PlayerStartPosition" type="Node2D" parent="Area" unique_id=1956730923 groups=["player_start_position"]]
+position = Vector2(43, -4)
+
+[node name="Ground" type="TileMapLayer" parent="Area" unique_id=326991520]
+tile_map_data = PackedByteArray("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")
+tile_set = SubResource("TileSet_lcp10")
+
+[node name="OneWayGround" type="TileMapLayer" parent="Area" unique_id=699362030]
+tile_map_data = PackedByteArray("AAAPAPf/AQACAAQAAAAOAPf/AQACAAQAAAANAPf/AQACAAQAAAAMAPf/AQACAAQAAAALAPf/AQACAAQAAAAKAPf/AQACAAQAAAAJAPf/AQACAAQAAAAIAPf/AQACAAQAAAAHAPf/AQACAAQAAAA=")
+tile_set = SubResource("TileSet_w41u0")
+
+[node name="WorldBoundary" parent="Area" unique_id=1350725141 instance=ExtResource("15_wknnu")]
+position = Vector2(-4, 351)
+
+[node name="Ladder1" type="Node" parent="Area" unique_id=697767819]
+
+[node name="Ladder_1" parent="Area/Ladder1" unique_id=471424321 instance=ExtResource("3_lcp10")]
 position = Vector2(264, -14)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder1/Ladder_1" unique_id=2065821486]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area/Ladder1/Ladder_1" unique_id=2065821486]
 position = Vector2(0, -58.5)
 shape = SubResource("RectangleShape2D_pb48a")
 
-[node name="LadderTop" parent="Ladder1" unique_id=628935650 instance=ExtResource("4_pb48a")]
+[node name="LadderTop" parent="Area/Ladder1" unique_id=628935650 instance=ExtResource("4_pb48a")]
 position = Vector2(264, -142)
 
-[node name="Ladder2" type="Node" parent="." unique_id=1013602130]
+[node name="Ladder2" type="Node" parent="Area" unique_id=1013602130]
 
-[node name="Ladder" parent="Ladder2" unique_id=1048193802 instance=ExtResource("3_lcp10")]
+[node name="Ladder" parent="Area/Ladder2" unique_id=1048193802 instance=ExtResource("3_lcp10")]
 position = Vector2(417, -43)
 climb_type = "right"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder2/Ladder" unique_id=1284696403]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area/Ladder2/Ladder" unique_id=1284696403]
 position = Vector2(-3, -29.5)
 shape = SubResource("RectangleShape2D_lcp10")
 
-[node name="LedgeTop" parent="Ladder2" unique_id=30110827 instance=ExtResource("5_iusbg")]
+[node name="LedgeTop" parent="Area/Ladder2" unique_id=30110827 instance=ExtResource("5_iusbg")]
 position = Vector2(413, -142)
 climb_type = "right"
 
-[node name="Slime" parent="." unique_id=329681865 instance=ExtResource("5_hni1o")]
+[node name="Slime" parent="Area" unique_id=329681865 instance=ExtResource("5_hni1o")]
 position = Vector2(296, 1)
 
-[node name="Ladder3" type="Node" parent="." unique_id=1092830786]
+[node name="Ladder3" type="Node" parent="Area" unique_id=1092830786]
 
-[node name="Ladder" parent="Ladder3" unique_id=480824707 instance=ExtResource("3_lcp10")]
+[node name="Ladder" parent="Area/Ladder3" unique_id=480824707 instance=ExtResource("3_lcp10")]
 position = Vector2(455, -73)
 climb_type = "left"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ladder3/Ladder" unique_id=1682706703]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area/Ladder3/Ladder" unique_id=1682706703]
 position = Vector2(-1, 0.5)
 shape = SubResource("RectangleShape2D_w41u0")
 
-[node name="LedgeTop" parent="Ladder3/Ladder" unique_id=1752154834 instance=ExtResource("5_iusbg")]
+[node name="LedgeTop" parent="Area/Ladder3/Ladder" unique_id=1752154834 instance=ExtResource("5_iusbg")]
 position = Vector2(0, -69)
 
-[node name="LedgeTop2" parent="." unique_id=1168001144 instance=ExtResource("5_iusbg")]
+[node name="LedgeTop2" parent="Area" unique_id=1168001144 instance=ExtResource("5_iusbg")]
 position = Vector2(609, 23)
 climb_type = "right"
 
-[node name="slide_wall" parent="." unique_id=1305728049 instance=ExtResource("7_of3jj")]
+[node name="slide_wall" parent="Area" unique_id=1305728049 instance=ExtResource("7_of3jj")]
 position = Vector2(-43, 38)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="slide_wall" unique_id=202822073]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area/slide_wall" unique_id=202822073]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_n5733")
 
-[node name="Box" parent="." unique_id=289699765 instance=ExtResource("8_fw1vi")]
+[node name="Box" parent="Area" unique_id=289699765 instance=ExtResource("8_fw1vi")]
 position = Vector2(539, -13)
 
-[node name="LedgeTop2" parent="Box" unique_id=2014309809 instance=ExtResource("5_iusbg")]
+[node name="LedgeTop2" parent="Area/Box" unique_id=2014309809 instance=ExtResource("5_iusbg")]
 position = Vector2(-11, -61)
 climb_type = "right"
 
-[node name="Rat" parent="." unique_id=1279244804 instance=ExtResource("9_tpq0m")]
+[node name="Rat" parent="Area" unique_id=1279244804 instance=ExtResource("9_tpq0m")]
 position = Vector2(250, 96)
 
-[node name="SpikeWallController" parent="." unique_id=1495775723 instance=ExtResource("11_xf01c")]
+[node name="SpikeWallController" parent="Area" unique_id=1495775723 instance=ExtResource("11_xf01c")]
 path_time = 0.6
 stagger_delay = 0.5
 pause_at_bottom = 0.2
 
-[node name="SpikeWall" parent="SpikeWallController" unique_id=869772948 instance=ExtResource("12_nvds3")]
+[node name="SpikeWall" parent="Area/SpikeWallController" unique_id=869772948 instance=ExtResource("12_nvds3")]
 position = Vector2(634, -25)
-curve = SubResource("Curve2D_wknnu")
-
-[node name="SpikeWall2" parent="SpikeWallController" unique_id=1953292792 instance=ExtResource("12_nvds3")]
-position = Vector2(654, -25)
 curve = SubResource("Curve2D_g77ca")
 
-[node name="SpikeWall3" parent="SpikeWallController" unique_id=1736204822 instance=ExtResource("12_nvds3")]
-position = Vector2(674, -25)
+[node name="SpikeWall2" parent="Area/SpikeWallController" unique_id=1953292792 instance=ExtResource("12_nvds3")]
+position = Vector2(654, -25)
 curve = SubResource("Curve2D_p7xq5")
 
-[node name="SpikeWall4" parent="SpikeWallController" unique_id=277847489 instance=ExtResource("12_nvds3")]
-position = Vector2(694, -25)
+[node name="SpikeWall3" parent="Area/SpikeWallController" unique_id=1736204822 instance=ExtResource("12_nvds3")]
+position = Vector2(674, -25)
 curve = SubResource("Curve2D_16r2i")
 
-[node name="Flower" parent="." unique_id=1404235280 instance=ExtResource("13_nvds3")]
+[node name="SpikeWall4" parent="Area/SpikeWallController" unique_id=277847489 instance=ExtResource("12_nvds3")]
+position = Vector2(694, -25)
+curve = SubResource("Curve2D_sqxpa")
+
+[node name="Flower" parent="Area" unique_id=1404235280 instance=ExtResource("13_nvds3")]
 position = Vector2(498, 90)
 
-[node name="MovingPlatforms" type="Node" parent="." unique_id=1705648192]
+[node name="MovingPlatforms" type="Node" parent="Area" unique_id=1705648192]
 
-[node name="SmallMovingPlatform" parent="MovingPlatforms" unique_id=296181038 instance=ExtResource("10_n7mev")]
+[node name="SmallMovingPlatform" parent="Area/MovingPlatforms" unique_id=296181038 instance=ExtResource("10_n7mev")]
 position = Vector2(94, -139)
 scale = Vector2(1, 2.75)
-curve = SubResource("Curve2D_sqxpa")
+curve = SubResource("Curve2D_dri85")
 path_time = 2.0
 looping = true
 transition = 7
