@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bgmbvtr7wkw38"]
+
+[ext_resource type="PackedScene" uid="uid://c2cam6nx35js2" path="res://Assets/Scenes/circular_progress_bar.tscn" id="1_sclha"]
+[ext_resource type="Texture2D" uid="uid://belqua81k1p3t" path="res://Assets/Sprites/Main Character/Default Skin/Roll/Player Roll 48x48.png" id="2_c1p1u"]
+
+[node name="RollingCooldownProgressBar" unique_id=217886662 instance=ExtResource("1_sclha")]
+
+[node name="Icon" parent="." index="1" unique_id=2082713805]
+position = Vector2(63, 58.999996)
+rotation = 0.61086524
+scale = Vector2(1.6371188, 1.6371189)
+texture = ExtResource("2_c1p1u")
+region_rect = Rect2(48.081642, 0.59353256, 49.333313, 48.333344)
