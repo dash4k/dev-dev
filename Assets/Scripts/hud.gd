@@ -29,7 +29,7 @@ func _ready() -> void:
 	EventBus.health_change.connect(_on_health_change)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	fps_label.text = "%d" % Engine.get_frames_per_second()
 
 
