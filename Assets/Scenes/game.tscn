@@ -340,7 +340,7 @@ point_count = 2
 [node name="HUD" parent="HUDLayer" unique_id=1188939913 instance=ExtResource("1_g77ca")]
 
 [node name="Player" parent="." unique_id=1397218673 instance=ExtResource("1_pfbgl")]
-position = Vector2(45, -2)
+position = Vector2(736, 0)
 
 [node name="Area" type="Node2D" parent="." unique_id=1529900977]
 
@@ -422,9 +422,14 @@ climb_type = "right"
 position = Vector2(250, 96)
 
 [node name="SpikeWallController" parent="Area" unique_id=1495775723 instance=ExtResource("11_xf01c")]
-path_time = 0.6
-stagger_delay = 0.5
-pause_at_bottom = 0.2
+path_in_time = 0.3
+path_out_time = 0.6
+stagger_in_delay = 0.5
+stagger_out_delay = 0.5
+pause_at_bottom = 2.0
+in_transition = 2
+out_transition = 0
+retract_together = true
 
 [node name="SpikeWall" parent="Area/SpikeWallController" unique_id=869772948 instance=ExtResource("12_nvds3")]
 position = Vector2(634, -25)
