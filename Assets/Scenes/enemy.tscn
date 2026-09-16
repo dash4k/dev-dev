@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://6yjomywfpl67" path="res://Assets/Scripts/state_machine/enemies/enemiesAttackState.gd" id="5_yq064"]
 [ext_resource type="Script" uid="uid://ccuwgfjl57oh8" path="res://Assets/Scripts/state_machine/enemies/enemiesHurtState.gd" id="6_djtpa"]
 [ext_resource type="Script" uid="uid://bygfr5olqh5gf" path="res://Assets/Scripts/state_machine/enemies/enemiesDeathState.gd" id="7_bkonr"]
+[ext_resource type="PackedScene" uid="uid://dnrf70y3y43k7" path="res://Assets/Scenes/enemy_health_bar.tscn" id="8_o3fyi"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_b6wha"]
 animations = [{
@@ -77,6 +78,8 @@ script = ExtResource("6_djtpa")
 
 [node name="Death" type="Node" parent="StateMachine" unique_id=1285190173]
 script = ExtResource("7_bkonr")
+
+[node name="EnemyHealthBar" parent="." unique_id=151763090 instance=ExtResource("8_o3fyi")]
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]

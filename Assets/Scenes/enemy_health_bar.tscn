@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dnrf70y3y43k7"]
+
+[ext_resource type="Texture2D" uid="uid://dmepefixkkoua" path="res://Assets/Sprites/UI/Progress Bar/Horizontal/horizontal_progress_bar.png" id="1_6ux7l"]
+[ext_resource type="Script" uid="uid://c1hgvh2w4fl85" path="res://Assets/Scripts/enemy_health_bar.gd" id="1_buggc"]
+
+[node name="EnemyHealthBar" type="Control" unique_id=151763090]
+custom_minimum_size = Vector2(300, 120)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 120.0
+script = ExtResource("1_buggc")
+
+[node name="DelayBar" type="TextureProgressBar" parent="." unique_id=1944723238]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.0
+offset_top = -144.0
+offset_right = 918.0
+offset_bottom = 936.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+value = 100.0
+texture_under = ExtResource("1_6ux7l")
+texture_progress = ExtResource("1_6ux7l")
+tint_under = Color(0.35686275, 0.35686275, 0.35686275, 1)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=35799213]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -162.0
+offset_top = -144.0
+offset_right = 918.0
+offset_bottom = 936.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+value = 50.0
+texture_progress = ExtResource("1_6ux7l")
+tint_under = Color(0.35686275, 0.35686275, 0.35686275, 1)
+tint_progress = Color(0.80784315, 0, 0, 1)
+
+[node name="DelayTimer" type="Timer" parent="." unique_id=5183646]
+one_shot = true
+
+[connection signal="timeout" from="DelayTimer" to="." method="_on_delay_timer_timeout"]

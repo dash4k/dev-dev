@@ -322,6 +322,7 @@ hitbox_active_frames = Array[int]([7, 8, 9])
 sprite_frames = SubResource("SpriteFrames_up3uw")
 animation = &"walk"
 autoplay = "idle"
+frame_progress = 0.5624793
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=620716050]
 shape = SubResource("RectangleShape2D_n5733")
@@ -332,3 +333,10 @@ position = Vector2(24, -11)
 [node name="MainAttackHitbox" parent="AttackHitboxes" index="0" unique_id=1911938843]
 shape = SubResource("CircleShape2D_w41u0")
 disabled = true
+
+[node name="EnemyHealthBar" parent="." index="5" unique_id=151763090]
+offset_left = -12.999999
+offset_top = -4.9999995
+offset_right = 287.0
+offset_bottom = 115.0
+scale = Vector2(0.1, 0.1)
