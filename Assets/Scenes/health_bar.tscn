@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c4j6oengnpdcc" path="res://Assets/Sprites/UI/Progress Bar/Horizontal_Chopped/horizontal_chopped_progress_bar_border.png" id="2_3iw1p"]
 
 [node name="HealthBar" type="Control" unique_id=1199493245]
-custom_minimum_size = Vector2(120, 120)
+custom_minimum_size = Vector2(300, 120)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -32,6 +32,7 @@ grow_vertical = 2
 scale = Vector2(0.3, 0.3)
 max_value = 91.0
 value = 83.0
+rounded = true
 texture_under = ExtResource("1_5nmq1")
 texture_over = ExtResource("2_3iw1p")
 texture_progress = ExtResource("1_5nmq1")
