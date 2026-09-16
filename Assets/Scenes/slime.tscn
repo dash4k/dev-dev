@@ -433,3 +433,10 @@ position = Vector2(50, -9)
 position = Vector2(-16, -2.5)
 shape = SubResource("RectangleShape2D_tauvr")
 disabled = true
+
+[node name="EnemyHealthBar" parent="." index="5" unique_id=151763090]
+offset_left = -19.0
+offset_top = -10.000004
+offset_right = 281.0
+offset_bottom = 110.0
+scale = Vector2(0.2, 0.2)
