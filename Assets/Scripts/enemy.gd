@@ -16,6 +16,7 @@ extends CharacterBody2D
 @onready var alerted_timer: Timer = $Timers/AlertedTimer
 @onready var attack_hitboxes: Area2D = $AttackHitboxes
 @onready var main_attack_hitbox: CollisionShape2D = $AttackHitboxes/MainAttackHitbox
+@onready var health_bar: Control = $EnemyHealthBar
 
 var knockback := Vector2.ZERO
 var is_dead := false
@@ -33,6 +34,10 @@ var dist_to_body := 0.0
 func _ready() -> void:
 	animated_sprite.play("idle")
 	player = get_tree().get_first_node_in_group("player")
+	health_bar.max_health = hp_max
+	health_bar.current_health = hp
+	health_bar.prev_health = hp
+	health_bar.visible = false
 
 
 func _physics_process(delta: float) -> void:
@@ -62,13 +67,17 @@ func _calculate_range() -> void:
 func take_damage(damage: int, source_position: Vector2 = global_position, enemy_knockback_strength: int = knockback_strength) -> void:
 	if is_dead:
 		return
-	
+
 	alert()
 	hp -= damage
-	
+
+	health_bar.apply_damage(damage)
+	if not health_bar.visible:
+		health_bar.visible = true
+
 	var direction = (global_position - source_position).normalized()
 	knockback = direction * enemy_knockback_strength
-	
+
 	if hp <= 0:
 		is_dead = true
 		state_machine.call_deferred("transition_to", "death")
