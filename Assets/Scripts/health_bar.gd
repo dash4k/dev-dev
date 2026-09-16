@@ -14,6 +14,5 @@ func set_initial_health(health: float) -> void:
 
 func update_health(health: float) -> void:
 	current_health = health
-	print((current_health / max_health) * 83)
 	texture_progress_bar.value = (current_health / max_health) * 83
 	return
