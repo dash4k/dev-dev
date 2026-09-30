@@ -21,6 +21,9 @@ func physics_update(_delta: float) -> void:
 		if character.on_slideable_wall and not character.wall_slide_cooldown:
 			state_machine.transition_to("slidewallidle")
 			return
+		if character.on_traverse_area:
+			state_machine.transition_to("traverseclimbidle")
+			return
 		if character.at_ledge_top:
 			state_machine.transition_to("ledgeclimb")
 			return
