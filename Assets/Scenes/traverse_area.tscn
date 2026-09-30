@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b0nj7j3wlvryc"]
+
+[ext_resource type="Script" uid="uid://dw0jffpegr6ct" path="res://Assets/Scripts/traverse_area.gd" id="1_7xosa"]
+
+[node name="TraverseArea" type="Area2D" unique_id=896814496 groups=["traverse_area"]]
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("1_7xosa")
