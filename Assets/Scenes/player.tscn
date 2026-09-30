@@ -45,6 +45,8 @@
 [ext_resource type="Script" uid="uid://cp03y3thmvpqq" path="res://Assets/Scripts/state_machine/player/playerObjectGrabPullState.gd" id="25_4i0g1"]
 [ext_resource type="Script" uid="uid://dr7gyh7i65e7h" path="res://Assets/Scripts/state_machine/player/playerObjectGrabPushState.gd" id="26_ukllu"]
 [ext_resource type="Script" uid="uid://nphc2va16eku" path="res://Assets/Scripts/state_machine/player/playerFlowerGrabState.gd" id="27_mkm62"]
+[ext_resource type="Script" uid="uid://b1jldaptcmvs2" path="res://Assets/Scripts/state_machine/player/playerTraverseClimbIdleState.gd.gd" id="28_52fvq"]
+[ext_resource type="Script" uid="uid://b2vvq7kpbkk10" path="res://Assets/Scripts/state_machine/player/playerTraverseClimb.gd" id="29_nymsj"]
 [ext_resource type="Texture2D" uid="uid://thuxa1c6uqsc" path="res://Assets/Sprites/Main Character/Default Skin/Shooting (two-handed)/player shoot 2H 48x48.png" id="34_tx0dr"]
 [ext_resource type="Texture2D" uid="uid://dltw4pn0mge3c" path="res://Assets/Sprites/Main Character/Default Skin/Ledge Grab-Climb/player ledge climb 48x48.png" id="36_tk7rj"]
 [ext_resource type="Texture2D" uid="uid://di5cr1s5oxsfp" path="res://Assets/Sprites/Main Character/Default Skin/Slide/Player Slide 48x48.png" id="36_vjh5i"]
@@ -771,6 +773,34 @@ region = Rect2(288, 0, 48, 48)
 [sub_resource type="AtlasTexture" id="AtlasTexture_obtro"]
 atlas = ExtResource("36_vjh5i")
 region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp4ff"]
+atlas = ExtResource("2_o8kuu")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k18t4"]
+atlas = ExtResource("2_o8kuu")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_60p06"]
+atlas = ExtResource("2_o8kuu")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15uus"]
+atlas = ExtResource("2_o8kuu")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3tfa"]
+atlas = ExtResource("2_o8kuu")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8ndi"]
+atlas = ExtResource("2_o8kuu")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iooeh"]
+atlas = ExtResource("2_o8kuu")
+region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rsrmw"]
 atlas = ExtResource("3_38rej")
@@ -1549,6 +1579,37 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xp4ff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k18t4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_60p06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15uus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3tfa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8ndi")
+}],
+"loop": 0,
+"name": &"traverse_climb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iooeh")
+}],
+"loop": 1,
+"name": &"traverse_climb_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_rsrmw")
 }, {
 "duration": 1.0,
@@ -1694,6 +1755,9 @@ size = Vector2(6, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gjbkw"]
 size = Vector2(3, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mmsli"]
+size = Vector2(11, 31)
+
 [node name="Player" type="CharacterBody2D" unique_id=1432088565 groups=["player"]]
 collision_layer = 2
 collision_mask = 21
@@ -1785,10 +1849,16 @@ script = ExtResource("26_ukllu")
 [node name="FlowerGrab" type="Node" parent="StateMachine" unique_id=1636091814]
 script = ExtResource("27_mkm62")
 
+[node name="TraverseClimbIdle" type="Node" parent="StateMachine" unique_id=1178814794]
+script = ExtResource("28_52fvq")
+
+[node name="TraverseClimb" type="Node" parent="StateMachine" unique_id=166341573]
+script = ExtResource("29_nymsj")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"attack_sword_1"
+animation = &"traverse_climb_idle"
 autoplay = "idle"
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
@@ -1933,6 +2003,14 @@ collision_mask = 4
 position = Vector2(6.5, -10)
 shape = SubResource("RectangleShape2D_gjbkw")
 
+[node name="TraverseAreaDetector" type="Area2D" parent="." unique_id=1807643251]
+collision_layer = 0
+collision_mask = 768
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TraverseAreaDetector" unique_id=811398878]
+position = Vector2(0.5, -21.5)
+shape = SubResource("RectangleShape2D_mmsli")
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="SwordHitboxes" to="." method="_on_sword_hitboxes_body_entered"]
 [connection signal="body_entered" from="KickHitbox" to="." method="_on_kick_hitbox_body_entered"]
@@ -1957,3 +2035,5 @@ shape = SubResource("RectangleShape2D_gjbkw")
 [connection signal="body_exited" from="FlowerDetector" to="." method="_on_flower_detector_body_exited"]
 [connection signal="body_entered" from="BoxDetector" to="." method="_on_box_detector_body_entered"]
 [connection signal="body_exited" from="BoxDetector" to="." method="_on_box_detector_body_exited"]
+[connection signal="area_entered" from="TraverseAreaDetector" to="." method="_on_traverse_area_detector_area_entered"]
+[connection signal="area_exited" from="TraverseAreaDetector" to="." method="_on_traverse_area_detector_area_exited"]

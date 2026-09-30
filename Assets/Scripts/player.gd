@@ -52,19 +52,25 @@ const SLIDING_SPEED_MULTIPLIER := 2
 @onready var sliding_hitbox: CollisionShape2D = $KickHitbox/SlidingHitbox
 
 # Climbing variables
+const TRAVERSE_SPEED_MULTIPLIER := 0.5
+const PULL_FRAMES: Array[int] = [3, 4]
 var current_ladder: Area2D = null
 var current_ledge: Area2D = null
+var current_traverse_area: Area2D = null
 var on_ladder := false
 var at_ladder_top := false
 var at_ledge_top := false
+var on_traverse_area := false
 var ledge_climbing := false
 var ledge_climbing_allow_ascending := false
+var traversing := false
 var ladder_detector_shape: RectangleShape2D = null
 var ladder_detector_top_local_offset := 0.0
 var ledge_top_shape: RectangleShape2D = null
 var ledge_bottom_y := 0.0
 @onready var ladder_detector_collision_shape_2d: CollisionShape2D = $LadderDetector/CollisionShape2D
 @onready var footing_hitbox: Area2D = $FootingHitbox
+@onready var traverse_area_detector: Area2D = $TraverseAreaDetector
 
 # Wall sliding variables
 var current_wall: Area2D = null
@@ -134,18 +140,16 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if is_dead:
-		return
+	if not is_dead:
+		if knockback.length() > 1.0:
+			knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
+			velocity = knockback
+			move_and_slide()
+			return
 
-	if knockback.length() > 1.0:
-		knockback = knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
-		velocity = knockback
-		move_and_slide()
-		return
-
-	if Input.is_action_just_pressed("reset") and allow_reset_position:
-		reset_player_position()
-		return
+		if Input.is_action_just_pressed("reset") and allow_reset_position:
+			reset_player_position()
+			return
 
 	state_machine.physics_update(delta)
 	move_and_slide()
@@ -201,6 +205,7 @@ func change_direction(direction: float) -> void:
 		wall_detector.scale.x = -1
 		flower_detector.scale.x = -1
 		box_detector.scale.x = -1
+		traverse_area_detector.scale.x = -1
 		pistol_muzzle.position.x = -abs(pistol_muzzle.position.x)
 	elif direction > 0:
 		animated_sprite.flip_h = false
@@ -210,6 +215,7 @@ func change_direction(direction: float) -> void:
 		wall_detector.scale.x = 1
 		flower_detector.scale.x = 1
 		box_detector.scale.x = 1
+		traverse_area_detector.scale.x = 1
 		pistol_muzzle.position.x = abs(pistol_muzzle.position.x)
 
 
@@ -364,6 +370,8 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 		ledge_climbing = false
 	elif animated_sprite.animation == "flower_grab":
 		grabbing = false
+	elif animated_sprite.animation == "traverse_climb":
+		traversing = false
 	return
 
 
@@ -455,3 +463,12 @@ func _on_reset_position_timer_timeout() -> void:
 
 func _on_coyote_timer_timeout() -> void:
 	on_coyote_time = false
+
+
+func _on_traverse_area_detector_area_entered(area: Area2D) -> void:
+	current_traverse_area = area
+	on_traverse_area = true
+
+func _on_traverse_area_detector_area_exited(_area: Area2D) -> void:
+	current_traverse_area = null
+	on_traverse_area = false

@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 
 Constants="*uid://dn3htpmbbcg4j"
 EventBus="*uid://bx2s7dcqgokgh"
+Utils="*uid://yxhylpv8jq6y"
 
 [display]
 
@@ -40,6 +41,7 @@ ledge_tops=""
 slide_walls=""
 flowers=""
 boxes=""
+traverse_area=""
 
 [input]
 
@@ -109,6 +111,8 @@ reset={
 2d_physics/layer_6="ladder"
 2d_physics/layer_7="ledge_top"
 2d_physics/layer_8="slideable_wall"
+2d_physics/layer_9="traverse_area"
+2d_physics/layer_10="traverse_area_exit"
 
 [physics]
 
