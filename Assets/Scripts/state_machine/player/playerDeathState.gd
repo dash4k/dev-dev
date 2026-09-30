@@ -5,8 +5,6 @@ extends State
 
 func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("death")
-	character.velocity.x = 0
-	character.velocity.y = 0
 	character.ducking_hitbox.disabled = false
 
 
