@@ -419,8 +419,9 @@ hitbox_active_frames = Array[int]([10, 11, 12, 13, 14, 15, 16])
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
 sprite_frames = SubResource("SpriteFrames_u1xua")
+animation = &"walk"
 autoplay = "idle"
-frame = 18
+frame = 3
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=620716050]
 position = Vector2(13.75, -18)
@@ -440,3 +441,6 @@ offset_top = -10.000004
 offset_right = 281.0
 offset_bottom = 110.0
 scale = Vector2(0.2, 0.2)
+
+[node name="LedgeCheck" parent="." index="6" unique_id=1613122635]
+position = Vector2(20, -15)
