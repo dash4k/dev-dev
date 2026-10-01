@@ -12,5 +12,5 @@ func physics_update(_delta) -> void:
 	if character.hurting:
 		return
 	else:
-		state_machine.transition_to("idle")
+		state_machine.transition_to("search")
 		return

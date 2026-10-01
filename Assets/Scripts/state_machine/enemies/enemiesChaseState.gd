@@ -8,22 +8,31 @@ func enter(_msg: Dictionary = {}) -> void:
 
 
 func physics_update(_delta: float) -> void:
-	if (absf(character.global_position.y - character.player.global_position.y) > 10.0 and character.player.on_ladder) or absf(character.global_position.y - character.player.global_position.y) > 60.0:
-		state_machine.transition_to("idle")
+	if not character.can_see_player():
+		state_machine.transition_to("search")
 		return
 
-	var dx = character.player.global_position.x - character.attack_hitboxes.global_position.x
-	var direction_x = sign(dx)
-	character.velocity.x = direction_x * character.SPEED
-	character.animated_sprite.flip_h = direction_x < 0
-	if abs(dx) - character.hitbox_range > 2: # 2 is the min value before dead lock occurs
-		character.attack_hitboxes.position.x = -abs(character.attack_hitboxes.position.x) if direction_x < 0 else abs(character.attack_hitboxes.position.x)
+	character.last_known_position = character.player.global_position
 
-	if character.dist_to_hitbox <= character.attack_range:
-		state_machine.transition_to("attack")
-		return
-	elif (character.dist_to_hitbox <= character.detection_range and not (character.player.crouching and not character.is_facing_player())) or character.alerted or (character.dist_to_body <= character.hitbox_range and not character.alerted):
-		return
-	else:
-		state_machine.transition_to("idle")
-		return
+	var dx: float = character.player.global_position.x - character.global_position.x
+	if absf(dx) > 6.0:
+		character.set_facing(int(signf(dx)))
+
+	match character.attack_zone():
+		0:   # In the attack band
+			character.velocity.x = 0.0
+			state_machine.transition_to("attack")
+		-1:  # Too close: step back until the hitbox can reach
+			if character.is_on_wall():
+				character.velocity.x = 0.0
+				character.animated_sprite.play("idle")
+			else:
+				character.velocity.x = -character.facing * character.SPEED * 0.6
+				character.animated_sprite.play("walk")
+		_:   # Too far: approach
+			if character.at_ledge_or_wall():
+				character.velocity.x = 0.0
+				character.animated_sprite.play("idle")
+			else:
+				character.velocity.x = character.facing * character.SPEED
+				character.animated_sprite.play("walk")

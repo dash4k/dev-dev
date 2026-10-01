@@ -315,7 +315,8 @@ size = Vector2(20, 19)
 radius = 5.0
 
 [node name="Rat" unique_id=329681865 instance=ExtResource("1_2wq36")]
-detection_range = 100.0
+detection_range = 20.0
+attack_range = 5.0
 hitbox_active_frames = Array[int]([7, 8, 9])
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
@@ -334,9 +335,15 @@ position = Vector2(24, -11)
 shape = SubResource("CircleShape2D_w41u0")
 disabled = true
 
+[node name="StateMachine" parent="." index="4" unique_id=1860869329 node_paths=PackedStringArray("initial_state")]
+initial_state = NodePath("Patrol")
+
 [node name="EnemyHealthBar" parent="." index="5" unique_id=151763090]
 offset_left = -12.999999
 offset_top = -4.9999995
 offset_right = 287.0
 offset_bottom = 115.0
 scale = Vector2(0.1, 0.1)
+
+[node name="LedgeCheck" parent="." index="6" unique_id=1613122635]
+position = Vector2(15, -18)

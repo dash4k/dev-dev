@@ -1,19 +1,25 @@
 extends State
 
-## Enemy is idling: nothing is happening
+@export var idle_time := 1.0
+var _timer := 0.0
 
 
 func enter(_msg: Dictionary = {}) -> void:
+	_timer = idle_time
 	character.velocity.x = 0
 	character.animated_sprite.play("idle")
 
 
-func physics_update(_delta: float) -> void:
-	if character.dist_to_hitbox <= character.attack_range:
-		state_machine.transition_to("attack")
+func physics_update(delta: float) -> void:
+	character.velocity.x = 0.0
+
+	if character.can_see_player():
+		if character.attack_zone() == 0:
+			state_machine.transition_to("attack")
+		else:
+			state_machine.transition_to("chase")
 		return
-	elif ((character.dist_to_hitbox <= character.detection_range and not (character.player.crouching and not character.is_facing_player())) or character.alerted or (character.dist_to_body <= character.hitbox_range and not character.alerted)) and absf(character.global_position.y - character.player.global_position.y) <= 4.0:
-		state_machine.transition_to("chase")
-		return
-	else:
-		return
+
+	_timer -= delta
+	if _timer <= 0.0:
+		state_machine.transition_to("patrol")
