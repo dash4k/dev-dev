@@ -1,14 +1,20 @@
 extends CharacterBody2D
 
-@export var hp_max = 100.0
-@export var hp = hp_max
-@export var defense = 0
-@export var SPEED = 75.0
-@export var knockback_strength = 200.0
-@export var knockback_friction = 800.0
-@export var detection_range = 150.0
-@export var attack_range = 10.0
+@export var hp_max := 100.0
+@export var hp := hp_max
+@export var defense := 0
+@export var SPEED := 75.0
+@export var knockback_strength := 200.0
+@export var knockback_friction := 800.0
+@export var detection_range := 150.0
+@export var attack_range := 10.0
 @export var hitbox_active_frames: Array[int] = []
+@export var PATROL_SPEED := 40.0
+@export var sight_range := 300.0
+@export var fov_degrees := 120.0
+@export var eye_offset: Vector2 = Vector2(0, -8)
+@export var awareness_radius := 50.0
+@export var attack_vertical_tolerance := 30.0
 
 @onready var body: CharacterBody2D = $"."
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -17,6 +23,8 @@ extends CharacterBody2D
 @onready var attack_hitboxes: Area2D = $AttackHitboxes
 @onready var main_attack_hitbox: CollisionShape2D = $AttackHitboxes/MainAttackHitbox
 @onready var health_bar: Control = $EnemyHealthBar
+@onready var ledge_check: RayCast2D = $LedgeCheck
+@export var player_half_width := 6.0
 
 var knockback := Vector2.ZERO
 var is_dead := false
@@ -25,8 +33,13 @@ var alerted := false
 var attacking := false
 var hurting := false
 var hitbox_range := 0.0
-var dist_to_hitbox := 0.0
 var dist_to_body := 0.0
+var facing := 1
+var last_known_position: Vector2
+var _base_collision_x := 0.0
+var _base_ledge_x := 0.0
+var _base_hitboxes_x := 0.0
+var _base_main_hitbox_x := 0.0
 
 @onready var state_machine: StateMachine = $StateMachine
 
@@ -38,6 +51,11 @@ func _ready() -> void:
 	health_bar.current_health = hp
 	health_bar.prev_health = hp
 	health_bar.visible = false
+	_base_collision_x = collision_shape.position.x
+	_base_ledge_x = absf(ledge_check.position.x)
+	_base_hitboxes_x = attack_hitboxes.position.x
+	_base_main_hitbox_x = main_attack_hitbox.position.x
+	set_facing(facing)
 
 
 func _physics_process(delta: float) -> void:
@@ -59,16 +77,80 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-func _calculate_range() -> void:
-	dist_to_hitbox = attack_hitboxes.global_position.distance_to(player.global_position)
-	dist_to_body = global_position.distance_to(player.global_position)
+func attack_zone() -> int:
+	if player == null:
+		return 1
+
+	var dy := absf(player.global_position.y - main_attack_hitbox.global_position.y)
+	if dy > attack_vertical_tolerance:
+		return 1
+
+	var half := 0.0
+	var shape := main_attack_hitbox.shape
+	if shape is RectangleShape2D:
+		half = shape.size.x * 0.5
+	elif shape is CircleShape2D:
+		half = shape.radius
+
+	var player_fx := (player.global_position.x - global_position.x) * facing
+	var hitbox_fx := (main_attack_hitbox.global_position.x - global_position.x) * facing
+	var near_edge := hitbox_fx - half - player_half_width
+	var far_edge := hitbox_fx + half + player_half_width
+
+	if player_fx < near_edge:
+		return -1
+	if player_fx > far_edge:
+		return 1
+	return 0
 
 
-func take_damage(damage: int, source_position: Vector2 = global_position, enemy_knockback_strength: int = knockback_strength) -> void:
+func set_facing(direction: int) -> void:
+	if direction == 0:
+		return
+	facing = signi(direction)
+	animated_sprite.flip_h = facing < 0
+	collision_shape.position.x = _base_collision_x * facing
+	ledge_check.position.x = _base_ledge_x * facing
+	attack_hitboxes.position.x = _base_hitboxes_x * facing
+	main_attack_hitbox.position.x = _base_main_hitbox_x * facing
+
+
+func at_ledge_or_wall() -> bool:
+	ledge_check.force_raycast_update()
+	return is_on_wall() or (is_on_floor() and not ledge_check.is_colliding())
+
+
+func can_see_player() -> bool:
+	if player == null:
+		return false
+
+	var eye_pos := global_position + eye_offset
+	var target_pos := player.global_position
+	var to_player := target_pos - eye_pos
+
+	if to_player.length() > sight_range:
+		return false
+
+	if not alerted and to_player.length() > awareness_radius:
+		var angle := rad_to_deg(Vector2(facing, 0).angle_to(to_player))
+		if absf(angle) > fov_degrees * 0.5:
+			return false
+
+	var query := PhysicsRayQueryParameters2D.create(eye_pos, target_pos)
+	query.collision_mask = 1 | 2 | 3
+	query.exclude = [get_rid()]
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+
+	return not hit.is_empty() and hit.collider == player
+
+
+func take_damage(damage: float, source_position: Vector2 = global_position, enemy_knockback_strength: float = knockback_strength) -> void:
 	if is_dead:
 		return
 
 	alert()
+	last_known_position = source_position
+	set_facing(int(signf(source_position.x - global_position.x)))
 	hp -= damage
 
 	health_bar.apply_damage(damage)
@@ -88,9 +170,7 @@ func take_damage(damage: int, source_position: Vector2 = global_position, enemy_
 func is_facing_player() -> bool:
 	if player == null:
 		return false
-	var direction_to_player = sign(player.global_position.x - global_position.x)
-	var facing_direction = -1 if animated_sprite.flip_h else 1
-	return direction_to_player == facing_direction
+	return signi(int(player.global_position.x - global_position.x)) == facing
 
 
 func alert() -> void:
@@ -101,6 +181,13 @@ func alert() -> void:
 func death() -> void:
 	queue_free()
 	return
+
+
+func _calculate_range() -> void:
+	if player == null:
+		return
+	dist_to_body = global_position.distance_to(player.global_position)
+
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
