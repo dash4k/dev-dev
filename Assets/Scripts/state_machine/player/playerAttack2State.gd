@@ -19,24 +19,30 @@ func physics_update(_delta: float) -> void:
 	if not character.attack_2:
 		state_machine.transition_to("idle")
 		return
+
+	_update_hitboxes()
+	_update_sfx()
+
+func _update_hitboxes() -> void:
+	var f: int = character.animated_sprite.frame
+	character.sword_hitbox_1.disabled = not (f in [5, 6, 10])
+	character.sword_hitbox_2.disabled = not (f in [3, 4, 10])
+	character.sword_hitbox_3.disabled = not (f in [7, 8, 10, 11, 12])
+	character.sword_hitbox_4.disabled = not (f in [11, 12])
+	character.sword_hitbox_5.disabled = not (f in [11, 12])
+
+func _update_sfx() -> void:
 	match character.animated_sprite.frame:
-			5, 6:
-				character.sword_hitbox_1.disabled = false
-			3, 4:
-				character.sword_hitbox_2.disabled = false
-			7, 8:
-				character.sword_hitbox_3.disabled = false
-			10:
-				character.sword_hitbox_1.disabled = false
-				character.sword_hitbox_2.disabled = false
-				character.sword_hitbox_3.disabled = false
-			11, 12:
-				character.sword_hitbox_3.disabled = false
-				character.sword_hitbox_4.disabled = false
-				character.sword_hitbox_5.disabled = false
-			_:
-				character.sword_hitbox_1.disabled = true
-				character.sword_hitbox_2.disabled = true
-				character.sword_hitbox_3.disabled = true
-				character.sword_hitbox_4.disabled = true
-				character.sword_hitbox_5.disabled = true
+		3, 7, 11:
+			if not character.sfx_played:
+				character.sfx_played = true
+				character.play_sfx("SWORD_SWISH", 0.95, 1.1)
+		4, 8, 12:
+			if not character.impact_played:
+				match character.sword_clash_target():
+					"enemy":
+						character.impact_played = true
+						character.play_sfx("SWORD_HIT", 0.8, 1.1)
+					"environment":
+						character.impact_played = true
+						character.play_sfx("SWORD_CLANG", 0.7, 0.9)
