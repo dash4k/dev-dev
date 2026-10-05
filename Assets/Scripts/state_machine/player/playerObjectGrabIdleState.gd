@@ -27,11 +27,14 @@ func physics_update(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		state_machine.transition_to("idle")
 		return
-
-	if Input.is_action_just_pressed("move_left"):
-		state_machine.transition_to("objectgrabpull")
+		
+	var direction := Input.get_axis("move_left", "move_right")
+	if direction == 0.0:
 		return
 
-	if Input.is_action_just_pressed("move_right"):
-		state_machine.transition_to("objectgrabpush")
-		return
+	var facing := -1.0 if character.animated_sprite.flip_h else 1.0
+
+	if direction == facing:
+		state_machine.transition_to("objectgrabpush", { "direction": direction })
+	else:
+		state_machine.transition_to("objectgrabpull", { "direction": direction })

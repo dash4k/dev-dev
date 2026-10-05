@@ -2,12 +2,13 @@ extends State
 
 # Player is pulling an object (move_left input is pressed while interacting with an object)
 var pulling_speed := 0.0
+var pulling_direction := 0.0
 
 
 func enter(_msg: Dictionary = {}) -> void:
 	pulling_speed = character.current_box.SPEED
+	pulling_direction = _msg.get("direction")
 	character.animated_sprite.play("object_grab_pull")
-	character.change_direction(1.0)
 	character.current_box.turn_on_interaction()
 	character.standing_hitbox.disabled = false
 	character.head_hitbox.disabled = false
@@ -42,9 +43,11 @@ func physics_update(_delta: float) -> void:
 		state_machine.transition_to("idle")
 		return
 
-	if Input.is_action_just_released("move_left") or Input.is_action_just_pressed("move_right"):
+	var direction := Input.get_axis("move_left", "move_right")
+
+	if direction == 0.0 or sign(direction) != sign(pulling_direction):
 		state_machine.transition_to("objectgrabidle")
 		return
 
-	character.velocity.x = pulling_speed * -1
+	character.velocity.x = pulling_speed * pulling_direction
 	character.current_box.velocity.x = character.velocity.x
