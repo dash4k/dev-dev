@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://c3k1fra76h4ji" path="res://Assets/Scenes/flower.tscn" id="13_nvds3"]
 [ext_resource type="PackedScene" uid="uid://b5ikt0hjsgo7u" path="res://Assets/Scenes/world_boundary.tscn" id="15_wknnu"]
 [ext_resource type="PackedScene" uid="uid://b0nj7j3wlvryc" path="res://Assets/Scenes/traverse_area.tscn" id="17_p7xq5"]
+[ext_resource type="AudioStream" uid="uid://bjsjoj1tldpg" path="res://Assets/SFX/Musics/Goofball.wav" id="18_16r2i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pfbgl"]
 texture = ExtResource("1_nbu75")
@@ -299,13 +300,6 @@ size = Vector2(16, 143)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
 size = Vector2(20, 158)
 
-[sub_resource type="Curve2D" id="Curve2D_p7xq5"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
-}
-point_count = 2
-
 [sub_resource type="Curve2D" id="Curve2D_16r2i"]
 resource_local_to_scene = true
 _data = {
@@ -330,6 +324,13 @@ point_count = 2
 [sub_resource type="Curve2D" id="Curve2D_ui87a"]
 resource_local_to_scene = true
 _data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_gvrie"]
+resource_local_to_scene = true
+_data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -48)
 }
 point_count = 2
@@ -344,7 +345,7 @@ size = Vector2(188, 20)
 [node name="HUD" parent="HUDLayer" unique_id=1188939913 instance=ExtResource("1_g77ca")]
 
 [node name="Player" parent="." unique_id=1397218673 instance=ExtResource("1_pfbgl")]
-position = Vector2(736, 0)
+position = Vector2(967, -55)
 
 [node name="Area" type="Node2D" parent="." unique_id=1529900977]
 
@@ -416,11 +417,14 @@ position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_n5733")
 
 [node name="Box" parent="Area" unique_id=289699765 instance=ExtResource("8_fw1vi")]
-position = Vector2(539, -13)
+position = Vector2(1101, -14)
 
 [node name="LedgeTop2" parent="Area/Box" unique_id=2014309809 instance=ExtResource("5_iusbg")]
 position = Vector2(-11, -61)
 climb_type = "right"
+
+[node name="LedgeTop3" parent="Area/Box" unique_id=1114908922 instance=ExtResource("5_iusbg")]
+position = Vector2(11, -61)
 
 [node name="Rat" parent="Area" unique_id=1279244804 instance=ExtResource("9_tpq0m")]
 position = Vector2(250, 96)
@@ -437,29 +441,38 @@ retract_together = true
 
 [node name="SpikeWall" parent="Area/SpikeWallController" unique_id=869772948 instance=ExtResource("12_nvds3")]
 position = Vector2(634, -25)
-curve = SubResource("Curve2D_p7xq5")
+curve = SubResource("Curve2D_16r2i")
 
 [node name="SpikeWall2" parent="Area/SpikeWallController" unique_id=1953292792 instance=ExtResource("12_nvds3")]
 position = Vector2(654, -25)
-curve = SubResource("Curve2D_16r2i")
+curve = SubResource("Curve2D_sqxpa")
 
 [node name="SpikeWall3" parent="Area/SpikeWallController" unique_id=1736204822 instance=ExtResource("12_nvds3")]
 position = Vector2(674, -25)
-curve = SubResource("Curve2D_sqxpa")
+curve = SubResource("Curve2D_dri85")
 
 [node name="SpikeWall4" parent="Area/SpikeWallController" unique_id=277847489 instance=ExtResource("12_nvds3")]
 position = Vector2(694, -25)
-curve = SubResource("Curve2D_dri85")
+curve = SubResource("Curve2D_ui87a")
 
 [node name="Flower" parent="Area" unique_id=1404235280 instance=ExtResource("13_nvds3")]
 position = Vector2(498, 90)
+
+[node name="Flower2" parent="Area" unique_id=1621251894 instance=ExtResource("13_nvds3")]
+position = Vector2(1032, 9)
+
+[node name="Flower3" parent="Area" unique_id=1613511906 instance=ExtResource("13_nvds3")]
+position = Vector2(1055, 10)
+
+[node name="Flower4" parent="Area" unique_id=1670501180 instance=ExtResource("13_nvds3")]
+position = Vector2(1075, 10)
 
 [node name="MovingPlatforms" type="Node" parent="Area" unique_id=1705648192]
 
 [node name="SmallMovingPlatform" parent="Area/MovingPlatforms" unique_id=296181038 instance=ExtResource("10_n7mev")]
 position = Vector2(94, -139)
 scale = Vector2(1, 2.75)
-curve = SubResource("Curve2D_ui87a")
+curve = SubResource("Curve2D_gvrie")
 path_time = 2.0
 looping = true
 transition = 7
@@ -470,6 +483,13 @@ position = Vector2(756, -50)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area/TraverseArea" unique_id=1724784628]
 position = Vector2(74, 0)
 shape = SubResource("RectangleShape2D_mmsli")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="Area" unique_id=1813593915]
+stream = ExtResource("18_16r2i")
+autoplay = true
+mix_target = 2
+bus = &"Music"
+playback_type = 1
 
 [node name="Rat" parent="." unique_id=1384157717 instance=ExtResource("9_tpq0m")]
 position = Vector2(140, -2)
