@@ -124,6 +124,10 @@ var prev_position : Vector2 = position
 @onready var reset_position_cooldown: Timer = $ResetPositionTimers/ResetPositionCooldown
 @onready var reset_position_timer: Timer = $ResetPositionTimers/ResetPositionTimer
 
+# Audio
+var sfx_played := false
+var impact_played := false
+
 # State Machine
 @onready var state_machine: Node = $StateMachine
 
@@ -207,6 +211,7 @@ func change_direction(direction: float) -> void:
 		box_detector.scale.x = -1
 		traverse_area_detector.scale.x = -1
 		pistol_muzzle.position.x = -abs(pistol_muzzle.position.x)
+		head_hitbox.position.x = abs(head_hitbox.position.x)
 	elif direction > 0:
 		animated_sprite.flip_h = false
 		sword_hitboxes.scale.x = 1
@@ -217,6 +222,7 @@ func change_direction(direction: float) -> void:
 		box_detector.scale.x = 1
 		traverse_area_detector.scale.x = 1
 		pistol_muzzle.position.x = abs(pistol_muzzle.position.x)
+		head_hitbox.position.x = -abs(head_hitbox.position.x)
 
 
 func setup_rolling(direction: float) -> void:
@@ -309,6 +315,30 @@ func start_coyote_time() -> void:
 func stop_coyote_time() -> void:
 	on_coyote_time = false
 	coyote_timer.stop()
+
+
+func play_sfx(sfx_name: String, pitch_variation_start: float = 1.0, pitch_variation_end: float = 1.0) -> void:
+	var stream: AudioStream = Constants.PLAYER_SFX.get(sfx_name)
+	if not stream:
+		return
+	var p := AudioStreamPlayer2D.new()
+	p.stream = stream
+	p.pitch_scale = randf_range(pitch_variation_start, pitch_variation_end)
+	p.bus = "SFX"
+	add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
+
+
+func sword_clash_target() -> String:
+	var hit_environment := false
+	for body in sword_hitboxes.get_overlapping_bodies():
+		if body == self:
+			continue
+		if body.is_in_group("enemies"):
+			return "enemy"
+		hit_environment = true
+	return "environment" if hit_environment else "none"
 
 
 func _on_land_timer_timeout() -> void:
@@ -472,3 +502,12 @@ func _on_traverse_area_detector_area_entered(area: Area2D) -> void:
 func _on_traverse_area_detector_area_exited(_area: Area2D) -> void:
 	current_traverse_area = null
 	on_traverse_area = false
+
+
+func _on_animated_sprite_2d_frame_changed() -> void:
+	if animated_sprite.animation in ["attack_sword_1", "attack_sword_2"]:
+		var f := animated_sprite.frame
+		if not f in [3, 7, 11]:
+			sfx_played = false
+		if not f in [4, 8, 12]:
+			impact_played = false
