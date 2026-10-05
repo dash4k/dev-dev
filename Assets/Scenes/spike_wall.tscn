@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c2rqiovw2r325" path="res://Assets/Scenes/moving_object.tscn" id="1_jswj2"]
 [ext_resource type="Script" uid="uid://bh2p70ptfmutd" path="res://Assets/Scripts/spike.gd" id="3_f0v8v"]
 
-[sub_resource type="Curve2D" id="Curve2D_jswj2"]
+[sub_resource type="Curve2D" id="Curve2D_f0v8v"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
@@ -15,13 +15,14 @@ point_count = 2
 size = Vector2(20, 128)
 
 [node name="SpikeWall" unique_id=296181038 instance=ExtResource("1_jswj2")]
-curve = SubResource("Curve2D_jswj2")
+curve = SubResource("Curve2D_f0v8v")
 script = null
 
 [node name="RemoteTransform2D" parent="PathFollow2D" parent_id_path=PackedInt32Array(845175786) index="0" unique_id=87881402]
 remote_path = NodePath("../../AnimatableBody2D")
 
 [node name="AnimatableBody2D" parent="." index="1" unique_id=1228777492]
+collision_layer = 1
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="AnimatableBody2D" index="0" unique_id=1911032406]
