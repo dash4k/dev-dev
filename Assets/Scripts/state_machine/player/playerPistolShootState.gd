@@ -22,4 +22,5 @@ func physics_update(_delta: float) -> void:
 		return
 	if character.animated_sprite.frame == 2 and not bullet_spawn:
 		character.spawn_bullet()
+		character.play_sfx("PISTOL", 0.8, 1.0)
 		bullet_spawn = true

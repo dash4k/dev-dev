@@ -1858,7 +1858,7 @@ script = ExtResource("29_nymsj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"traverse_climb_idle"
+animation = &"object_grab_pull"
 autoplay = "idle"
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
@@ -1880,7 +1880,7 @@ disabled = true
 visible = false
 position = Vector2(0, -16)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 7
 
 [node name="SwordHitbox_1" type="CollisionShape2D" parent="SwordHitboxes" unique_id=1813997990]
 position = Vector2(23.5, 2)
@@ -1970,7 +1970,6 @@ one_shot = true
 [node name="ResetPositionTimer" type="Timer" parent="ResetPositionTimers" unique_id=626978313]
 
 [node name="LadderDetector" type="Area2D" parent="." unique_id=103639310]
-visible = false
 collision_layer = 0
 collision_mask = 96
 
@@ -1979,7 +1978,6 @@ position = Vector2(0, -25.5)
 shape = SubResource("RectangleShape2D_5jjye")
 
 [node name="WallDetector" type="Area2D" parent="." unique_id=776465315]
-visible = false
 collision_layer = 0
 collision_mask = 128
 
@@ -2012,6 +2010,7 @@ position = Vector2(0.5, -21.5)
 shape = SubResource("RectangleShape2D_mmsli")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
 [connection signal="body_entered" from="SwordHitboxes" to="." method="_on_sword_hitboxes_body_entered"]
 [connection signal="body_entered" from="KickHitbox" to="." method="_on_kick_hitbox_body_entered"]
 [connection signal="area_entered" from="FootingHitbox" to="." method="_on_footing_hitbox_area_entered"]

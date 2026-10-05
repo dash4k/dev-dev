@@ -19,6 +19,7 @@ func physics_update(_delta: float) -> void:
 			9:
 				if character.current_flower:
 					character.current_flower.grabbed()
+					character.play_sfx("FLOWER_PICKUP", 1.0, 1.0)
 			_:
 				return
 	else:

@@ -13,6 +13,7 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.jump_timer.start(0.5)
 	character.jumping_timer = true
 	character.standing_hitbox.disabled = false
+	character.play_sfx("JUMPING", 0.5, 0.6)
 
 
 func exit() -> void:
