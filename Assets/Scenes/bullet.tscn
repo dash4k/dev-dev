@@ -26,14 +26,15 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
-size = Vector2(9, 4)
+size = Vector2(4, 2)
 
 [node name="Bullet" type="Area2D" unique_id=692400249 groups=["player"]]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 0
+collision_mask = 7
 script = ExtResource("1_ry04a")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1823873168]
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_w41u0")
 frame_progress = 0.9957475
 

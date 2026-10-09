@@ -12,7 +12,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w41u0"]
 
-[node name="HUD" type="Control" unique_id=1188939913]
+[node name="HUD" type="Control" unique_id=1188939913 groups=["hud"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

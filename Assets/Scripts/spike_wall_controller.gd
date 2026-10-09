@@ -32,7 +32,19 @@ func _collect_path_follows() -> void:
 				path_follows.append(pf)
 
 
+func _exit_tree() -> void:
+	if timer:
+		timer.stop()
+	if tween and tween.is_valid():
+		tween.kill()
+
+
 func move_sequence() -> void:
+	if path_follows.is_empty() or (path_in_time <= 0.0 and path_out_time <= 0.0):
+		return
+
+	if tween:
+		tween.kill()
 	tween = get_tree().create_tween().set_loops()
 
 	tween.set_parallel(true)

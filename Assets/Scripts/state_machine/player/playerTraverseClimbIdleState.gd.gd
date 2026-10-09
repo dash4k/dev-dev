@@ -48,7 +48,6 @@ func physics_update(_delta: float) -> void:
 		state_machine.transition_to("fall")
 		return
 
-	print(distance_to_left, " | ", distance_to_right)
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction:
 		if (direction > 0 and distance_to_right > MIN_GAP) or (direction < 0 and distance_to_left > MIN_GAP):

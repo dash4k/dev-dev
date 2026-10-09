@@ -14,8 +14,8 @@ func _on_timer_timeout() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is TileMapLayer:
-		queue_free()
-	elif body.is_in_group("enemies"):
+	if body.is_in_group("enemies"):
 		body.take_damage(50, global_position)
+		queue_free()
+	else:
 		queue_free()
