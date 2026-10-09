@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dmewt7giwbggw" path="res://Assets/Scenes/hud.tscn" id="1_g77ca"]
 [ext_resource type="Texture2D" uid="uid://mly6j82e4r8g" path="res://Assets/Sprites/Tiles/Assets_City.png" id="1_nbu75"]
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
+[ext_resource type="PackedScene" uid="uid://b8meeiwlqiwub" path="res://Assets/Scenes/pause_menu.tscn" id="2_sqxpa"]
 [ext_resource type="Texture2D" uid="uid://cgwvpgdg2lwnl" path="res://Assets/Sprites/Main Character/Default Skin/Tilemap (Super Basic)/Basic Tilemap.png" id="2_yhnra"]
 [ext_resource type="PackedScene" uid="uid://b4gvpj8ua3ogp" path="res://Assets/Scenes/ladder.tscn" id="3_lcp10"]
 [ext_resource type="PackedScene" uid="uid://javq12ob2ilr" path="res://Assets/Scenes/ladder_top.tscn" id="4_pb48a"]
@@ -300,13 +301,6 @@ size = Vector2(16, 143)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
 size = Vector2(20, 158)
 
-[sub_resource type="Curve2D" id="Curve2D_16r2i"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
-}
-point_count = 2
-
 [sub_resource type="Curve2D" id="Curve2D_sqxpa"]
 resource_local_to_scene = true
 _data = {
@@ -331,6 +325,13 @@ point_count = 2
 [sub_resource type="Curve2D" id="Curve2D_gvrie"]
 resource_local_to_scene = true
 _data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_p7xq5"]
+resource_local_to_scene = true
+_data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -48)
 }
 point_count = 2
@@ -343,6 +344,10 @@ size = Vector2(188, 20)
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1564321381]
 
 [node name="HUD" parent="HUDLayer" unique_id=1188939913 instance=ExtResource("1_g77ca")]
+
+[node name="PauseMenuLayer" type="CanvasLayer" parent="." unique_id=1010021439]
+
+[node name="PauseMenu" parent="PauseMenuLayer" unique_id=742617605 instance=ExtResource("2_sqxpa")]
 
 [node name="Player" parent="." unique_id=1397218673 instance=ExtResource("1_pfbgl")]
 position = Vector2(967, -55)
@@ -430,30 +435,22 @@ position = Vector2(11, -61)
 position = Vector2(250, 96)
 
 [node name="SpikeWallController" parent="Area" unique_id=1495775723 instance=ExtResource("11_xf01c")]
-path_in_time = 0.3
-path_out_time = 0.6
-stagger_in_delay = 0.5
-stagger_out_delay = 0.5
-pause_at_bottom = 2.0
-in_transition = 2
-out_transition = 0
-retract_together = true
 
 [node name="SpikeWall" parent="Area/SpikeWallController" unique_id=869772948 instance=ExtResource("12_nvds3")]
 position = Vector2(634, -25)
-curve = SubResource("Curve2D_16r2i")
+curve = SubResource("Curve2D_sqxpa")
 
 [node name="SpikeWall2" parent="Area/SpikeWallController" unique_id=1953292792 instance=ExtResource("12_nvds3")]
 position = Vector2(654, -25)
-curve = SubResource("Curve2D_sqxpa")
+curve = SubResource("Curve2D_dri85")
 
 [node name="SpikeWall3" parent="Area/SpikeWallController" unique_id=1736204822 instance=ExtResource("12_nvds3")]
 position = Vector2(674, -25)
-curve = SubResource("Curve2D_dri85")
+curve = SubResource("Curve2D_ui87a")
 
 [node name="SpikeWall4" parent="Area/SpikeWallController" unique_id=277847489 instance=ExtResource("12_nvds3")]
 position = Vector2(694, -25)
-curve = SubResource("Curve2D_ui87a")
+curve = SubResource("Curve2D_gvrie")
 
 [node name="Flower" parent="Area" unique_id=1404235280 instance=ExtResource("13_nvds3")]
 position = Vector2(498, 90)
@@ -472,7 +469,7 @@ position = Vector2(1075, 10)
 [node name="SmallMovingPlatform" parent="Area/MovingPlatforms" unique_id=296181038 instance=ExtResource("10_n7mev")]
 position = Vector2(94, -139)
 scale = Vector2(1, 2.75)
-curve = SubResource("Curve2D_gvrie")
+curve = SubResource("Curve2D_p7xq5")
 path_time = 2.0
 looping = true
 transition = 7
@@ -490,6 +487,3 @@ autoplay = true
 mix_target = 2
 bus = &"Music"
 playback_type = 1
-
-[node name="Rat" parent="." unique_id=1384157717 instance=ExtResource("9_tpq0m")]
-position = Vector2(140, -2)
