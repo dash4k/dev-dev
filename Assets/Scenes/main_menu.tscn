@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://charhigxwbpex"]
+
+[ext_resource type="Script" uid="uid://d3pgl32rjjofh" path="res://Assets/Scripts/main_menu.gd" id="1_6qsvb"]
+[ext_resource type="FontFile" uid="uid://c4fbg5kk7ul1d" path="res://Assets/Fonts/Kenney Rocket Square.ttf" id="2_fadmi"]
+[ext_resource type="Theme" uid="uid://v47eit7ll8nh" path="res://new_theme.tres" id="3_shbfh"]
+[ext_resource type="FontFile" uid="uid://bpehdsr53fyoq" path="res://Assets/Fonts/Kenney Rocket.ttf" id="4_hxcs8"]
+[ext_resource type="StyleBox" uid="uid://wvcjj7uqy2rk" path="res://Assets/new_style_box_flat.tres" id="5_xkmpe"]
+[ext_resource type="AudioStream" uid="uid://b7vdyiqnjvx7l" path="res://Assets/SFX/Musics/October.wav" id="6_fadmi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n5733"]
+font = ExtResource("2_fadmi")
+font_size = 48
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w41u0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j2q5q"]
+
+[node name="MainMenu" type="Control" unique_id=742617605]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6qsvb")
+
+[node name="Panel" type="Panel" parent="." unique_id=1504420011]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -976.0
+offset_top = -554.0
+offset_right = 987.0
+offset_bottom = 560.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Panel" unique_id=216633183]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -220.0
+offset_right = 83.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "DEV's Flower
+adventure"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1733830286]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -234.0
+offset_top = -400.0
+offset_right = 234.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="StartGame" type="Button" parent="Panel/VBoxContainer" unique_id=1541337979]
+process_mode = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_shbfh")
+theme_override_colors/font_color = Color(0.89411765, 0.7607843, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("4_hxcs8")
+theme_override_styles/normal = ExtResource("5_xkmpe")
+theme_override_styles/pressed = ExtResource("5_xkmpe")
+theme_override_styles/hover = ExtResource("5_xkmpe")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_w41u0")
+text = "start game"
+
+[node name="Settings" type="Button" parent="Panel/VBoxContainer" unique_id=1252146588]
+process_mode = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_shbfh")
+theme_override_colors/font_color = Color(0.89411765, 0.7607843, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("4_hxcs8")
+theme_override_styles/normal = ExtResource("5_xkmpe")
+theme_override_styles/pressed = ExtResource("5_xkmpe")
+theme_override_styles/hover = ExtResource("5_xkmpe")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_j2q5q")
+text = "settings"
+
+[node name="Quit" type="Button" parent="Panel/VBoxContainer" unique_id=6807237]
+process_mode = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_shbfh")
+theme_override_colors/font_color = Color(0.89411765, 0.7607843, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("4_hxcs8")
+theme_override_styles/normal = ExtResource("5_xkmpe")
+theme_override_styles/pressed = ExtResource("5_xkmpe")
+theme_override_styles/hover = ExtResource("5_xkmpe")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_j2q5q")
+text = "quit game"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=918500789]
+stream = ExtResource("6_fadmi")
+autoplay = true
+bus = &"Music"
+
+[connection signal="pressed" from="Panel/VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
