@@ -5,6 +5,7 @@ var current_area := 1
 var area_path := "res://Assets/Scenes/Areas/"
 
 var reloading := false
+var game_over := false
 
 var max_carnation := 14
 var max_tulip := 10
@@ -13,18 +14,16 @@ var carnation := 0
 var tulip := 0
 var rose := 0
 
-var area_container: Node2D = null
-var player: Node2D = null
-var hud: Control = null
+var game: Node2D = null
 
 
 func setup_gameplay_scene() -> void:
+	if game_over:
+		game_over = false
 	current_area = starting_area
-	hud = get_tree().get_first_node_in_group("hud")
-	player = get_tree().get_first_node_in_group("player")
-	area_container = get_tree().get_first_node_in_group("area_container")
+	game = get_tree().get_first_node_in_group("game")
 
-	if area_container and player and hud:
+	if game.area_container and game.player and game.hud:
 		load_area(starting_area)
 
 
@@ -34,7 +33,7 @@ func next_level() -> void:
 
 
 func load_area(area_number: int) -> void:
-	if not area_container or not player or not hud:
+	if not game.area_container or not game.player or not game.hud:
 		return
 	reloading = true
 
@@ -43,12 +42,17 @@ func load_area(area_number: int) -> void:
 	if !scene:
 		return
 
-	for child in area_container.get_children():
+	for child in game.area_container.get_children():
 		child.queue_free()
 		await child.tree_exited
 
 	var instance := scene.instantiate()
-	area_container.add_child(instance)
+	game.area_container.add_child(instance)
 
-	player.teleport_to_spawn_point()
+	game.player.teleport_to_spawn_point()
 	reloading = false
+
+
+func toggle_game_over() -> void:
+	game.show_game_over_layer()
+	game.hide_hud()

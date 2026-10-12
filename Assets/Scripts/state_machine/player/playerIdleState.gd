@@ -26,6 +26,11 @@ func physics_update(_delta: float) -> void:
 		state_machine.transition_to("jump", {"speed_multiplier": 1.0})
 		return
 
+	if Input.is_action_just_pressed("down"):
+		if character.on_ladder:
+			state_machine.transition_to("climb")
+			return
+
 	if Input.is_action_just_pressed("attack_1"):
 		state_machine.transition_to("attack1")
 		return

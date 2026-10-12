@@ -57,6 +57,7 @@ const PULL_FRAMES: Array[int] = [3, 4]
 var current_ladder: Area2D = null
 var current_ledge: Area2D = null
 var current_traverse_area: Area2D = null
+var current_ladder_top: Area2D = null
 var on_ladder := false
 var at_ladder_top := false
 var at_ledge_top := false
@@ -71,6 +72,7 @@ var ledge_bottom_y := 0.0
 @onready var ladder_detector_collision_shape_2d: CollisionShape2D = $LadderDetector/CollisionShape2D
 @onready var footing_hitbox: Area2D = $FootingHitbox
 @onready var traverse_area_detector: Area2D = $TraverseAreaDetector
+@onready var ladder_detector: Area2D = $LadderDetector
 
 # Wall sliding variables
 var current_wall: Area2D = null
@@ -411,6 +413,7 @@ func _on_ladder_detector_area_entered(area: Area2D) -> void:
 		on_ladder = true
 	
 	if area.is_in_group("ladder_tops"):
+		current_ladder_top = area
 		at_ladder_top = true
 
 	if area.is_in_group("ledge_tops"):
@@ -427,6 +430,7 @@ func _on_ladder_detector_area_exited(area: Area2D) -> void:
 		on_ladder = false
 	
 	if area.is_in_group("ladder_tops"):
+		current_ladder_top = null
 		at_ladder_top = false
 
 	if area.is_in_group("ledge_tops"):

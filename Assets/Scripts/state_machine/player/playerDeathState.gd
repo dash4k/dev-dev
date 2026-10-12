@@ -14,4 +14,7 @@ func exit() -> void:
 
 
 func physics_update(_delta: float) -> void:
+	if not GameManager.game_over:
+		GameManager.game_over = true
+		GameManager.toggle_game_over()
 	return

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bb4taovr4d3ab"]
+
+[ext_resource type="Script" uid="uid://chx5kqo0y8rts" path="res://Assets/Scripts/area_exit.gd" id="1_cavjt"]
+
+[node name="AreaExit" type="Area2D" unique_id=1112155356]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_cavjt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

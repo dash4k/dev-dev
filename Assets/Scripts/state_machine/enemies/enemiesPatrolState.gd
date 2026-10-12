@@ -6,7 +6,7 @@ func enter(_msg: Dictionary = {}) -> void:
 
 
 func physics_update(_delta: float) -> void:
-	if character.can_see_player():
+	if character.can_see_player() and not character.player.is_dead:
 		state_machine.transition_to("chase")
 		return
 

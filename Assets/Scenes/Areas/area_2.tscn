@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://gyklbxf438t4"]
+
+[ext_resource type="PackedScene" uid="uid://b4c88rk46qay6" path="res://Assets/Scenes/area_template.tscn" id="1_si01f"]
+
+[sub_resource type="Curve2D" id="Curve2D_y4hc0"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_fsu62"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_oqdf5"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_1tu6k"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_5tyl7"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -48)
+}
+point_count = 2
+
+[node name="AreaTemplate" unique_id=1981788532 instance=ExtResource("1_si01f")]
+
+[node name="PlayerStartPosition" parent="." index="0" unique_id=1173302204]
+position = Vector2(658, -455)
+
+[node name="SpikeWall" parent="SpikeWalls/SpikeWallController1" parent_id_path=PackedInt32Array(1495775723) index="1" unique_id=296181038]
+curve = SubResource("Curve2D_y4hc0")
+
+[node name="SpikeWall2" parent="SpikeWalls/SpikeWallController1" parent_id_path=PackedInt32Array(1495775723) index="2" unique_id=338429116]
+curve = SubResource("Curve2D_fsu62")
+
+[node name="SpikeWall3" parent="SpikeWalls/SpikeWallController1" parent_id_path=PackedInt32Array(1495775723) index="3" unique_id=427360136]
+curve = SubResource("Curve2D_oqdf5")
+
+[node name="SpikeWall4" parent="SpikeWalls/SpikeWallController1" parent_id_path=PackedInt32Array(1495775723) index="4" unique_id=1341484113]
+curve = SubResource("Curve2D_1tu6k")
+
+[node name="SmallMovingPlatform" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="0" unique_id=840373158]
+curve = SubResource("Curve2D_5tyl7")

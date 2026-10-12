@@ -14,15 +14,17 @@ func exit() -> void:
 
 
 func physics_update(_delta: float) -> void:
+	if not character.is_on_floor():
+		state_machine.transition_to("fall")
+		return
+
 	if Input.is_action_just_pressed("jump"):
 		state_machine.transition_to("jump")
 		return
 
 	if Input.is_action_just_pressed("down"):
-		if character.check_one_way_ground_collision():
-			character.set_collision_mask_value(5, false)
-			state_machine.transition_to("fall")
-			return
+		character.set_collision_mask_value(5, false)
+		return
 
 	if Input.is_action_just_pressed("attack_1"):
 		state_machine.transition_to("attack1")

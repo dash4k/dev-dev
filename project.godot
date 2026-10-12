@@ -50,6 +50,7 @@ flowers=""
 boxes=""
 traverse_area=""
 hud=""
+game=""
 
 [input]
 
