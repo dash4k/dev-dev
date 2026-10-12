@@ -3,8 +3,8 @@
 [ext_resource type="FontFile" uid="uid://c4fbg5kk7ul1d" path="res://Assets/Fonts/Kenney Rocket Square.ttf" id="1_6udtp"]
 [ext_resource type="Script" uid="uid://rsr6v5b5oi5c" path="res://Assets/Scripts/pause_menu.gd" id="1_kvkuv"]
 [ext_resource type="FontFile" uid="uid://bpehdsr53fyoq" path="res://Assets/Fonts/Kenney Rocket.ttf" id="2_dadan"]
-[ext_resource type="Theme" uid="uid://v47eit7ll8nh" path="res://new_theme.tres" id="3_48c7y"]
-[ext_resource type="StyleBox" uid="uid://wvcjj7uqy2rk" path="res://Assets/new_style_box_flat.tres" id="3_dadan"]
+[ext_resource type="Theme" uid="uid://v47eit7ll8nh" path="res://Assets/Treses/new_theme.tres" id="3_48c7y"]
+[ext_resource type="StyleBox" uid="uid://wvcjj7uqy2rk" path="res://Assets/Treses/new_style_box_flat.tres" id="3_dadan"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n5733"]
 font = ExtResource("1_6udtp")
