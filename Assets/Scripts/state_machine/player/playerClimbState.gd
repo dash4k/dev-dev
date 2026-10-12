@@ -1,6 +1,11 @@
 extends State
 
 ## Player is climbing a wall: on_ladder is true and "jump" input is pressed
+const MIN_GAP := 5
+var player_rect := Rect2(Vector2.ZERO, Vector2.ZERO)
+var area_rect := Rect2(Vector2.ZERO, Vector2.ZERO)
+var distance_to_top := 999.999
+
 
 func enter(_msg: Dictionary = {}) -> void:
 	if not character.current_ladder:
@@ -23,16 +28,18 @@ func enter(_msg: Dictionary = {}) -> void:
 
 	character.velocity.x = 0.0
 	character.velocity.y = 0.0
-	
+
+	character.set_collision_mask_value(5, false)
 	character.standing_hitbox.disabled = false
 
 
 func exit() -> void:
 	character.standing_hitbox.disabled = true
+	character.set_collision_mask_value(5, true)
 
 
 func physics_update(_delta: float) -> void:
-	if character.is_on_floor() and Input.is_action_pressed("down"):
+	if (character.is_on_floor() and not character.check_one_way_ground_collision()) and Input.is_action_pressed("down"):
 		state_machine.transition_to("idle")
 		return
 
@@ -41,6 +48,9 @@ func physics_update(_delta: float) -> void:
 		return
 	
 	if character.at_ladder_top:
+		player_rect = Utils.get_global_rectangle_rect(character.ladder_detector)
+		area_rect = Utils.get_global_rectangle_rect(character.current_ladder_top)
+		distance_to_top = abs(area_rect.position.y - player_rect.position.y)
 		if (
 			(character.current_ladder.climb_type == "back" and (Input.is_action_just_pressed("move_left")
 			or Input.is_action_just_pressed("move_right"))) or (character.current_ladder.climb_type == "left"
@@ -51,7 +61,8 @@ func physics_update(_delta: float) -> void:
 				return
 
 		if character.current_ladder.climb_type == "back" and Input.is_action_just_pressed("jump"):
-			state_machine.transition_to("jump", {"speed_multiplier": 1.0})
+			if distance_to_top < MIN_GAP:
+				state_machine.transition_to("jump", {"speed_multiplier": 1.0})
 			return
 	if character.at_ledge_top:
 		if Input.is_action_just_pressed("jump"):
@@ -69,7 +80,7 @@ func physics_update(_delta: float) -> void:
 	var direction := Input.get_axis("jump", "down")
 	if direction:
 		character.velocity.y = direction * character.SPEED
-		if (character.at_ladder_top or character.at_ledge_top) and character.velocity.y < 0:
+		if (character.at_ledge_top or (character.at_ladder_top and distance_to_top < MIN_GAP)) and character.velocity.y < 0:
 			character.velocity.y = 0
 			character.animated_sprite.pause()
 			return
