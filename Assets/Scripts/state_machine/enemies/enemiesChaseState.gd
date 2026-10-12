@@ -20,19 +20,8 @@ func physics_update(_delta: float) -> void:
 
 	match character.attack_zone():
 		0:   # In the attack band
-			character.velocity.x = 0.0
 			state_machine.transition_to("attack")
 		-1:  # Too close: step back until the hitbox can reach
-			if character.is_on_wall():
-				character.velocity.x = 0.0
-				character.animated_sprite.play("idle")
-			else:
-				character.velocity.x = -character.facing * character.SPEED * 0.6
-				character.animated_sprite.play("walk")
+			character.velocity.x = -character.facing * character.SPEED * 0.6
 		_:   # Too far: approach
-			if character.at_ledge_or_wall():
-				character.velocity.x = 0.0
-				character.animated_sprite.play("idle")
-			else:
-				character.velocity.x = character.facing * character.SPEED
-				character.animated_sprite.play("walk")
+			character.velocity.x = character.facing * character.SPEED
