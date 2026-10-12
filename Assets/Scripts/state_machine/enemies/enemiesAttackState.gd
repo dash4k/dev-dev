@@ -42,6 +42,10 @@ func _decide_next() -> void:
 	var aware: bool = character.can_see_player() or character.alerted
 	var in_range: bool = character.attack_zone() == 0
 
+	if character.player.is_dead:
+		state_machine.transition_to("idle")
+		return
+
 	if aware and in_range:
 		_start_attack()
 		return
