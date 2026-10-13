@@ -11,3 +11,6 @@ signal start_health(health: float)
 
 @warning_ignore("unused_signal")
 signal health_change(health: float)
+
+@warning_ignore("unused_signal")
+signal camera_add_trauma(amount: float)
