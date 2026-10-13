@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var camera: Camera2D = $Camera2D
 
 const SPEED := 100.0
 
@@ -180,6 +179,7 @@ func take_damage(damage: int, source_position: Vector2 = global_position) -> voi
 
 	hp -= damage
 	EventBus.health_change.emit(hp)
+	EventBus.camera_add_trauma.emit(damage * 0.05)
 
 	var direction = (global_position - source_position).normalized()
 	knockback = direction * knockback_strength

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dgb3kb33aqnd1" path="res://Assets/Sprites/Main Character/Default Skin/Climb (facing side of player)/Player Side-Climb 48x48.png" id="2_rsrmw"]
 [ext_resource type="Texture2D" uid="uid://cjp0468iyixwx" path="res://Assets/Sprites/Main Character/Default Skin/Sword Attack/player sword atk 64x64.png" id="2_tcr7l"]
 [ext_resource type="Texture2D" uid="uid://d8h6ntlcv67k" path="res://Assets/Sprites/Main Character/Default Skin/Jump/player jump 48x48.png" id="2_w3t24"]
+[ext_resource type="PackedScene" uid="uid://bsp28dpge8046" path="res://Assets/Scenes/camera.tscn" id="2_yay7c"]
 [ext_resource type="Texture2D" uid="uid://b5uxfm645rnaf" path="res://Assets/Sprites/Main Character/Default Skin/Walk/PlayerWalk 48x48.png" id="3_38rej"]
 [ext_resource type="Texture2D" uid="uid://t025u461e8fw" path="res://Assets/Sprites/Main Character/Default Skin/Land/player land 48x48.png" id="3_t1xgp"]
 [ext_resource type="Texture2D" uid="uid://c1thoue3ijixu" path="res://Assets/Sprites/Main Character/Default Skin/Katana Continuous Attack/player katana continuous attack 80x64.png" id="3_tcr7l"]
@@ -1763,12 +1764,7 @@ collision_layer = 2
 collision_mask = 21
 script = ExtResource("1_7dd06")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=892164322]
-position = Vector2(14, -24)
-zoom = Vector2(4, 4)
-process_callback = 0
-position_smoothing_enabled = true
-position_smoothing_speed = 4.0
+[node name="Camera" parent="." unique_id=754993523 instance=ExtResource("2_yay7c")]
 
 [node name="StateMachine" type="Node" parent="." unique_id=1420365572 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("20_dsi02")
@@ -1856,6 +1852,7 @@ script = ExtResource("28_52fvq")
 script = ExtResource("29_nymsj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
+texture_filter = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
 animation = &"object_grab_pull"
