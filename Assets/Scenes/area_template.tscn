@@ -13,7 +13,7 @@
 [node name="OneWayGround" parent="TileMapLayers" unique_id=1995930553 instance=ExtResource("1_fwtyo")]
 
 [node name="WorldBoundary" parent="." unique_id=1350725141 instance=ExtResource("3_t1soc")]
-position = Vector2(-4, 351)
+position = Vector2(-4, 623)
 
 [node name="Ladders" type="Node" parent="." unique_id=2097885529]
 
