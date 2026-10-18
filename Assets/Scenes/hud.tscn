@@ -23,21 +23,25 @@ script = ExtResource("1_x7y1r")
 
 [node name="CooldownProgressBar" type="Panel" parent="." unique_id=1748003345]
 layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vy1te")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CooldownProgressBar" unique_id=556051516]
+layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -374.0
-offset_top = -120.0
+offset_left = -49.399994
+offset_top = -13.0
+offset_right = -5.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_vy1te")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CooldownProgressBar" unique_id=556051516]
-layout_mode = 0
-offset_right = 378.0
-offset_bottom = 120.0
 alignment = 2
 
 [node name="JumpingCooldownProgressBar" parent="CooldownProgressBar/HBoxContainer" unique_id=1656891917 instance=ExtResource("1_xs5ck")]
@@ -51,19 +55,23 @@ layout_mode = 2
 
 [node name="StatusBar" type="Panel" parent="." unique_id=1480273572]
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -120.0
-offset_right = 374.0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_n5733")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="StatusBar" unique_id=329984688]
-layout_mode = 0
-offset_right = 378.0
-offset_bottom = 120.0
-alignment = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -13.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
 
 [node name="HealthBar" parent="StatusBar/VBoxContainer" unique_id=1199493245 instance=ExtResource("5_l5nkk")]
 layout_mode = 2
@@ -79,9 +87,15 @@ grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_w41u0")
 
 [node name="FPSLabel" type="RichTextLabel" parent="FPS" unique_id=1359966549]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -14.0
+offset_bottom = 11.0
+grow_horizontal = 0
+theme_override_font_sizes/normal_font_size = 5
+text = "sfff"
 horizontal_alignment = 1
 vertical_alignment = 1
 
