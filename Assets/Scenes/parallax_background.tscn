@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c55eoxe8yrq7"]
+
+[ext_resource type="Texture2D" uid="uid://ckq16f1wlb5xx" path="res://Assets/Sprites/World/sky.png" id="1_r6gp7"]
+[ext_resource type="Texture2D" uid="uid://bubiokecv02fh" path="res://Assets/Sprites/World/clouds.png" id="2_kc5j2"]
+[ext_resource type="Texture2D" uid="uid://b56bqv84uu7ja" path="res://Assets/Sprites/World/sea.png" id="3_jxp3v"]
+[ext_resource type="Texture2D" uid="uid://d0imarthe77sx" path="res://Assets/Sprites/World/far-grounds.png" id="4_h6l8l"]
+
+[node name="Node2D" type="Node2D" unique_id=170345075]
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=2081141368]
+texture_filter = 1
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(-4, -54)
+repeat_size = Vector2(100, 304)
+repeat_times = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=1543627700]
+position = Vector2(106, 80)
+texture = ExtResource("1_r6gp7")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=131166057]
+texture_filter = 1
+scroll_scale = Vector2(0.4, 0.4)
+repeat_size = Vector2(320, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1950135138]
+position = Vector2(160.20338, 111.50001)
+scale = Vector2(0.58898306, 0.58898306)
+texture = ExtResource("2_kc5j2")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1737788933]
+texture_filter = 1
+scroll_scale = Vector2(0.6, 0.6)
+scroll_offset = Vector2(-12, -21)
+repeat_size = Vector2(53, 0)
+repeat_times = 15
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1353292726]
+position = Vector2(17.999998, 183.00002)
+scale = Vector2(0.4895833, 0.48958334)
+texture = ExtResource("3_jxp3v")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=943021812]
+texture_filter = 1
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(320, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1848908018]
+position = Vector2(165, 151)
+scale = Vector2(0.54545456, 0.54545456)
+texture = ExtResource("4_h6l8l")

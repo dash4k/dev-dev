@@ -4,10 +4,27 @@
 [ext_resource type="Texture2D" uid="uid://belqua81k1p3t" path="res://Assets/Sprites/Main Character/Default Skin/Roll/Player Roll 48x48.png" id="2_c1p1u"]
 
 [node name="RollingCooldownProgressBar" unique_id=217886662 instance=ExtResource("1_sclha")]
+custom_minimum_size = Vector2(10, 10)
+offset_right = 11.0
+offset_bottom = 10.0
+
+[node name="TextureProgressBar" parent="." index="0" unique_id=321265854]
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1080.0
+offset_bottom = 1080.0
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(0.01, 0.01)
 
 [node name="Icon" parent="." index="1" unique_id=2082713805]
-position = Vector2(63, 58.999996)
+position = Vector2(5.6, 5.6)
 rotation = 0.61086524
-scale = Vector2(1.6371188, 1.6371189)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("2_c1p1u")
 region_rect = Rect2(48.081642, 0.59353256, 49.333313, 48.333344)

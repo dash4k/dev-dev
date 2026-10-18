@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5fi05fyjhslf"
-path="res://.godot/imported/tileset_mk_16_16_nature_tileset_godot.png-ba81b4fef4376df096b5c383c1e0680f.ctex"
+uid="uid://ckq16f1wlb5xx"
+path="res://.godot/imported/sky.png-b3be978fdd761cdfe0b115da35372138.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Tiles/tileset_mk_16_16_nature_tileset_godot.png"
-dest_files=["res://.godot/imported/tileset_mk_16_16_nature_tileset_godot.png-ba81b4fef4376df096b5c383c1e0680f.ctex"]
+source_file="res://Assets/Sprites/World/sky.png"
+dest_files=["res://.godot/imported/sky.png-b3be978fdd761cdfe0b115da35372138.ctex"]
 
 [params]
 

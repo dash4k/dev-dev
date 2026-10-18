@@ -32,8 +32,8 @@ GameManager="*uid://d0gyxv036uqdn"
 
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
+window/size/viewport_width=320
+window/size/viewport_height=180
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/vsync/vsync_mode=0

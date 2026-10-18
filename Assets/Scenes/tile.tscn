@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bcdie8r3kkhgr"]
 
-[ext_resource type="TileSet" uid="uid://bdhtpjfqh3mcm" path="res://Assets/Sprites/Tiles/tileset_mk_16_16_nature_tileset_godot.tres" id="1_okgto"]
+[ext_resource type="TileSet" uid="uid://cara46vlt5bdv" path="res://Assets/Treses/world-tileset.tres" id="1_okgto"]
 
 [node name="Tile" type="TileMapLayer" unique_id=31533459]
 texture_filter = 1

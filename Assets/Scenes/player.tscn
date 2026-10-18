@@ -1765,6 +1765,7 @@ collision_mask = 21
 script = ExtResource("1_7dd06")
 
 [node name="Camera" parent="." unique_id=754993523 instance=ExtResource("2_yay7c")]
+position = Vector2(0, -25)
 
 [node name="StateMachine" type="Node" parent="." unique_id=1420365572 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("20_dsi02")
@@ -1855,7 +1856,7 @@ script = ExtResource("29_nymsj")
 texture_filter = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"object_grab_pull"
+animation = &"attack_sword_1"
 autoplay = "idle"
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
