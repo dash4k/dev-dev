@@ -10,6 +10,9 @@
 
 [node name="Ground" parent="TileMapLayers" unique_id=31533459 instance=ExtResource("1_fwtyo")]
 
+[node name="ForeGround" parent="TileMapLayers" unique_id=71068289 instance=ExtResource("1_fwtyo")]
+z_index = 10
+
 [node name="OneWayGround" parent="TileMapLayers" unique_id=1995930553 instance=ExtResource("1_fwtyo")]
 
 [node name="WorldBoundary" parent="." unique_id=1350725141 instance=ExtResource("3_t1soc")]
