@@ -499,30 +499,6 @@ region = Rect2(48, 0, 48, 48)
 atlas = ExtResource("3_t1xgp")
 region = Rect2(96, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_eprmk"]
-atlas = ExtResource("3_t1xgp")
-region = Rect2(144, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ytees"]
-atlas = ExtResource("3_t1xgp")
-region = Rect2(192, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nqho8"]
-atlas = ExtResource("3_t1xgp")
-region = Rect2(240, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5lpyi"]
-atlas = ExtResource("3_t1xgp")
-region = Rect2(288, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fupf5"]
-atlas = ExtResource("3_t1xgp")
-region = Rect2(336, 0, 48, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d6hru"]
-atlas = ExtResource("3_t1xgp")
-region = Rect2(384, 0, 48, 48)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_yqy0n"]
 atlas = ExtResource("36_tk7rj")
 region = Rect2(48, 0, 48, 48)
@@ -1304,28 +1280,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dsi02")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eprmk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ytees")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nqho8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5lpyi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fupf5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d6hru")
 }],
 "loop": 0,
 "name": &"land",
-"speed": 14.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1759,6 +1717,10 @@ size = Vector2(3, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mmsli"]
 size = Vector2(11, 31)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jcyfg"]
+radius = 2.0
+height = 6.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1432088565 groups=["player"]]
 collision_layer = 2
 collision_mask = 21
@@ -1856,7 +1818,7 @@ script = ExtResource("29_nymsj")
 texture_filter = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
-animation = &"attack_sword_1"
+animation = &"land"
 autoplay = "idle"
 
 [node name="StandingHitbox" type="CollisionShape2D" parent="." unique_id=193538259]
@@ -1968,6 +1930,7 @@ one_shot = true
 [node name="ResetPositionTimer" type="Timer" parent="ResetPositionTimers" unique_id=626978313]
 
 [node name="LadderDetector" type="Area2D" parent="." unique_id=103639310]
+visible = false
 collision_layer = 0
 collision_mask = 96
 
@@ -1976,6 +1939,7 @@ position = Vector2(0, -25.5)
 shape = SubResource("RectangleShape2D_5jjye")
 
 [node name="WallDetector" type="Area2D" parent="." unique_id=776465315]
+visible = false
 collision_layer = 0
 collision_mask = 128
 
@@ -1984,6 +1948,7 @@ position = Vector2(5, -31)
 shape = SubResource("RectangleShape2D_w41u0")
 
 [node name="FlowerDetector" type="Area2D" parent="." unique_id=2010549333]
+visible = false
 collision_layer = 0
 collision_mask = 8
 
@@ -1992,6 +1957,7 @@ position = Vector2(5, -5)
 shape = SubResource("RectangleShape2D_eldyb")
 
 [node name="BoxDetector" type="Area2D" parent="." unique_id=1119580157]
+visible = false
 collision_layer = 0
 collision_mask = 4
 
@@ -2000,12 +1966,21 @@ position = Vector2(6.5, -10)
 shape = SubResource("RectangleShape2D_gjbkw")
 
 [node name="TraverseAreaDetector" type="Area2D" parent="." unique_id=1807643251]
+visible = false
 collision_layer = 0
 collision_mask = 768
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TraverseAreaDetector" unique_id=811398878]
 position = Vector2(0.5, -21.5)
 shape = SubResource("RectangleShape2D_mmsli")
+
+[node name="TopObstacleDetector" type="Area2D" parent="." unique_id=1652226696]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopObstacleDetector" unique_id=1042804232]
+position = Vector2(0, -26)
+shape = SubResource("CapsuleShape2D_jcyfg")
+disabled = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
@@ -2034,3 +2009,5 @@ shape = SubResource("RectangleShape2D_mmsli")
 [connection signal="body_exited" from="BoxDetector" to="." method="_on_box_detector_body_exited"]
 [connection signal="area_entered" from="TraverseAreaDetector" to="." method="_on_traverse_area_detector_area_entered"]
 [connection signal="area_exited" from="TraverseAreaDetector" to="." method="_on_traverse_area_detector_area_exited"]
+[connection signal="body_entered" from="TopObstacleDetector" to="." method="_on_top_obstacle_detector_body_entered"]
+[connection signal="body_exited" from="TopObstacleDetector" to="." method="_on_top_obstacle_detector_body_exited"]
