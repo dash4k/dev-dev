@@ -7,10 +7,12 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.velocity.x = 0.0
 	character.animated_sprite.play("crouch_idle")
 	character.ducking_hitbox.disabled = false
+	character.top_obstacle_hitbox.disabled = false
 
 
 func exit() -> void:
 	character.ducking_hitbox.disabled = true
+	character.top_obstacle_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:
@@ -40,13 +42,13 @@ func physics_update(_delta: float) -> void:
 	character.change_direction(direction)
 
 	if direction == 0:
-		if not Input.is_action_pressed("crouch"):
+		if not Input.is_action_pressed("crouch") and not character.disable_standing:
 			state_machine.transition_to("idle")
 			return
 		else:
 			return
 	else:
-		if not Input.is_action_pressed("crouch"):
+		if not Input.is_action_pressed("crouch") and not character.disable_standing:
 			state_machine.transition_to("walk")
 			return
 		else:
