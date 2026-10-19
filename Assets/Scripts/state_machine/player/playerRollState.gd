@@ -10,10 +10,12 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.velocity.x = initial_direction * character.SPEED * character.ROLLING_SPEED_MULTIPLIER
 	character.trigger_rolling()
 	character.ducking_hitbox.disabled = false
+	character.top_obstacle_hitbox.disabled = false
 
 
 func exit() -> void:
 	character.ducking_hitbox.disabled = true
+	character.top_obstacle_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:
@@ -28,9 +30,15 @@ func physics_update(_delta: float) -> void:
 		var direction := Input.get_axis("move_left", "move_right")
 
 		if direction == 0 :
+			if character.disable_standing:
+				state_machine.transition_to("crouchidle")
+				return
 			state_machine.transition_to("idle")
 			return
 
+		if character.disable_standing:
+			state_machine.transition_to("crouchwalk")
+			return
 		if Input.is_action_pressed("run"):
 			state_machine.transition_to("run", {"direction": direction})
 		else:
