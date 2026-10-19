@@ -6,10 +6,12 @@ extends State
 func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("crouch_walk")
 	character.ducking_hitbox.disabled = false
+	character.top_obstacle_hitbox.disabled = false
 
 
 func exit() -> void:
 	character.ducking_hitbox.disabled = true
+	character.top_obstacle_hitbox.disabled = true
 
 
 func physics_update(_delta: float) -> void:
@@ -36,13 +38,13 @@ func physics_update(_delta: float) -> void:
 	character.change_direction(direction)
 
 	if direction == 0:
-		if Input.is_action_pressed("crouch"):
-			state_machine.transition_to("crouchidle")
+		if not Input.is_action_pressed("crouch") and not character.disable_standing:
+			state_machine.transition_to("idle")
 			return
-		state_machine.transition_to("idle")
+		state_machine.transition_to("crouchidle")
 		return
 
-	if not Input.is_action_pressed("crouch"):
+	if not Input.is_action_pressed("crouch") and not character.disable_standing:
 		state_machine.transition_to("walk")
 		return
 

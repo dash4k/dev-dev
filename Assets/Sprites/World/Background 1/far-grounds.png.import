@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckq16f1wlb5xx"
-path="res://.godot/imported/sky.png-b3be978fdd761cdfe0b115da35372138.ctex"
+uid="uid://d0imarthe77sx"
+path="res://.godot/imported/far-grounds.png-36c8a1fbd69e0c3b1c6c4998860f781e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/World/sky.png"
-dest_files=["res://.godot/imported/sky.png-b3be978fdd761cdfe0b115da35372138.ctex"]
+source_file="res://Assets/Sprites/World/Background 1/far-grounds.png"
+dest_files=["res://.godot/imported/far-grounds.png-36c8a1fbd69e0c3b1c6c4998860f781e.ctex"]
 
 [params]
 

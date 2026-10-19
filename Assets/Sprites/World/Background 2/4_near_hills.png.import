@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b56bqv84uu7ja"
-path="res://.godot/imported/sea.png-f91355858e3f9a8a82da3dfba6544a39.ctex"
+uid="uid://c4mgu85grs1jr"
+path="res://.godot/imported/4_near_hills.png-6f59d09af2af69b720947daa3c376b64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/World/sea.png"
-dest_files=["res://.godot/imported/sea.png-f91355858e3f9a8a82da3dfba6544a39.ctex"]
+source_file="res://Assets/Sprites/World/Background 2/4_near_hills.png"
+dest_files=["res://.godot/imported/4_near_hills.png-6f59d09af2af69b720947daa3c376b64.ctex"]
 
 [params]
 

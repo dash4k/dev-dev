@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bqo46hiesrlsn"]
+
+[ext_resource type="Texture2D" uid="uid://bsht1jxo0mtcu" path="res://Assets/Sprites/World/Background 2/background.png" id="1_qrx7h"]
+[ext_resource type="Texture2D" uid="uid://dg02mfhdewmix" path="res://Assets/Sprites/World/Background 2/1_sky.png" id="1_vgeyw"]
+[ext_resource type="Texture2D" uid="uid://cs6jbyyi4eggv" path="res://Assets/Sprites/World/Background 2/3_far_mountains.png" id="3_celdm"]
+[ext_resource type="Texture2D" uid="uid://c4mgu85grs1jr" path="res://Assets/Sprites/World/Background 2/4_near_hills.png" id="4_4k0cv"]
+
+[node name="Parallax2" type="Node2D" unique_id=165302123]
+
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=646128026]
+repeat_size = Vector2(320, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=829429111]
+position = Vector2(160, 90)
+texture = ExtResource("1_qrx7h")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=851807849]
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(-88, -1221)
+repeat_size = Vector2(680, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=2092917940]
+position = Vector2(39.000004, 1229)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_vgeyw")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1425011426]
+scroll_scale = Vector2(0.6, 0.6)
+scroll_offset = Vector2(-88, -1221)
+repeat_size = Vector2(680, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1328679829]
+position = Vector2(37.000004, 1342)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_celdm")
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=897475821]
+scroll_scale = Vector2(0.8, 0.8)
+scroll_offset = Vector2(-88, -1221)
+repeat_size = Vector2(680, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=1231825321]
+position = Vector2(37.000004, 1362)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_4k0cv")

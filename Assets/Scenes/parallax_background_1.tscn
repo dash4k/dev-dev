@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c55eoxe8yrq7"]
 
-[ext_resource type="Texture2D" uid="uid://ckq16f1wlb5xx" path="res://Assets/Sprites/World/sky.png" id="1_r6gp7"]
-[ext_resource type="Texture2D" uid="uid://bubiokecv02fh" path="res://Assets/Sprites/World/clouds.png" id="2_kc5j2"]
-[ext_resource type="Texture2D" uid="uid://b56bqv84uu7ja" path="res://Assets/Sprites/World/sea.png" id="3_jxp3v"]
-[ext_resource type="Texture2D" uid="uid://d0imarthe77sx" path="res://Assets/Sprites/World/far-grounds.png" id="4_h6l8l"]
+[ext_resource type="Texture2D" uid="uid://ckq16f1wlb5xx" path="res://Assets/Sprites/World/Background 1/sky.png" id="1_r6gp7"]
+[ext_resource type="Texture2D" uid="uid://bubiokecv02fh" path="res://Assets/Sprites/World/Background 1/clouds.png" id="2_kc5j2"]
+[ext_resource type="Texture2D" uid="uid://b56bqv84uu7ja" path="res://Assets/Sprites/World/Background 1/sea.png" id="3_jxp3v"]
+[ext_resource type="Texture2D" uid="uid://d0imarthe77sx" path="res://Assets/Sprites/World/Background 1/far-grounds.png" id="4_h6l8l"]
 
-[node name="Node2D" type="Node2D" unique_id=170345075]
+[node name="Parallax1" type="Node2D" unique_id=170345075]
 
 [node name="Parallax2D4" type="Parallax2D" parent="." unique_id=2081141368]
 texture_filter = 1
