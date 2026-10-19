@@ -27,7 +27,9 @@ const RUNNING_SPEED_MULTIPLIER := 1.8
 
 # Crouching variables
 var crouching := false
+var disable_standing := false
 const CROUCHING_SPEED_MULTIPLIER := 0.5
+@onready var top_obstacle_hitbox: CollisionShape2D = $TopObstacleDetector/CollisionShape2D
 
 # Rolling variables
 var rolling := false
@@ -138,6 +140,9 @@ func _ready() -> void:
 	ladder_detector_shape = ladder_detector_collision_shape_2d.shape
 	ladder_detector_top_local_offset = ladder_detector_collision_shape_2d.position.y - ladder_detector_shape.size.y / 2
 	EventBus.start_health.emit(hp_max)
+	floor_snap_length = 16.0
+	floor_stop_on_slope = true
+	floor_constant_speed = true
 
 
 func _physics_process(delta: float) -> void:
@@ -276,6 +281,7 @@ func turn_off_interaction_flower() -> void:
 
 func teleport_to_location(new_location: Vector2) -> void:
 	position = new_location
+	state_machine.transition_to("land")
 	await get_tree().physics_frame
 	return
 
@@ -515,3 +521,11 @@ func _on_animated_sprite_2d_frame_changed() -> void:
 			sfx_played = false
 		if not f in [4, 8, 12]:
 			impact_played = false
+
+
+func _on_top_obstacle_detector_body_entered(_body: Node2D) -> void:
+	disable_standing = true
+
+
+func _on_top_obstacle_detector_body_exited(_body: Node2D) -> void:
+	disable_standing = false
