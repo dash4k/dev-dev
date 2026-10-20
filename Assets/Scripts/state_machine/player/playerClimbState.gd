@@ -53,9 +53,7 @@ func physics_update(_delta: float) -> void:
 		distance_to_top = abs(area_rect.position.y - player_rect.position.y)
 		if (
 			(character.current_ladder.climb_type == "back" and (Input.is_action_just_pressed("move_left")
-			or Input.is_action_just_pressed("move_right"))) or (character.current_ladder.climb_type == "left"
-			and Input.is_action_just_pressed("move_right")) or (character.current_ladder.climb_type == "right"
-			and Input.is_action_just_pressed("move_left"))
+			or Input.is_action_just_pressed("move_right")))
 		):
 				state_machine.transition_to("fall")
 				return
@@ -68,12 +66,13 @@ func physics_update(_delta: float) -> void:
 		if Input.is_action_just_pressed("jump"):
 			state_machine.transition_to("ledgeclimb")
 			return
-		elif (
+	if (
 			(character.current_ladder.climb_type == "left"
 			and Input.is_action_just_pressed("move_right"))
 			or (character.current_ladder.climb_type == "right"
 			and Input.is_action_just_pressed("move_left"))
 		):
+			character.start_coyote_time()
 			state_machine.transition_to("fall")
 			return
 
