@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 func _camera_ahead(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	var target := default_position
-	if Input.is_action_pressed("run") and direction != 0 and player.ducking_hitbox.disabled:
+	if abs(player.velocity.x) > 150:
 		var distance := 100 if direction < 0 else 100
 		target.x += distance * direction
 	if target != default_position:

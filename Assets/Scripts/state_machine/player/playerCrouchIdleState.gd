@@ -20,23 +20,24 @@ func physics_update(_delta: float) -> void:
 		state_machine.transition_to("fall")
 		return
 
-	if Input.is_action_just_pressed("jump"):
-		state_machine.transition_to("jump")
-		return
+	if not character.disable_standing:
+		if Input.is_action_just_pressed("jump"):
+			state_machine.transition_to("jump")
+			return
 
-	if Input.is_action_just_pressed("down"):
-		character.set_collision_mask_value(5, false)
-		return
+		if Input.is_action_just_pressed("down"):
+			character.set_collision_mask_value(5, false)
+			return
 
-	if Input.is_action_just_pressed("attack_1"):
-		state_machine.transition_to("attack1")
-		return
-	if Input.is_action_just_pressed("attack_2"):
-		state_machine.transition_to("attack2")
-		return
-	if Input.is_action_just_pressed("shoot"):
-		state_machine.transition_to("pistolshoot")
-		return
+		if Input.is_action_just_pressed("attack_1"):
+			state_machine.transition_to("attack1")
+			return
+		if Input.is_action_just_pressed("attack_2"):
+			state_machine.transition_to("attack2")
+			return
+		if Input.is_action_just_pressed("shoot"):
+			state_machine.transition_to("pistolshoot")
+			return
 
 	var direction := Input.get_axis("move_left", "move_right")
 	character.change_direction(direction)

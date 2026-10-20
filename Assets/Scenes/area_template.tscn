@@ -1,19 +1,38 @@
 [gd_scene format=3 uid="uid://b4c88rk46qay6"]
 
 [ext_resource type="PackedScene" uid="uid://bcdie8r3kkhgr" path="res://Assets/Scenes/tile.tscn" id="1_fwtyo"]
+[ext_resource type="Texture2D" uid="uid://kynirtw4oukc" path="res://Assets/Sprites/Tiles/tileset.png" id="2_7ukhm"]
 [ext_resource type="PackedScene" uid="uid://b5ikt0hjsgo7u" path="res://Assets/Scenes/world_boundary.tscn" id="3_t1soc"]
 [ext_resource type="PackedScene" uid="uid://bb4taovr4d3ab" path="res://Assets/Scenes/area_exit.tscn" id="16_a8f4o"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n40mh"]
+texture = ExtResource("2_7ukhm")
+36:11/size_in_atlas = Vector2i(3, 3)
+36:11/0 = 0
+40:11/size_in_atlas = Vector2i(2, 3)
+40:11/0 = 0
+43:11/size_in_atlas = Vector2i(3, 3)
+43:11/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_n5733"]
+sources/0 = SubResource("TileSetAtlasSource_n40mh")
 
 [node name="AreaTemplate" type="Node2D" unique_id=1981788532]
 
 [node name="TileMapLayers" type="Node2D" parent="." unique_id=876128550]
 
 [node name="Ground" parent="TileMapLayers" unique_id=31533459 instance=ExtResource("1_fwtyo")]
+z_index = 1
 
 [node name="ForeGround" parent="TileMapLayers" unique_id=71068289 instance=ExtResource("1_fwtyo")]
 z_index = 10
 
 [node name="OneWayGround" parent="TileMapLayers" unique_id=1995930553 instance=ExtResource("1_fwtyo")]
+z_index = 1
+
+[node name="Background" type="TileMapLayer" parent="TileMapLayers" unique_id=1633612733]
+texture_filter = 1
+tile_set = SubResource("TileSet_n5733")
 
 [node name="WorldBoundary" parent="." unique_id=1350725141 instance=ExtResource("3_t1soc")]
 position = Vector2(-4, 623)
