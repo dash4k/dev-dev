@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs6jbyyi4eggv"
-path="res://.godot/imported/3_far_mountains.png-2441f072680f85235d1100fcc3e606d6.ctex"
+uid="uid://cmwhuj7jhcwpb"
+path="res://.godot/imported/far-clouds.png-441d964ba36c3ea449a210527c6a72ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/World/Background 2/3_far_mountains.png"
-dest_files=["res://.godot/imported/3_far_mountains.png-2441f072680f85235d1100fcc3e606d6.ctex"]
+source_file="res://Assets/Sprites/World/Background 1/far-clouds.png"
+dest_files=["res://.godot/imported/far-clouds.png-441d964ba36c3ea449a210527c6a72ed.ctex"]
 
 [params]
 

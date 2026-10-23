@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lxeij8kjfj3b"
-path="res://.godot/imported/2_midband.png-ffa26b0ed599482199a5c5dc52776590.ctex"
+uid="uid://b1aql4bqofuci"
+path="res://.godot/imported/trees.png-0aaa2ab8ef5ad1a668656e29a9bcbf86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/World/Background 2/2_midband.png"
-dest_files=["res://.godot/imported/2_midband.png-ffa26b0ed599482199a5c5dc52776590.ctex"]
+source_file="res://Assets/Sprites/World/Background 1/trees.png"
+dest_files=["res://.godot/imported/trees.png-0aaa2ab8ef5ad1a668656e29a9bcbf86.ctex"]
 
 [params]
 
