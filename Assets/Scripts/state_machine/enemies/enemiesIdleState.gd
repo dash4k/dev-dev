@@ -13,7 +13,7 @@ func enter(_msg: Dictionary = {}) -> void:
 func physics_update(delta: float) -> void:
 	character.velocity.x = 0.0
 
-	if character.can_see_player() and not character.player.is_dead:
+	if character.can_see_player() and not character.player.is_dead and not character.at_ledge_or_wall():
 		if character.attack_zone() == 0:
 			state_machine.transition_to("attack")
 		else:
