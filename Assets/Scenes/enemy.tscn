@@ -41,6 +41,7 @@ animations = [{
 
 [node name="Enemy" type="CharacterBody2D" unique_id=329681865 groups=["enemies"]]
 collision_layer = 2
+collision_mask = 21
 script = ExtResource("1_atlr2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1927891886]
@@ -88,6 +89,7 @@ script = ExtResource("8_djtpa")
 script = ExtResource("9_bkonr")
 
 [node name="EnemyHealthBar" parent="." unique_id=151763090 instance=ExtResource("8_o3fyi")]
+z_index = 1
 
 [node name="LedgeCheck" type="RayCast2D" parent="." unique_id=1613122635]
 collision_mask = 7

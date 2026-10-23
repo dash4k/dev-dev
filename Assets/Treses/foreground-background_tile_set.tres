@@ -1,0 +1,51 @@
+[gd_resource type="TileSet" format=3 uid="uid://4el04bw3giic"]
+
+[ext_resource type="Texture2D" uid="uid://kynirtw4oukc" path="res://Assets/Sprites/Tiles/tileset.png" id="1_5so41"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n40mh"]
+texture = ExtResource("1_5so41")
+36:11/size_in_atlas = Vector2i(3, 3)
+36:11/0 = 0
+40:11/size_in_atlas = Vector2i(2, 3)
+40:11/0 = 0
+43:11/size_in_atlas = Vector2i(3, 3)
+43:11/0 = 0
+43:3/size_in_atlas = Vector2i(3, 3)
+43:3/0 = 0
+44:7/size_in_atlas = Vector2i(2, 2)
+44:7/0 = 0
+22:11/size_in_atlas = Vector2i(1, 2)
+22:11/0 = 0
+12:15/size_in_atlas = Vector2i(2, 4)
+12:15/0 = 0
+5:16/size_in_atlas = Vector2i(3, 2)
+5:16/0 = 0
+5:14/size_in_atlas = Vector2i(3, 2)
+5:14/0 = 0
+47:12/size_in_atlas = Vector2i(3, 2)
+47:12/0 = 0
+47:16/size_in_atlas = Vector2i(3, 3)
+47:16/0 = 0
+47:14/size_in_atlas = Vector2i(3, 2)
+47:14/0 = 0
+50:12/size_in_atlas = Vector2i(3, 2)
+50:12/0 = 0
+50:14/size_in_atlas = Vector2i(3, 2)
+50:14/0 = 0
+50:16/size_in_atlas = Vector2i(3, 3)
+50:16/0 = 0
+46:9/size_in_atlas = Vector2i(3, 2)
+46:9/0 = 0
+53:9/size_in_atlas = Vector2i(3, 2)
+53:9/0 = 0
+51:6/size_in_atlas = Vector2i(2, 2)
+51:6/0 = 0
+48:6/size_in_atlas = Vector2i(2, 2)
+48:6/0 = 0
+47:3/size_in_atlas = Vector2i(2, 2)
+47:3/0 = 0
+52:3/size_in_atlas = Vector2i(2, 2)
+52:3/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_n40mh")

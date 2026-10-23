@@ -16,18 +16,19 @@ func enter(_msg: Dictionary = {}) -> void:
 
 
 func physics_update(_delta: float) -> void:
-	if character.can_see_player():
+	if character.can_see_player() and not character.at_ledge_or_wall():
 		state_machine.transition_to("chase")
 		return
 
 	if not _arrived:
 		var dx = character.last_known_position.x - character.global_position.x
-		if absf(dx) <= arrive_distance or character.at_ledge_or_wall():
+		var dir := int(signf(dx))
+		if absf(dx) <= arrive_distance or character.would_fall_or_hit_wall(dir):
 			_arrived = true
-			character.velocity.x = 0.0
-			character.animated_sprite.play("idle")
+			state_machine.transition_to("idle")
+			return
 		else:
-			character.set_facing(int(signf(dx)))
+			character.set_facing(dir)
 			character.velocity.x = character.facing * character.SPEED
 	else:
 		character.velocity.x = 0.0

@@ -19,9 +19,17 @@ func physics_update(_delta: float) -> void:
 		character.set_facing(int(signf(dx)))
 
 	match character.attack_zone():
-		0:   # In the attack band
+		0:
 			state_machine.transition_to("attack")
-		-1:  # Too close: step back until the hitbox can reach
-			character.velocity.x = -character.facing * character.SPEED * 0.6
-		_:   # Too far: approach
+		-1:
+			var back = -character.facing
+			if character.would_fall_or_hit_wall(back):
+				character.velocity.x = 0.0
+			else:
+				character.velocity.x = back * character.SPEED * 0.6
+		_:
+			if character.would_fall_or_hit_wall(character.facing):
+				character.velocity.x = 0.0
+				state_machine.transition_to("search")
+				return
 			character.velocity.x = character.facing * character.SPEED
