@@ -1815,6 +1815,7 @@ script = ExtResource("28_52fvq")
 script = ExtResource("29_nymsj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1025910961]
+z_index = -1
 texture_filter = 1
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_rsrmw")
