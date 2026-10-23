@@ -1,0 +1,16 @@
+[gd_scene format=4 uid="uid://dy7lcjrdc4fbm"]
+
+[ext_resource type="PackedScene" uid="uid://b4c88rk46qay6" path="res://Assets/Scenes/area_template.tscn" id="1_2eamy"]
+[ext_resource type="PackedScene" uid="uid://bme845l3odtr4" path="res://Assets/Scenes/area_start_position.tscn" id="2_c28ru"]
+[ext_resource type="PackedScene" uid="uid://ckchkor1dbrwv" path="res://Assets/Scenes/rat.tscn" id="2_oww6v"]
+
+[node name="AreaTemplate" unique_id=1981788532 instance=ExtResource("1_2eamy")]
+
+[node name="AreaStartPosition" parent="." index="0" unique_id=1917997214 instance=ExtResource("2_c28ru")]
+position = Vector2(12, 0)
+
+[node name="Ground" parent="TileMapLayers" parent_id_path=PackedInt32Array(876128550) index="0" unique_id=31533459]
+tile_map_data = PackedByteArray("AAD//wEAAAAMAAsAAAAHAAEAAAAMAAsAAAAEAAEAAAAMAAsAAAD3/wEAAAACAAsAAAD5/wEAAAACAAsAAAD7/wEAAAACAAsAABA=")
+
+[node name="Rat" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="0" unique_id=329681865 instance=ExtResource("2_oww6v")]
+position = Vector2(68, 10)
