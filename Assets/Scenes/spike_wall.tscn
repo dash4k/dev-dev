@@ -11,8 +11,8 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
-size = Vector2(20, 128)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l87sl"]
+size = Vector2(20, 120)
 
 [node name="SpikeWall" unique_id=296181038 instance=ExtResource("1_jswj2")]
 curve = SubResource("Curve2D_f0v8v")
@@ -30,16 +30,16 @@ position = Vector2(1, -65)
 scale = Vector2(0.1640625, 1)
 texture = ExtResource("1_j181u")
 
-[node name="CollisionShape2D" parent="AnimatableBody2D" index="1" unique_id=968674820]
-position = Vector2(1, -65)
-shape = SubResource("RectangleShape2D_n5733")
-
-[node name="Area2D" type="Area2D" parent="AnimatableBody2D" index="2" unique_id=1847170928]
+[node name="Area2D" type="Area2D" parent="AnimatableBody2D" index="1" unique_id=1847170928]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("3_f0v8v")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AnimatableBody2D/Area2D" index="0" unique_id=1188245201]
 polygon = PackedVector2Array(0, 0, -9, -9, 11, -9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatableBody2D" index="2" unique_id=98408841]
+position = Vector2(1, -69)
+shape = SubResource("RectangleShape2D_l87sl")
 
 [connection signal="body_entered" from="AnimatableBody2D/Area2D" to="AnimatableBody2D/Area2D" method="_on_body_entered"]
