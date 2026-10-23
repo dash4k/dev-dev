@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dbl20y2dy603d"]
+[gd_scene format=3 uid="uid://ckchkor1dbrwv"]
 
 [ext_resource type="PackedScene" uid="uid://baj8e0dagax4v" path="res://Assets/Scenes/enemy.tscn" id="1_2wq36"]
 [ext_resource type="Texture2D" uid="uid://gf2wsjgigkes" path="res://Assets/Sprites/Enemies/Rat/rat-death.png" id="2_pg8n6"]
@@ -7,51 +7,51 @@
 [ext_resource type="Texture2D" uid="uid://ue70wqaw5ylh" path="res://Assets/Sprites/Enemies/Rat/idle.png" id="4_up3uw"]
 [ext_resource type="Texture2D" uid="uid://clxq1loab66we" path="res://Assets/Sprites/Enemies/Rat/run.png" id="6_vxb5r"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bwffv"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_afnqn"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(0, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7rdqu"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ushm5"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(70, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_bth5g"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1by4a"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(140, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4f2qd"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wnsb"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(210, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_keejh"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_uc05q"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(280, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lknal"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_0swvn"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(350, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2v54m"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6puiy"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(420, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ubheo"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5newn"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(490, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hhn34"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_16m1n"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(560, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_onoh0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7xiqt"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(630, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_67fbw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_pws3t"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(700, 0, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jwtbe"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohv86"]
 atlas = ExtResource("2_up3uw")
 region = Rect2(770, 0, 70, 70)
 
@@ -163,44 +163,44 @@ region = Rect2(420, 0, 70, 70)
 atlas = ExtResource("6_vxb5r")
 region = Rect2(490, 0, 70, 70)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_up3uw"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_si1mj"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bwffv")
+"texture": SubResource("AtlasTexture_afnqn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7rdqu")
+"texture": SubResource("AtlasTexture_ushm5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bth5g")
+"texture": SubResource("AtlasTexture_1by4a")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4f2qd")
+"texture": SubResource("AtlasTexture_7wnsb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_keejh")
+"texture": SubResource("AtlasTexture_uc05q")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lknal")
+"texture": SubResource("AtlasTexture_0swvn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2v54m")
+"texture": SubResource("AtlasTexture_6puiy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ubheo")
+"texture": SubResource("AtlasTexture_5newn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hhn34")
+"texture": SubResource("AtlasTexture_16m1n")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_onoh0")
+"texture": SubResource("AtlasTexture_7xiqt")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_67fbw")
+"texture": SubResource("AtlasTexture_pws3t")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jwtbe")
+"texture": SubResource("AtlasTexture_ohv86")
 }],
 "loop": 0,
 "name": &"attack",
@@ -308,42 +308,38 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
-size = Vector2(20, 19)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_djtpa"]
+size = Vector2(15, 16)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_w41u0"]
-radius = 5.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_4nue2"]
+radius = 3.0
 
 [node name="Rat" unique_id=329681865 instance=ExtResource("1_2wq36")]
-detection_range = 20.0
-attack_range = 5.0
 hitbox_active_frames = Array[int]([7, 8, 9])
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
-sprite_frames = SubResource("SpriteFrames_up3uw")
-animation = &"walk"
+sprite_frames = SubResource("SpriteFrames_si1mj")
 autoplay = "idle"
-frame_progress = 0.5624793
+frame = 9
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=620716050]
-shape = SubResource("RectangleShape2D_n5733")
+position = Vector2(1.5, -9)
+shape = SubResource("RectangleShape2D_djtpa")
 
 [node name="AttackHitboxes" parent="." index="3" unique_id=2146546361]
-position = Vector2(24, -11)
+position = Vector2(24, -10)
 
 [node name="MainAttackHitbox" parent="AttackHitboxes" index="0" unique_id=1911938843]
-shape = SubResource("CircleShape2D_w41u0")
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_4nue2")
 disabled = true
 
-[node name="StateMachine" parent="." index="4" unique_id=1860869329 node_paths=PackedStringArray("initial_state")]
-initial_state = NodePath("Patrol")
-
 [node name="EnemyHealthBar" parent="." index="5" unique_id=151763090]
-offset_left = -12.999999
+offset_left = -14.999999
 offset_top = -4.9999995
-offset_right = 287.0
+offset_right = 285.0
 offset_bottom = 115.0
 scale = Vector2(0.1, 0.1)
 
 [node name="LedgeCheck" parent="." index="6" unique_id=1613122635]
-position = Vector2(15, -18)
+position = Vector2(22, -11)
