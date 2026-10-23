@@ -51,6 +51,7 @@ boxes=""
 traverse_area=""
 hud=""
 game=""
+player_start_position=""
 
 [input]
 
