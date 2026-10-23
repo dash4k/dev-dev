@@ -104,6 +104,16 @@ func attack_zone() -> int:
 	return 0
 
 
+func would_fall_or_hit_wall(dir: int) -> bool:
+	if dir == 0:
+		return false
+	ledge_check.position.x = _base_ledge_x * dir
+	ledge_check.force_raycast_update()
+	var no_floor := is_on_floor() and not ledge_check.is_colliding()
+	var wall := is_on_wall() and signf(get_wall_normal().x) == -dir
+	return no_floor or wall
+
+
 func set_facing(direction: int) -> void:
 	if direction == 0:
 		return
