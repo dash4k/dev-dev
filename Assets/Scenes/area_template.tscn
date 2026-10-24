@@ -55,6 +55,8 @@ position = Vector2(213, -1)
 [node name="TraverseAreas" type="Node2D" parent="." unique_id=1252691293]
 position = Vector2(252, 1)
 
+[node name="DialogueTriggerZones" type="Node2D" parent="." unique_id=1542699451]
+
 [node name="AreaExit" parent="." unique_id=1112155356 instance=ExtResource("16_a8f4o")]
 position = Vector2(295, -1)
 
