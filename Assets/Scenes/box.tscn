@@ -2,9 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://c45cv2ux0ygay" path="res://icon.svg" id="1_eb7ec"]
 [ext_resource type="Script" uid="uid://bychnky3i5kmq" path="res://Assets/Scripts/box.gd" id="1_vpanj"]
+[ext_resource type="PackedScene" uid="uid://54kyultksgy1" path="res://Assets/Scenes/interact_hint.tscn" id="3_vyw83"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l87sl"]
 size = Vector2(22, 79)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n5733"]
+radius = 25.079872
 
 [node name="Box" type="CharacterBody2D" unique_id=289699765 groups=["boxes"]]
 collision_layer = 4
@@ -19,3 +23,19 @@ texture = ExtResource("1_eb7ec")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=786770434]
 position = Vector2(0, -28.5)
 shape = SubResource("RectangleShape2D_l87sl")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=599443719]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=659043313]
+shape = SubResource("CircleShape2D_n5733")
+
+[node name="InteractHint" parent="." unique_id=952282950 instance=ExtResource("3_vyw83")]
+offset_left = 14.0
+offset_top = -73.0
+offset_right = 14.0
+offset_bottom = -73.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
