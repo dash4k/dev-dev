@@ -28,9 +28,17 @@ func _ready() -> void:
 func physics_update(delta: float) -> void:
 	if current_state:
 		current_state.physics_update(delta)
+	if GameManager.active_dialogue():
+		if current_state != initial_state:
+			transition_to(initial_state.name)
+		return
 
 
 func transition_to(state_name: String, msg: Dictionary = {}) -> void:
+	if GameManager.active_dialogue():
+		if state_name != initial_state.name:
+			return
+
 	var key := state_name.to_lower()
 
 	if not states.has(key):

@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://cqhb8br6wdi3r"]
+
+[ext_resource type="Texture2D" uid="uid://coq6j412tyj0o" path="res://Assets/Sprites/Main Character/Default Skin/Idle/Player Idle 48x48.png" id="1_77uvu"]
+[ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="1_cypls"]
+[ext_resource type="Script" uid="uid://csy5nj51fxene" path="res://Assets/Scripts/dialogue_box.gd" id="1_wotw0"]
+[ext_resource type="FontFile" uid="uid://gj0dllvxqjb5" path="res://Assets/Fonts/Kenney Mini.ttf" id="2_3nnnn"]
+[ext_resource type="FontFile" uid="uid://bolrja3jxcrt0" path="res://Assets/Fonts/Kenney Blocks.ttf" id="4_wotw0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mmsli"]
+bg_color = Color(0, 0, 0, 0.26666668)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n5733"]
+bg_color = Color(0, 0, 0, 0.26666668)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w41u0"]
+bg_color = Color(0, 0, 0, 0.26666668)
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_right = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5733"]
+content_margin_left = 5.0
+content_margin_right = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l87sl"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+expand_margin_left = 5.0
+expand_margin_right = 5.0
+
+[node name="DialogueBox" type="Control" unique_id=546583612 groups=["dialogue_box"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wotw0")
+
+[node name="DialoguePanel" type="Panel" parent="." unique_id=236399662]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -40.0
+offset_right = 160.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_mmsli")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DialoguePanel" unique_id=2024169681]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -40.0
+offset_right = 160.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="Panel2" type="Panel" parent="DialoguePanel/HBoxContainer" unique_id=2067931930]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n5733")
+
+[node name="Sprite" type="Sprite2D" parent="DialoguePanel/HBoxContainer/Panel2" unique_id=1505759736]
+position = Vector2(25, 19)
+scale = Vector2(1.5625, 1.5625)
+texture = ExtResource("1_77uvu")
+region_enabled = true
+region_rect = Rect2(160, 8, 16, 24)
+
+[node name="Panel" type="Panel" parent="DialoguePanel/HBoxContainer" unique_id=760872235]
+custom_minimum_size = Vector2(270, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w41u0")
+
+[node name="Text" type="RichTextLabel" parent="DialoguePanel/HBoxContainer/Panel" unique_id=254365772]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -129.0
+offset_top = -14.0
+offset_right = 111.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("1_cypls")
+theme_override_fonts/bold_font = ExtResource("1_cypls")
+theme_override_fonts/bold_italics_font = ExtResource("1_cypls")
+theme_override_fonts/italics_font = ExtResource("1_cypls")
+theme_override_fonts/mono_font = ExtResource("1_cypls")
+theme_override_font_sizes/normal_font_size = 6
+theme_override_font_sizes/bold_font_size = 6
+theme_override_font_sizes/bold_italics_font_size = 6
+theme_override_font_sizes/italics_font_size = 6
+theme_override_font_sizes/mono_font_size = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_n5733")
+bbcode_enabled = true
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam a nisl non ligula accumsan euismod sit amet aliquam mi. Mauris blandit lorem non sapien tempor, ut aliquam nunc faucibus. Duis lacus magna, imperdiet quis nunc nec, placerat condimentum ipsum. Cras ornare molestie dictum. Donec lobortis hendrerit quam at porta. Nunc in erat risus. Vivamus vitae metus sapien. Maecenas eu erat nec quam pulvinar dictum nec ut ipsum. Maecenas suscipit dictum ultricies. Integer ipsum ligula, viverra eu aliquet et, condimentum ac orci. Donec elementum faucibus mauris in eleifend. Maecenas facilisis metus et purus auctor, quis sodales ipsum tristique."
+scroll_active = false
+scroll_following = true
+
+[node name="CharacterName" type="Label" parent="DialoguePanel/HBoxContainer/Panel" unique_id=1955096470]
+texture_filter = 1
+layout_mode = 0
+offset_left = 28.0
+offset_top = -10.0
+offset_right = 68.0
+offset_bottom = 2.0
+theme_override_fonts/font = ExtResource("2_3nnnn")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_l87sl")
+text = "Test"
+horizontal_alignment = 1
+
+[node name="End" type="Label" parent="DialoguePanel/HBoxContainer/Panel" unique_id=84716653]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -12.0
+offset_right = -8.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_wotw0")
+theme_override_font_sizes/font_size = 6
+text = "v"
+horizontal_alignment = 2

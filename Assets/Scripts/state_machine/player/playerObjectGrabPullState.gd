@@ -27,20 +27,24 @@ func physics_update(_delta: float) -> void:
 	if not character.is_on_floor():
 		character.start_coyote_time()
 		state_machine.transition_to("fall")
+		character.current_box.grabbed = false
 		return
 
 	if not character.current_box:
 		state_machine.transition_to("idle")
+		character.current_box.grabbed = false
 		character.turn_off_interaction_box()
 		return
 
 	if not character.current_box.interacting:
 		state_machine.transition_to("idle")
+		character.current_box.grabbed = false
 		character.turn_off_interaction()
 		return
 
 	if Input.is_action_just_pressed("interact"):
 		state_machine.transition_to("idle")
+		character.current_box.grabbed = false
 		return
 
 	var direction := Input.get_axis("move_left", "move_right")

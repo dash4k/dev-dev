@@ -1,0 +1,85 @@
+extends Control
+
+const CHAR_READ_RATE := 0.05
+var active: bool = false
+var tween: Tween
+
+@onready var dialogue_panel: Panel = $DialoguePanel
+@onready var sprite: Sprite2D = $DialoguePanel/HBoxContainer/Panel2/Sprite
+@onready var text: RichTextLabel = $DialoguePanel/HBoxContainer/Panel/Text
+@onready var character_name: Label = $DialoguePanel/HBoxContainer/Panel/CharacterName
+@onready var end: Label = $DialoguePanel/HBoxContainer/Panel/End
+
+enum State {
+	READY,
+	READING,
+	FINISHED
+}
+
+var current_state := State.READY
+var dialouges: Array[Dictionary] = []
+
+func _ready() -> void:
+	hide_dialouge()
+
+
+func _process(_delta: float) -> void:
+	match current_state:
+		State.READY:
+			if !dialouges.is_empty():
+				display_dialogue()
+				return
+		State.READING:
+			if Input.is_action_just_pressed("accept"):
+				if tween:
+					tween.kill()
+				text.visible_ratio = 1.0
+				change_state(State.FINISHED)
+				return
+		State.FINISHED:
+			if Input.is_action_just_pressed("accept"):
+				if dialouges.is_empty():
+					hide_dialouge()
+				change_state(State.READY)
+				return
+
+
+func hide_dialouge() -> void:
+	text.text = ""
+	character_name.text = ""
+	end.text = ""
+	dialogue_panel.hide()
+	active = false
+
+
+func add_dialogue(new_name: String, new_text: String) -> void:
+	dialouges.push_back({"name": new_name, "text": new_text})
+
+
+func display_dialogue() -> void:
+	active = true
+	var new_dialouge_to_show = dialouges.pop_front()
+	var new_name = new_dialouge_to_show["name"]
+	var new_text = new_dialouge_to_show["text"]
+	change_state(State.READING)
+	character_name.text = new_name
+	text.text = new_text
+	text.visible_ratio = 0.0
+	dialogue_panel.show()
+	if tween:
+		tween.kill()
+	tween = create_tween()
+	tween.tween_property(text, "visible_ratio", 1.0, len(new_text) * CHAR_READ_RATE).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+	await tween.finished
+	end.text = "▼"
+	change_state(State.FINISHED)
+	if tween:
+		tween.kill()
+	tween = create_tween().set_loops()
+	tween.tween_property(end, "visible", false, 1.0).from(true)
+
+
+func change_state(new_state) -> void:
+	if tween:
+		tween.kill()
+	current_state = new_state

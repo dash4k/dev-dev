@@ -8,6 +8,8 @@ extends Node2D
 @onready var game_over: Control = $GameOverLayer/GameOver
 @onready var player: CharacterBody2D = $Player
 @onready var area_container: Node2D = $AreaContainer
+@onready var dialogue_layer: CanvasLayer = $DialogueLayer
+@onready var dialogue_box: Control = $DialogueLayer/DialogueBox
 
 
 func _ready() -> void:

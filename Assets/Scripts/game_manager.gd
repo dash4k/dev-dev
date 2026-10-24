@@ -56,3 +56,13 @@ func load_area(area_number: int) -> void:
 func toggle_game_over() -> void:
 	game.show_game_over_layer()
 	game.hide_hud()
+
+
+func add_dialogues(zone: Area2D, dialogues: Array[DialogueLine]) -> void:
+	for dialogue in dialogues:
+		game.dialogue_box.add_dialogue(dialogue.name, dialogue.text)
+	zone.queue_free()
+
+
+func active_dialogue() -> bool:
+	return game.dialogue_box.active
