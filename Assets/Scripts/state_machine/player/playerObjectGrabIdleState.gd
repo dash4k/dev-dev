@@ -5,6 +5,9 @@ extends State
 
 func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("object_grab_idle")
+	if not character.current_box.grabbed:
+		character.current_box.interact_hint.hide_hint()
+		character.current_box.grabbed = true
 	character.velocity.x = 0
 	character.velocity.y = 0
 	character.standing_hitbox.disabled = false
@@ -18,14 +21,17 @@ func physics_update(_delta: float) -> void:
 	if not character.is_on_floor():
 		character.start_coyote_time()
 		state_machine.transition_to("fall")
+		character.current_box.grabbed = false
 		return
 		
 	if not character.current_box:
 		state_machine.transition_to("idle")
+		character.current_box.grabbed = false
 		return
 
 	if Input.is_action_just_pressed("interact"):
 		state_machine.transition_to("idle")
+		character.current_box.grabbed = false
 		return
 		
 	var direction := Input.get_axis("move_left", "move_right")
