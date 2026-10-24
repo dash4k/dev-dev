@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
 [ext_resource type="PackedScene" uid="uid://b8meeiwlqiwub" path="res://Assets/Scenes/pause_menu.tscn" id="2_sqxpa"]
 [ext_resource type="PackedScene" uid="uid://du0x6afcyee8m" path="res://Assets/Scenes/game_over.tscn" id="4_hni1o"]
+[ext_resource type="PackedScene" uid="uid://cqhb8br6wdi3r" path="res://Assets/Scenes/dialogue_box.tscn" id="5_iusbg"]
 
 [node name="Game" type="Node2D" unique_id=517282665 groups=["game"]]
 script = ExtResource("1_pb48a")
@@ -12,6 +13,11 @@ script = ExtResource("1_pb48a")
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1564321381]
 
 [node name="HUD" parent="HUDLayer" unique_id=1188939913 instance=ExtResource("1_g77ca")]
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=1413972375]
+
+[node name="DialogueBox" parent="DialogueLayer" unique_id=546583612 instance=ExtResource("5_iusbg")]
+metadata/_edit_use_anchors_ = true
 
 [node name="PauseMenuLayer" type="CanvasLayer" parent="." unique_id=1010021439]
 
