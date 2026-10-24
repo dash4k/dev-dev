@@ -139,16 +139,17 @@ func _ready() -> void:
 	reset_position_timer.start(5)
 	ladder_detector_shape = ladder_detector_collision_shape_2d.shape
 	ladder_detector_top_local_offset = ladder_detector_collision_shape_2d.position.y - ladder_detector_shape.size.y / 2
-	EventBus.start_health.emit(hp_max)
 	floor_snap_length = 16.0
 	floor_stop_on_slope = true
 	floor_constant_speed = true
+	EventBus.start_health.emit(hp_max)
 
 
 func _physics_process(delta: float) -> void:
 	 # Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+
 
 	if not is_dead:
 		if knockback.length() > 1.0:
