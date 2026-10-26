@@ -9,10 +9,8 @@ var game_over := false
 
 var max_carnation := 14
 var max_tulip := 10
-var max_rose := 26
 var carnation := 0
 var tulip := 0
-var rose := 0
 
 var game: Node2D = null
 
