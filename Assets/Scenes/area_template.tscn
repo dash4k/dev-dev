@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://b4c88rk46qay6"]
 
-[ext_resource type="PackedScene" uid="uid://bcdie8r3kkhgr" path="res://Assets/Scenes/tile.tscn" id="1_fwtyo"]
-[ext_resource type="TileSet" uid="uid://4el04bw3giic" path="res://Assets/Treses/foreground-background_tile_set.tres" id="2_7ukhm"]
 [ext_resource type="PackedScene" uid="uid://b5ikt0hjsgo7u" path="res://Assets/Scenes/world_boundary.tscn" id="3_t1soc"]
 [ext_resource type="PackedScene" uid="uid://bb4taovr4d3ab" path="res://Assets/Scenes/area_exit.tscn" id="16_a8f4o"]
 
@@ -9,24 +7,6 @@
 
 [node name="TileMapLayers" type="Node2D" parent="." unique_id=876128550]
 position = Vector2(26, -1)
-
-[node name="Ground" parent="TileMapLayers" unique_id=31533459 instance=ExtResource("1_fwtyo")]
-z_index = 1
-
-[node name="Ground_10" parent="TileMapLayers" unique_id=71068289 instance=ExtResource("1_fwtyo")]
-z_index = 10
-
-[node name="OneWayGround" parent="TileMapLayers" unique_id=1995930553 instance=ExtResource("1_fwtyo")]
-z_index = 1
-
-[node name="Background" type="TileMapLayer" parent="TileMapLayers" unique_id=1633612733]
-texture_filter = 1
-tile_set = ExtResource("2_7ukhm")
-
-[node name="Foreground" type="TileMapLayer" parent="TileMapLayers" unique_id=356187036]
-z_index = 2
-texture_filter = 1
-tile_set = ExtResource("2_7ukhm")
 
 [node name="WorldBoundary" parent="." unique_id=1350725141 instance=ExtResource("3_t1soc")]
 position = Vector2(-4, 623)
