@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var camera: Camera2D = $Camera
 
 const SPEED := 100.0
 
@@ -248,7 +249,7 @@ func setup_rolling(direction: float) -> void:
 func trigger_shooting() -> void:
 	shooting = true
 	aiming = true
-	pistol_timer.start(1.5)
+	pistol_timer.start(1.0)
 
 
 func spawn_bullet() -> void:
@@ -344,7 +345,7 @@ func sword_clash_target() -> String:
 	for body in sword_hitboxes.get_overlapping_bodies():
 		if body == self:
 			continue
-		if body.is_in_group("enemies"):
+		if body.is_in_group("enemies") or body.is_in_group("boss"):
 			return "enemy"
 		hit_environment = true
 	return "environment" if hit_environment else "none"
@@ -388,10 +389,12 @@ func _on_roll_timer_timeout() -> void:
 
 
 func _on_sword_hitboxes_body_entered(body: Node2D) -> void:
+	var damage = 10 if attack_1 else 5
+	var sword_knockback = 150 if attack_1 else 100
 	if body.is_in_group("enemies"):
-		var damage = 10 if attack_1 else 5
-		var sword_knockback = 150 if attack_1 else 100
 		body.take_damage(damage, global_position, sword_knockback)
+	elif body.is_in_group("boss"):
+		body.take_damage(damage)
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
@@ -474,7 +477,8 @@ func _on_wall_detector_area_exited(area: Area2D) -> void:
 func _on_kick_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies"):
 		body.take_damage(sliding_damage, global_position, sliding_knockback_strength)
-
+	elif body.is_in_group("boss"):
+		body.take_damage(sliding_damage)
 
 func _on_flower_detector_body_entered(body: Node2D) -> void:
 	turn_on_interaction_flower(body)
