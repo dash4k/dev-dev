@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpm1jakq48qm8"
-path="res://.godot/imported/near-clouds.png-d1b2602fff42f665c0c729f96649258b.ctex"
+uid="uid://cr71ygcua2e3c"
+path="res://.godot/imported/Midleground.png-17a755cb6f65c1dd12f9f4a048fe4ef8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/World/Background 1/near-clouds.png"
-dest_files=["res://.godot/imported/near-clouds.png-d1b2602fff42f665c0c729f96649258b.ctex"]
+source_file="res://Assets/Sprites/World/Background 1/Midleground.png"
+dest_files=["res://.godot/imported/Midleground.png-17a755cb6f65c1dd12f9f4a048fe4ef8.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1aql4bqofuci"
-path="res://.godot/imported/trees.png-0aaa2ab8ef5ad1a668656e29a9bcbf86.ctex"
+uid="uid://cdyd0wahxlp64"
+path="res://.godot/imported/far-mountains.png-50a076db63896026e74d83decd09fc2c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/World/Background 1/trees.png"
-dest_files=["res://.godot/imported/trees.png-0aaa2ab8ef5ad1a668656e29a9bcbf86.ctex"]
+source_file="res://Assets/Sprites/World/Background 3/far-mountains.png"
+dest_files=["res://.godot/imported/far-mountains.png-50a076db63896026e74d83decd09fc2c.ctex"]
 
 [params]
 

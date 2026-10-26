@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bgmbvtr7wkw38" path="res://Assets/Scenes/rolling_cooldown_progress_bar.tscn" id="2_x7y1r"]
 [ext_resource type="PackedScene" uid="uid://rb7yijh72xbv" path="res://Assets/Scenes/reset_position_cooldown_progress_bar.tscn" id="3_l5nkk"]
 [ext_resource type="PackedScene" uid="uid://cfa503a1plpv4" path="res://Assets/Scenes/health_bar.tscn" id="5_l5nkk"]
+[ext_resource type="PackedScene" uid="uid://dbt1i7h5bv83i" path="res://Assets/Scenes/boss_health_bar.tscn" id="6_vy1te"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vy1te"]
 
@@ -102,5 +103,8 @@ vertical_alignment = 1
 [node name="Timers" type="Node" parent="." unique_id=1832063617]
 
 [node name="HealthBarTimer" type="Timer" parent="Timers" unique_id=693807916]
+
+[node name="BossHealthBar" parent="." unique_id=1483348088 instance=ExtResource("6_vy1te")]
+layout_mode = 1
 
 [connection signal="timeout" from="Timers/HealthBarTimer" to="." method="_on_health_bar_timer_timeout"]

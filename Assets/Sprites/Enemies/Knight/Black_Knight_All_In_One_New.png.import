@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cm4nwlx7or1j"
-path="res://.godot/imported/platform1_large.png-73e3d28a2a7ed76984dd3739c96d70ff.ctex"
+uid="uid://c3aysketteijn"
+path="res://.godot/imported/Black_Knight_All_In_One_New.png-c04f7ff8f721bf4ea94a567396c3f423.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Extras/platform1_large.png"
-dest_files=["res://.godot/imported/platform1_large.png-73e3d28a2a7ed76984dd3739c96d70ff.ctex"]
+source_file="res://Assets/Sprites/Enemies/Knight/Black_Knight_All_In_One_New.png"
+dest_files=["res://.godot/imported/Black_Knight_All_In_One_New.png-c04f7ff8f721bf4ea94a567396c3f423.ctex"]
 
 [params]
 

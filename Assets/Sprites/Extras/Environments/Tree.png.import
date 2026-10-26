@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbpf5hr7qc61b"
-path="res://.godot/imported/mountains.png-4762fd9c277ad3da3e5774089a42e664.ctex"
+uid="uid://b4gyimwcyrib1"
+path="res://.godot/imported/Tree.png-66d9f085c3b3764f75cd70634449f566.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/World/Background 1/mountains.png"
-dest_files=["res://.godot/imported/mountains.png-4762fd9c277ad3da3e5774089a42e664.ctex"]
+source_file="res://Assets/Sprites/Extras/Environments/Tree.png"
+dest_files=["res://.godot/imported/Tree.png-66d9f085c3b3764f75cd70634449f566.ctex"]
 
 [params]
 
