@@ -53,6 +53,7 @@ hud=""
 game=""
 player_start_position=""
 dialogue_box=""
+boss=""
 
 [input]
 
