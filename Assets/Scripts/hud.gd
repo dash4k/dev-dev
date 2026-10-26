@@ -7,6 +7,7 @@ extends Control
 @onready var health_bar: Control = $StatusBar/VBoxContainer/HealthBar
 @onready var health_bar_timer: Timer = $Timers/HealthBarTimer
 @onready var fps_label: RichTextLabel = $FPS/FPSLabel
+@onready var boss_health_bar: Control = $BossHealthBar
 
 var cooldown_bars: Dictionary = {}
 
@@ -23,10 +24,15 @@ func _ready() -> void:
 	for bar in cooldown_bars.values():
 		bar.visible = false
 
+	boss_health_bar.visible = false
+
 	EventBus.cooldown_started.connect(_on_cooldown_started)
 	EventBus.cooldown_finished.connect(_on_cooldown_finished)
 	EventBus.start_health.connect(_on_start_health)
 	EventBus.health_change.connect(_on_health_change)
+	EventBus.start_boss_battle.connect(_on_start_boss_battle)
+	EventBus.boss_health_change.connect(_on_boss_health_change)
+	EventBus.boss_death.connect(_on_boss_death)
 
 
 func _physics_process(_delta: float) -> void:
@@ -125,3 +131,19 @@ func hide_health_bar() -> void:
 
 func _on_health_bar_timer_timeout() -> void:
 	hide_health_bar()
+
+
+func _on_start_boss_battle(max_health: float, boss_name: String) -> void:
+	boss_health_bar.set_initial_health(max_health)
+	boss_health_bar.set_label(boss_name)
+	boss_health_bar.modulate.a = 0.0
+	boss_health_bar.visible = true
+	create_tween().tween_property(boss_health_bar, "modulate:a", 1.0, 1.0).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+
+
+func _on_boss_health_change(health: float) -> void:
+	boss_health_bar.update_health(health)
+
+
+func _on_boss_death() -> void:
+	boss_health_bar.visible = false
