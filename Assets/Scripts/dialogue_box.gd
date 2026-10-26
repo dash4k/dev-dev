@@ -17,16 +17,16 @@ enum State {
 }
 
 var current_state := State.READY
-var dialouges: Array[Dictionary] = []
+var dialogues: Array[Dictionary] = []
 
 func _ready() -> void:
-	hide_dialouge()
+	hide_dialogue()
 
 
 func _process(_delta: float) -> void:
 	match current_state:
 		State.READY:
-			if !dialouges.is_empty():
+			if !dialogues.is_empty():
 				display_dialogue()
 				return
 		State.READING:
@@ -38,13 +38,14 @@ func _process(_delta: float) -> void:
 				return
 		State.FINISHED:
 			if Input.is_action_just_pressed("accept"):
-				if dialouges.is_empty():
-					hide_dialouge()
+				if dialogues.is_empty():
+					hide_dialogue()
+					EventBus.dialogue_ended.emit()
 				change_state(State.READY)
 				return
 
 
-func hide_dialouge() -> void:
+func hide_dialogue() -> void:
 	text.text = ""
 	character_name.text = ""
 	end.text = ""
@@ -53,14 +54,14 @@ func hide_dialouge() -> void:
 
 
 func add_dialogue(new_name: String, new_text: String) -> void:
-	dialouges.push_back({"name": new_name, "text": new_text})
+	dialogues.push_back({"name": new_name, "text": new_text})
 
 
 func display_dialogue() -> void:
 	active = true
-	var new_dialouge_to_show = dialouges.pop_front()
-	var new_name = new_dialouge_to_show["name"]
-	var new_text = new_dialouge_to_show["text"]
+	var new_dialogue_to_show = dialogues.pop_front()
+	var new_name = new_dialogue_to_show["name"]
+	var new_text = new_dialogue_to_show["text"]
 	change_state(State.READING)
 	character_name.text = new_name
 	text.text = new_text
