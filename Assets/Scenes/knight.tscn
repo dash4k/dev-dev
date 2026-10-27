@@ -1403,7 +1403,7 @@ animations = [{
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n5733"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
-size = Vector2(51, 25)
+size = Vector2(17, 25)
 
 [node name="Knight" type="CharacterBody2D" unique_id=40514012 groups=["boss"]]
 collision_layer = 2
@@ -1519,7 +1519,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" unique_id=2121943672]
-position = Vector2(-0.5, 18.5)
+position = Vector2(16.5, 18.5)
 shape = SubResource("RectangleShape2D_n5733")
 
 [node name="Timers" type="Node" parent="." unique_id=1820214072]
