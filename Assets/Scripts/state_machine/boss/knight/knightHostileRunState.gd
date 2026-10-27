@@ -15,7 +15,7 @@ func physics_update(_delta: float) -> void:
 		return
 
 	var dx = absf(character.player.global_position.x - character.global_position.x)
-	if dx < character.FACING_DEADZONE or not character.player_approachable() or not character.facing_player():
+	if (dx < character.FACING_DEADZONE and character.player_in_attack_range) or not character.player_approachable() or not character.facing_player():
 		state_machine.transition_to("hostileidle")
 		return
 
