@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cxp5l4kpmryml" path="res://Assets/Scripts/game.gd" id="1_pb48a"]
 [ext_resource type="PackedScene" uid="uid://df4ig5pg28dcd" path="res://Assets/Scenes/player.tscn" id="1_pfbgl"]
 [ext_resource type="PackedScene" uid="uid://b8meeiwlqiwub" path="res://Assets/Scenes/pause_menu.tscn" id="2_sqxpa"]
+[ext_resource type="PackedScene" uid="uid://di8nvca2xy1ip" path="res://Assets/Scenes/hint_box.tscn" id="3_of3jj"]
 [ext_resource type="PackedScene" uid="uid://du0x6afcyee8m" path="res://Assets/Scenes/game_over.tscn" id="4_hni1o"]
 [ext_resource type="PackedScene" uid="uid://cqhb8br6wdi3r" path="res://Assets/Scenes/dialogue_box.tscn" id="5_iusbg"]
 
@@ -13,6 +14,10 @@ script = ExtResource("1_pb48a")
 [node name="HUDLayer" type="CanvasLayer" parent="." unique_id=1564321381]
 
 [node name="HUD" parent="HUDLayer" unique_id=1188939913 instance=ExtResource("1_g77ca")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=353279656]
+
+[node name="HintBox" parent="CanvasLayer" unique_id=366232544 instance=ExtResource("3_of3jj")]
 
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=1413972375]
 
