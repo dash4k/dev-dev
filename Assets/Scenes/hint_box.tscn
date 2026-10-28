@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://di8nvca2xy1ip"]
+
+[ext_resource type="Script" uid="uid://bjuv42rd82k24" path="res://Assets/Scripts/hint_box.gd" id="1_1oluy"]
+[ext_resource type="StyleBox" uid="uid://cu4v1eqrjq67l" path="res://Assets/Treses/new_style_box_flat1.tres" id="1_yrtse"]
+[ext_resource type="FontFile" uid="uid://bcq3if8nwty1e" path="res://Assets/Fonts/Kenney Mini Square.ttf" id="2_1oluy"]
+[ext_resource type="FontFile" uid="uid://b8l3wnat7ewjs" path="res://Assets/Fonts/Kenney Future.ttf" id="3_lh3da"]
+[ext_resource type="Texture2D" uid="uid://c45cv2ux0ygay" path="res://icon.svg" id="4_bowhd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5733"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n5733"]
+font_size = 8
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="HintBox" type="Control" unique_id=366232544]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1oluy")
+
+[node name="Panel" type="Panel" parent="." unique_id=1045021229]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_n5733")
+
+[node name="Panel" type="Panel" parent="Panel" unique_id=95528067]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 7.0
+offset_right = 232.0
+offset_bottom = 35.0
+theme_override_styles/panel = ExtResource("1_yrtse")
+
+[node name="Heading" type="Label" parent="Panel" unique_id=1153106461]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 7.0
+offset_right = 46.0
+offset_bottom = 17.0
+theme_override_fonts/font = ExtResource("2_1oluy")
+theme_override_font_sizes/font_size = 6
+text = "HINT"
+label_settings = SubResource("LabelSettings_n5733")
+
+[node name="Text" type="RichTextLabel" parent="Panel" unique_id=2028798666]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 0
+offset_left = 30.0
+offset_top = 17.0
+offset_right = 230.0
+offset_bottom = 32.0
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("3_lh3da")
+theme_override_font_sizes/normal_font_size = 6
+theme_override_font_sizes/bold_font_size = 6
+theme_override_font_sizes/bold_italics_font_size = 6
+theme_override_font_sizes/italics_font_size = 6
+theme_override_font_sizes/mono_font_size = 6
+bbcode_enabled = true
+text = "kafdshfdsahkfdsahkfdsahkafdshfdsahkfdsahkfdsahkafdshfdsahkfdsahkfdsah"
+scroll_active = false
+scroll_following = true
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=46656121]
+layout_mode = 1
+offset_left = 6.0
+offset_top = 11.0
+offset_right = 26.0
+offset_bottom = 31.0
+texture = ExtResource("4_bowhd")
+expand_mode = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=1557774126]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

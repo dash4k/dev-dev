@@ -314,67 +314,67 @@ sources/0 = SubResource("TileSetAtlasSource_xt6n6")
 
 [sub_resource type="Resource" id="Resource_7ic8x"]
 script = ExtResource("10_gr4fq")
-name = "De"
+name = "MainCharacter"
 text = "Yo..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_xknst"]
 script = ExtResource("10_gr4fq")
-name = "Ireng"
+name = "Knight"
 text = "GTFO."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_8u17l"]
 script = ExtResource("10_gr4fq")
-name = "De"
+name = "MainCharacter"
 text = "What's your problem bro..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_1nynl"]
 script = ExtResource("10_gr4fq")
-name = "Ireng"
+name = "Knight"
 text = "3.."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_qfgdt"]
 script = ExtResource("10_gr4fq")
-name = "De"
+name = "MainCharacter"
 text = "Wha...?"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_fuvhq"]
 script = ExtResource("10_gr4fq")
-name = "Ireng"
+name = "Knight"
 text = "2..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_260t4"]
 script = ExtResource("10_gr4fq")
-name = "De"
+name = "MainCharacter"
 text = "Is it a count down...?"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_1fr4m"]
 script = ExtResource("10_gr4fq")
-name = "Ireng"
+name = "Knight"
 text = "1..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_stbjj"]
 script = ExtResource("10_gr4fq")
-name = "De"
+name = "MainCharacter"
 text = "I'm so dead... am I...?"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_f2h76"]
 script = ExtResource("10_gr4fq")
-name = "Ireng"
+name = "Knight"
 text = "YNTKTS..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_ajgg7"]
 script = ExtResource("10_gr4fq")
-name = "De"
+name = "MainCharacter"
 text = "Why do I hear boss music...?"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 

@@ -25,4 +25,7 @@ signal boss_health_change(health: float)
 signal boss_death()
 
 @warning_ignore("unused_signal")
+signal dialogue_started()
+
+@warning_ignore("unused_signal")
 signal dialogue_ended()

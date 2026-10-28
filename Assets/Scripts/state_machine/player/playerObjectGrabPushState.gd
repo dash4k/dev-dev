@@ -31,7 +31,8 @@ func physics_update(_delta: float) -> void:
 	if not character.current_box.interacting:
 		state_machine.transition_to("idle")
 		character.turn_off_interaction_box()
-		character.current_box.grabbed = false
+		if character.current_box:
+			character.current_box.grabbed = false
 		return
 
 	if Input.is_action_just_pressed("interact"):

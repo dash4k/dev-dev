@@ -5,10 +5,11 @@ var active: bool = false
 var tween: Tween
 
 @onready var dialogue_panel: Panel = $DialoguePanel
-@onready var sprite: Sprite2D = $DialoguePanel/HBoxContainer/Panel2/Sprite
 @onready var text: RichTextLabel = $DialoguePanel/HBoxContainer/Panel/Text
 @onready var character_name: Label = $DialoguePanel/HBoxContainer/Panel/CharacterName
 @onready var end: Label = $DialoguePanel/HBoxContainer/Panel/End
+@onready var main_character_icon: AnimatedSprite2D = $DialoguePanel/HBoxContainer/Panel2/MainCharacterIcon
+@onready var knight_icon: AnimatedSprite2D = $DialoguePanel/HBoxContainer/Panel2/KnightIcon
 
 enum State {
 	READY,
@@ -53,17 +54,34 @@ func hide_dialogue() -> void:
 	active = false
 
 
+func match_dialogue(character: String) -> void:
+	match character:
+		"MainCharacter":
+			main_character_icon.visible = true
+			knight_icon.visible = false
+			character_name.text = "De"
+		"Knight":
+			main_character_icon.visible = false
+			knight_icon.visible = true
+			character_name.text = "Wong Ireng"
+		_:
+			main_character_icon.visible = false
+			knight_icon.visible = false
+			character_name.text = ""
+
+
 func add_dialogue(new_name: String, new_text: String) -> void:
 	dialogues.push_back({"name": new_name, "text": new_text})
 
 
 func display_dialogue() -> void:
+	EventBus.dialogue_started.emit()
 	active = true
 	var new_dialogue_to_show = dialogues.pop_front()
 	var new_name = new_dialogue_to_show["name"]
 	var new_text = new_dialogue_to_show["text"]
 	change_state(State.READING)
-	character_name.text = new_name
+	match_dialogue(new_name)
 	text.text = new_text
 	text.visible_ratio = 0.0
 	dialogue_panel.show()

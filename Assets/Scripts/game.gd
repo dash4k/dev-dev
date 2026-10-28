@@ -10,6 +10,7 @@ extends Node2D
 @onready var area_container: Node2D = $AreaContainer
 @onready var dialogue_layer: CanvasLayer = $DialogueLayer
 @onready var dialogue_box: Control = $DialogueLayer/DialogueBox
+@onready var hint_box: Control = $CanvasLayer/HintBox
 
 
 func _ready() -> void:

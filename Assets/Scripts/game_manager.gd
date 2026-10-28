@@ -58,7 +58,10 @@ func toggle_game_over() -> void:
 
 func add_dialogues(zone: Area2D, dialogues: Array[DialogueLine]) -> void:
 	for dialogue in dialogues:
-		game.dialogue_box.add_dialogue(dialogue.name, dialogue.text)
+		if dialogue.name == "System":
+			game.hint_box.add_hint(dialogue.text)
+		else:
+			game.dialogue_box.add_dialogue(dialogue.name, dialogue.text)
 	zone.queue_free()
 
 
