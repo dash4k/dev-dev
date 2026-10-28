@@ -65,139 +65,118 @@ size = Vector2(368, 20)
 
 [sub_resource type="Resource" id="Resource_7ukhm"]
 script = ExtResource("14_ys1tx")
-name = "De"
+name = "MainCharacter"
 text = "Hmmmmmm...."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_n40mh"]
 script = ExtResource("14_ys1tx")
-name = "De"
+name = "MainCharacter"
 text = "I need to collect flowers for Dev..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_3pfo6"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Try to collect as many flowers as posible before proceeding to the next level..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_iusbg"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [← ] or [→ ] to move around..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_xl8b6"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [e ] to interact with an object..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_ys1tx"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [shift ] to run..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_ttsc2"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [↑ ] to jump..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_lbrap"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [ctrl ] to crouch..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_xai42"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "While running, pressing [ctrl ] will trigger sliding state..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_c8jce"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "You can also double tap [← ] or [→ ] to trigger rolling state..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_5cg6o"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [↑ ] or [↓ ] on ladder to trigger climbing..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_u0xoj"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [↑ ] to climb up, press [↓ ] to climb down while on ladder..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_p11o7"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Double tap [↑ ] to trigger double jump..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_klwya"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "While interacting with boxes, press [← ] or [→ ] to move the interacted box around"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_j7vlb"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Each box have one ledge on each sides..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_g3rwo"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Pressing [↑ ]  while jumping or in air near any ledge area (on a box or any area) will trigger ledge climbing..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_sxlx6"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [F ] or [D ] to trigger melee attack..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_wu28u"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Press [S ] to trigger ranged attack..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_citrs"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Pressing [↑ ] near a traverse area will trigger traversing state..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_xb627"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "While in traversing state, press [← ] or [→ ] to move around, press [↑ ] to jump, and press [↓ ] to exit traverse state..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_me1nw"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Try not to get hit by a spike..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_bpkbw"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "Pressing [↑ ] near a slideable wall will trigger wall sliding state..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_3v4sq"]
 script = ExtResource("14_ys1tx")
-name = "System"
 text = "While on wall sliding state, press [↓ ] to increase the sliding speed, and press [↑ ] to jump or exit the wall sliding state..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
@@ -251,7 +230,7 @@ climb_type = "right"
 [node name="Ladder2" type="Node" parent="Ladders" parent_id_path=PackedInt32Array(2097885529) index="1" unique_id=890596787]
 
 [node name="Ladder" parent="Ladders/Ladder2" index="0" unique_id=480824707 instance=ExtResource("2_8wi1m")]
-position = Vector2(3472, -88)
+position = Vector2(3496, -93)
 climb_type = "left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/Ladder2/Ladder" index="0" unique_id=719850515]
