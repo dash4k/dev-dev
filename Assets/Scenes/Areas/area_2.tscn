@@ -19,13 +19,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
 size = Vector2(20, 478)
 
-[sub_resource type="Curve2D" id="Curve2D_nb4yu"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 96)
-}
-point_count = 2
-
 [sub_resource type="Curve2D" id="Curve2D_prm1h"]
 resource_local_to_scene = true
 _data = {
@@ -274,88 +267,95 @@ point_count = 2
 [sub_resource type="Curve2D" id="Curve2D_odh2x"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 432, 48)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 96)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_bdna8"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -170)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 432, 48)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_n5tq6"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 328)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -170)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_w0d6t"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -304)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 328)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_fnp74"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 392)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -304)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_sgp6g"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -170)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 392)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_iarvo"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 328)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -170)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_nl4q1"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -304)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 328)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_dnu7g"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 392)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -304)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_6ij5u"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -170)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 392)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_oxkpg"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 328)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -170)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_fclbi"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -304)
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 328)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_kjlnt"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, -304)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_l0wrd"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 64, 48, 0, 0, 0, 0, 64, 392)
@@ -426,25 +426,22 @@ position = Vector2(1870, 74)
 [node name="Rat5" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="4" unique_id=2017712847 instance=ExtResource("6_suwsi")]
 position = Vector2(2437, 74)
 
-[node name="Rat6" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="5" unique_id=825475450 instance=ExtResource("6_suwsi")]
-position = Vector2(2801, 74)
-
-[node name="Rat7" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="6" unique_id=668292754 instance=ExtResource("6_suwsi")]
+[node name="Rat7" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="5" unique_id=668292754 instance=ExtResource("6_suwsi")]
 position = Vector2(3740, 26)
 
-[node name="Rat8" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="7" unique_id=1666581824 instance=ExtResource("6_suwsi")]
+[node name="Rat8" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="6" unique_id=1666581824 instance=ExtResource("6_suwsi")]
 position = Vector2(3450, 28)
 
-[node name="Rat9" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="8" unique_id=1290050441 instance=ExtResource("6_suwsi")]
+[node name="Rat9" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="7" unique_id=1290050441 instance=ExtResource("6_suwsi")]
 position = Vector2(3884, -198)
 
-[node name="Rat10" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="9" unique_id=568833231 instance=ExtResource("6_suwsi")]
+[node name="Rat10" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="8" unique_id=568833231 instance=ExtResource("6_suwsi")]
 position = Vector2(4719, -203)
 
-[node name="Rat11" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="10" unique_id=1660543595 instance=ExtResource("6_suwsi")]
+[node name="Rat11" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="9" unique_id=1660543595 instance=ExtResource("6_suwsi")]
 position = Vector2(5044, -674)
 
-[node name="Rat12" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="11" unique_id=1872117425 instance=ExtResource("6_suwsi")]
+[node name="Rat12" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="10" unique_id=1872117425 instance=ExtResource("6_suwsi")]
 position = Vector2(5503, -674)
 
 [node name="Box" parent="Boxes" parent_id_path=PackedInt32Array(1944055482) index="0" unique_id=289699765 instance=ExtResource("5_1tu6k")]
@@ -463,23 +460,23 @@ pause_at_bottom = 1.5
 
 [node name="SpikeWall" parent="SpikeWalls/SpikeWallController" index="1" unique_id=296181038 instance=ExtResource("7_37pdr")]
 position = Vector2(4146, -288)
-curve = SubResource("Curve2D_nb4yu")
+curve = SubResource("Curve2D_prm1h")
 
 [node name="SpikeWall2" parent="SpikeWalls/SpikeWallController" index="2" unique_id=1415298434 instance=ExtResource("7_37pdr")]
 position = Vector2(4166, -288)
-curve = SubResource("Curve2D_prm1h")
+curve = SubResource("Curve2D_x44xb")
 
 [node name="SpikeWall3" parent="SpikeWalls/SpikeWallController" index="3" unique_id=546170613 instance=ExtResource("7_37pdr")]
 position = Vector2(4186, -288)
-curve = SubResource("Curve2D_x44xb")
+curve = SubResource("Curve2D_3rm1m")
 
 [node name="SpikeWall4" parent="SpikeWalls/SpikeWallController" index="4" unique_id=501528696 instance=ExtResource("7_37pdr")]
 position = Vector2(4206, -288)
-curve = SubResource("Curve2D_3rm1m")
+curve = SubResource("Curve2D_66qte")
 
 [node name="SpikeWall5" parent="SpikeWalls/SpikeWallController" index="5" unique_id=633704254 instance=ExtResource("7_37pdr")]
 position = Vector2(4226, -288)
-curve = SubResource("Curve2D_66qte")
+curve = SubResource("Curve2D_fjkh4")
 
 [node name="SpikeWallController2" parent="SpikeWalls" parent_id_path=PackedInt32Array(799131016) index="1" unique_id=81596423 instance=ExtResource("6_5wurn")]
 pause_at_bottom = 2.0
@@ -487,23 +484,23 @@ pause_at_top = 2.0
 
 [node name="SpikeWall" parent="SpikeWalls/SpikeWallController2" index="1" unique_id=1524853971 instance=ExtResource("7_37pdr")]
 position = Vector2(4246, -288)
-curve = SubResource("Curve2D_fjkh4")
+curve = SubResource("Curve2D_hqfcq")
 
 [node name="SpikeWall2" parent="SpikeWalls/SpikeWallController2" index="2" unique_id=1199621895 instance=ExtResource("7_37pdr")]
 position = Vector2(4266, -288)
-curve = SubResource("Curve2D_hqfcq")
+curve = SubResource("Curve2D_nf5yh")
 
 [node name="SpikeWall3" parent="SpikeWalls/SpikeWallController2" index="3" unique_id=2089975206 instance=ExtResource("7_37pdr")]
 position = Vector2(4286, -288)
-curve = SubResource("Curve2D_nf5yh")
+curve = SubResource("Curve2D_g7ngv")
 
 [node name="SpikeWall4" parent="SpikeWalls/SpikeWallController2" index="4" unique_id=710716747 instance=ExtResource("7_37pdr")]
 position = Vector2(4306, -288)
-curve = SubResource("Curve2D_g7ngv")
+curve = SubResource("Curve2D_rbbqx")
 
 [node name="SpikeWall5" parent="SpikeWalls/SpikeWallController2" index="5" unique_id=375952698 instance=ExtResource("7_37pdr")]
 position = Vector2(4326, -288)
-curve = SubResource("Curve2D_rbbqx")
+curve = SubResource("Curve2D_mevwk")
 
 [node name="SpikeWallController3" parent="SpikeWalls" parent_id_path=PackedInt32Array(799131016) index="2" unique_id=1611710899 instance=ExtResource("6_5wurn")]
 stagger_in_delay = 0.1
@@ -511,43 +508,43 @@ retract_together = true
 
 [node name="SpikeWall" parent="SpikeWalls/SpikeWallController3" index="1" unique_id=836602505 instance=ExtResource("7_37pdr")]
 position = Vector2(4346, -288)
-curve = SubResource("Curve2D_mevwk")
+curve = SubResource("Curve2D_tqgoi")
 
 [node name="SpikeWall2" parent="SpikeWalls/SpikeWallController3" index="2" unique_id=1345147016 instance=ExtResource("7_37pdr")]
 position = Vector2(4366, -288)
-curve = SubResource("Curve2D_tqgoi")
+curve = SubResource("Curve2D_68hsp")
 
 [node name="SpikeWall3" parent="SpikeWalls/SpikeWallController3" index="3" unique_id=1371605500 instance=ExtResource("7_37pdr")]
 position = Vector2(4386, -288)
-curve = SubResource("Curve2D_68hsp")
+curve = SubResource("Curve2D_wi6yl")
 
 [node name="SpikeWall4" parent="SpikeWalls/SpikeWallController3" index="4" unique_id=65672714 instance=ExtResource("7_37pdr")]
 position = Vector2(4406, -288)
-curve = SubResource("Curve2D_wi6yl")
+curve = SubResource("Curve2D_8hbil")
 
 [node name="SpikeWall5" parent="SpikeWalls/SpikeWallController3" index="5" unique_id=188424891 instance=ExtResource("7_37pdr")]
 position = Vector2(4426, -288)
-curve = SubResource("Curve2D_8hbil")
+curve = SubResource("Curve2D_u2e3p")
 
 [node name="SpikeWall6" parent="SpikeWalls/SpikeWallController3" index="6" unique_id=1257528811 instance=ExtResource("7_37pdr")]
 position = Vector2(4446, -288)
-curve = SubResource("Curve2D_u2e3p")
+curve = SubResource("Curve2D_3rtgd")
 
 [node name="SpikeWall7" parent="SpikeWalls/SpikeWallController3" index="7" unique_id=912115308 instance=ExtResource("7_37pdr")]
 position = Vector2(4466, -288)
-curve = SubResource("Curve2D_3rtgd")
+curve = SubResource("Curve2D_ajvin")
 
 [node name="SpikeWall8" parent="SpikeWalls/SpikeWallController3" index="8" unique_id=728263594 instance=ExtResource("7_37pdr")]
 position = Vector2(4486, -288)
-curve = SubResource("Curve2D_ajvin")
+curve = SubResource("Curve2D_u3aym")
 
 [node name="SpikeWall9" parent="SpikeWalls/SpikeWallController3" index="9" unique_id=1048543017 instance=ExtResource("7_37pdr")]
 position = Vector2(4506, -288)
-curve = SubResource("Curve2D_u3aym")
+curve = SubResource("Curve2D_hyrre")
 
 [node name="SpikeWall10" parent="SpikeWalls/SpikeWallController3" index="10" unique_id=443615316 instance=ExtResource("7_37pdr")]
 position = Vector2(4526, -288)
-curve = SubResource("Curve2D_hyrre")
+curve = SubResource("Curve2D_4002k")
 
 [node name="SpikeWallController4" parent="SpikeWalls" parent_id_path=PackedInt32Array(799131016) index="3" unique_id=1025287123 instance=ExtResource("6_5wurn")]
 path_in_time = 0.3
@@ -558,82 +555,82 @@ pause_at_bottom = 0.2
 [node name="SpikeWall" parent="SpikeWalls/SpikeWallController4" index="1" unique_id=1887705527 instance=ExtResource("7_37pdr")]
 position = Vector2(6984, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_4002k")
+curve = SubResource("Curve2D_4oxv7")
 
 [node name="SpikeWall2" parent="SpikeWalls/SpikeWallController4" index="2" unique_id=1267594025 instance=ExtResource("7_37pdr")]
 position = Vector2(7004, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_4oxv7")
+curve = SubResource("Curve2D_3xg6o")
 
 [node name="SpikeWall3" parent="SpikeWalls/SpikeWallController4" index="3" unique_id=855794809 instance=ExtResource("7_37pdr")]
 position = Vector2(7024, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_3xg6o")
+curve = SubResource("Curve2D_2hg68")
 
 [node name="SpikeWall4" parent="SpikeWalls/SpikeWallController4" index="4" unique_id=1929343083 instance=ExtResource("7_37pdr")]
 position = Vector2(7044, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_2hg68")
+curve = SubResource("Curve2D_cnmk2")
 
 [node name="SpikeWall5" parent="SpikeWalls/SpikeWallController4" index="5" unique_id=1571722435 instance=ExtResource("7_37pdr")]
 position = Vector2(7064, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_cnmk2")
+curve = SubResource("Curve2D_06lnp")
 
 [node name="SpikeWall6" parent="SpikeWalls/SpikeWallController4" index="6" unique_id=962626688 instance=ExtResource("7_37pdr")]
 position = Vector2(7084, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_06lnp")
+curve = SubResource("Curve2D_gy15t")
 
 [node name="SpikeWall7" parent="SpikeWalls/SpikeWallController4" index="7" unique_id=1800567467 instance=ExtResource("7_37pdr")]
 position = Vector2(7104, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_gy15t")
+curve = SubResource("Curve2D_t4yli")
 
 [node name="SpikeWall8" parent="SpikeWalls/SpikeWallController4" index="8" unique_id=29456343 instance=ExtResource("7_37pdr")]
 position = Vector2(7124, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_t4yli")
+curve = SubResource("Curve2D_36jo1")
 
 [node name="SpikeWall9" parent="SpikeWalls/SpikeWallController4" index="9" unique_id=1816414687 instance=ExtResource("7_37pdr")]
 position = Vector2(7144, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_36jo1")
+curve = SubResource("Curve2D_st8j2")
 
 [node name="SpikeWall10" parent="SpikeWalls/SpikeWallController4" index="10" unique_id=247575145 instance=ExtResource("7_37pdr")]
 position = Vector2(7164, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_st8j2")
+curve = SubResource("Curve2D_pnrjt")
 
 [node name="SpikeWall11" parent="SpikeWalls/SpikeWallController4" index="11" unique_id=1399697563 instance=ExtResource("7_37pdr")]
 position = Vector2(7184, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_pnrjt")
+curve = SubResource("Curve2D_ah6re")
 
 [node name="SpikeWall12" parent="SpikeWalls/SpikeWallController4" index="12" unique_id=1313788878 instance=ExtResource("7_37pdr")]
 position = Vector2(7205, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_ah6re")
+curve = SubResource("Curve2D_g0fvw")
 
 [node name="SpikeWall13" parent="SpikeWalls/SpikeWallController4" index="13" unique_id=742612041 instance=ExtResource("7_37pdr")]
 position = Vector2(7225, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_g0fvw")
+curve = SubResource("Curve2D_64jxc")
 
 [node name="SpikeWall14" parent="SpikeWalls/SpikeWallController4" index="14" unique_id=1234495539 instance=ExtResource("7_37pdr")]
 position = Vector2(7246, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_64jxc")
+curve = SubResource("Curve2D_lj8mo")
 
 [node name="SpikeWall15" parent="SpikeWalls/SpikeWallController4" index="15" unique_id=245285056 instance=ExtResource("7_37pdr")]
 position = Vector2(7266, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_lj8mo")
+curve = SubResource("Curve2D_uki28")
 
 [node name="SpikeWall16" parent="SpikeWalls/SpikeWallController4" index="16" unique_id=488894928 instance=ExtResource("7_37pdr")]
 position = Vector2(7287, -1504)
 rotation = 3.1415927
-curve = SubResource("Curve2D_uki28")
+curve = SubResource("Curve2D_odh2x")
 
 [node name="Flower" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="0" unique_id=1404235280 instance=ExtResource("10_4nue2")]
 position = Vector2(-63, 71)
@@ -667,91 +664,91 @@ position = Vector2(8955, -3047)
 
 [node name="SmallMovingPlatform" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="0" unique_id=1856414443 instance=ExtResource("6_5tyl7")]
 position = Vector2(2792, 64)
-curve = SubResource("Curve2D_odh2x")
+curve = SubResource("Curve2D_bdna8")
 path_time = 7.0
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform2" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="1" unique_id=543387381 instance=ExtResource("6_5tyl7")]
 position = Vector2(5792, -686)
-curve = SubResource("Curve2D_bdna8")
+curve = SubResource("Curve2D_n5tq6")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform3" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="2" unique_id=495117512 instance=ExtResource("6_5tyl7")]
 position = Vector2(5928, -1096)
-curve = SubResource("Curve2D_n5tq6")
+curve = SubResource("Curve2D_w0d6t")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform4" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="3" unique_id=694631618 instance=ExtResource("6_5tyl7")]
 position = Vector2(6120, -912)
-curve = SubResource("Curve2D_w0d6t")
+curve = SubResource("Curve2D_fnp74")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform5" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="4" unique_id=57870279 instance=ExtResource("6_5tyl7")]
 position = Vector2(6272, -1456)
-curve = SubResource("Curve2D_fnp74")
+curve = SubResource("Curve2D_sgp6g")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform6" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="5" unique_id=1714671971 instance=ExtResource("6_5tyl7")]
 position = Vector2(7936, -1518)
-curve = SubResource("Curve2D_sgp6g")
+curve = SubResource("Curve2D_iarvo")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform7" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="6" unique_id=1634951803 instance=ExtResource("6_5tyl7")]
 position = Vector2(8064, -1992)
-curve = SubResource("Curve2D_iarvo")
+curve = SubResource("Curve2D_nl4q1")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform8" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="7" unique_id=1960391909 instance=ExtResource("6_5tyl7")]
 position = Vector2(8192, -1800)
-curve = SubResource("Curve2D_nl4q1")
+curve = SubResource("Curve2D_dnu7g")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform9" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="8" unique_id=1648238964 instance=ExtResource("6_5tyl7")]
 position = Vector2(8320, -2286)
-curve = SubResource("Curve2D_dnu7g")
+curve = SubResource("Curve2D_6ij5u")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform10" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="9" unique_id=2119957025 instance=ExtResource("6_5tyl7")]
 position = Vector2(8448, -2288)
-curve = SubResource("Curve2D_6ij5u")
+curve = SubResource("Curve2D_oxkpg")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform11" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="10" unique_id=1009410915 instance=ExtResource("6_5tyl7")]
 position = Vector2(8576, -2762)
-curve = SubResource("Curve2D_oxkpg")
+curve = SubResource("Curve2D_fclbi")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform12" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="11" unique_id=2091281903 instance=ExtResource("6_5tyl7")]
 position = Vector2(8704, -2570)
-curve = SubResource("Curve2D_fclbi")
+curve = SubResource("Curve2D_kjlnt")
 path_time = 2.5
 looping = true
 ease_type = 2
 
 [node name="SmallMovingPlatform13" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="12" unique_id=188913381 instance=ExtResource("6_5tyl7")]
 position = Vector2(8832, -3056)
-curve = SubResource("Curve2D_kjlnt")
+curve = SubResource("Curve2D_l0wrd")
 path_time = 2.5
 looping = true
 ease_type = 2
