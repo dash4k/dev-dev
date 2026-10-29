@@ -10,7 +10,7 @@ extends Node2D
 @onready var area_container: Node2D = $AreaContainer
 @onready var dialogue_layer: CanvasLayer = $DialogueLayer
 @onready var dialogue_box: Control = $DialogueLayer/DialogueBox
-@onready var hint_box: Control = $CanvasLayer/HintBox
+@onready var hint_box: Control = $HintLayer/HintBox
 
 
 func _ready() -> void:
@@ -22,5 +22,19 @@ func show_game_over_layer() -> void:
 	game_over.show_panel()
 
 
+func hide_game_over_layer() -> void:
+	game_over_layer.layer -= 1
+	game_over.panel.hide()
+
+
 func hide_hud() -> void:
 	hud_layer.hide()
+
+
+func show_hud() -> void:
+	hud_layer.show()
+
+
+func hide_hint() -> void:
+	hint_box.panel.hide()
+	hint_box.empty_hint()
