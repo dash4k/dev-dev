@@ -102,3 +102,7 @@ func change_state(new_state) -> void:
 	if tween:
 		tween.kill()
 	current_state = new_state
+
+
+func empty_dialogue() -> void:
+	dialogues = []

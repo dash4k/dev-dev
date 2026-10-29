@@ -86,7 +86,7 @@ theme_override_styles/normal = ExtResource("5_xkmpe")
 theme_override_styles/pressed = ExtResource("5_xkmpe")
 theme_override_styles/hover = ExtResource("5_xkmpe")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_w41u0")
-text = "start game"
+text = "new game"
 
 [node name="Settings" type="Button" parent="Panel/VBoxContainer" unique_id=1252146588]
 process_mode = 3

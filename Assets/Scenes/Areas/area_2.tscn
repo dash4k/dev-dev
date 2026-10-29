@@ -633,34 +633,44 @@ rotation = 3.1415927
 curve = SubResource("Curve2D_odh2x")
 
 [node name="Flower" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="0" unique_id=1404235280 instance=ExtResource("10_4nue2")]
-position = Vector2(-63, 71)
+position = Vector2(-47, 78)
+flower_type = "tulip"
 
 [node name="Flower2" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="1" unique_id=512682965 instance=ExtResource("10_4nue2")]
-position = Vector2(903, 74)
+position = Vector2(943, 77)
+flower_type = "tulip"
 
 [node name="Flower3" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="2" unique_id=1895429346 instance=ExtResource("10_4nue2")]
-position = Vector2(3155, 25)
+position = Vector2(2309, 77)
+flower_type = "tulip"
 
 [node name="Flower4" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="3" unique_id=554974877 instance=ExtResource("10_4nue2")]
-position = Vector2(3538, 25)
+position = Vector2(3583, 31)
+flower_type = "tulip"
 
 [node name="Flower5" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="4" unique_id=1409093599 instance=ExtResource("10_4nue2")]
-position = Vector2(3683, -201)
+position = Vector2(3693, -193)
+flower_type = "tulip"
 
 [node name="Flower6" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="5" unique_id=1832660905 instance=ExtResource("10_4nue2")]
-position = Vector2(4448, -196)
+position = Vector2(4453, -192)
+flower_type = "tulip"
 
 [node name="Flower7" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="6" unique_id=953186106 instance=ExtResource("10_4nue2")]
-position = Vector2(4214, -583)
+position = Vector2(4222, -578)
+flower_type = "tulip"
 
 [node name="Flower8" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="7" unique_id=1712925717 instance=ExtResource("10_4nue2")]
-position = Vector2(5123, -683)
+position = Vector2(5124, -674)
+flower_type = "tulip"
 
 [node name="Flower9" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="8" unique_id=871839271 instance=ExtResource("10_4nue2")]
-position = Vector2(6443, -1511)
+position = Vector2(6444, -1506)
+flower_type = "tulip"
 
 [node name="Flower10" parent="Flowers" parent_id_path=PackedInt32Array(538119190) index="9" unique_id=1602562328 instance=ExtResource("10_4nue2")]
-position = Vector2(8955, -3047)
+position = Vector2(8953, -3041)
+flower_type = "tulip"
 
 [node name="SmallMovingPlatform" parent="MovingPlatforms" parent_id_path=PackedInt32Array(789667488) index="0" unique_id=1856414443 instance=ExtResource("6_5tyl7")]
 position = Vector2(2792, 64)

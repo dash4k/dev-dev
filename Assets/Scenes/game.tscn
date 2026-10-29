@@ -15,9 +15,9 @@ script = ExtResource("1_pb48a")
 
 [node name="HUD" parent="HUDLayer" unique_id=1188939913 instance=ExtResource("1_g77ca")]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=353279656]
+[node name="HintLayer" type="CanvasLayer" parent="." unique_id=353279656]
 
-[node name="HintBox" parent="CanvasLayer" unique_id=366232544 instance=ExtResource("3_of3jj")]
+[node name="HintBox" parent="HintLayer" unique_id=366232544 instance=ExtResource("3_of3jj")]
 
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=1413972375]
 
