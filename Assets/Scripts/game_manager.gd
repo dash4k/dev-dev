@@ -9,24 +9,35 @@ var game_over := false
 
 var max_carnation := 14
 var max_tulip := 10
+var prev_carnation := 0
+var prev_tulip := 0
 var carnation := 0
 var tulip := 0
 
 var game: Node2D = null
+var new_game := false
 
 
 func setup_gameplay_scene() -> void:
 	if game_over:
 		game_over = false
-	current_area = starting_area
+	if new_game:
+		current_area = starting_area
+		carnation = 0
+		tulip = 0
+		prev_carnation = 0
+		prev_tulip = 0
 	game = get_tree().get_first_node_in_group("game")
+	game.hud.initialize_flowers_count()
 
 	if game.area_container and game.player and game.hud:
-		load_area(starting_area)
+		load_area(current_area)
 
 
 func next_level() -> void:
 	current_area += 1
+	prev_carnation = carnation
+	prev_tulip = tulip
 	load_area(current_area)
 
 
@@ -54,6 +65,7 @@ func load_area(area_number: int) -> void:
 func toggle_game_over() -> void:
 	game.show_game_over_layer()
 	game.hide_hud()
+	game.hide_hint()
 
 
 func add_dialogues(zone: Area2D, dialogues: Array[DialogueLine]) -> void:
@@ -67,3 +79,29 @@ func add_dialogues(zone: Area2D, dialogues: Array[DialogueLine]) -> void:
 
 func active_dialogue() -> bool:
 	return game.dialogue_box.active
+
+
+func add_flower(flower: String) -> void:
+	match flower.to_lower():
+		"carnation":
+			carnation += 1
+		"tulip":
+			tulip += 1
+		_:
+			return
+	game.hud.update_flowers_count(flower)
+
+
+func restart_level() -> void:
+	carnation = prev_carnation
+	tulip = prev_tulip
+	game.hide_game_over_layer()
+	game.show_hud()
+	game.hide_hint()
+	game.dialogue_box.empty_dialogue()
+	new_game = false
+	game.get_tree().reload_current_scene()
+
+
+func toggle_new_game() -> void:
+	new_game = true
