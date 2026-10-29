@@ -80,3 +80,7 @@ func _fade(to: float, duration: float) -> void:
 		fade_tween.kill()
 	fade_tween = create_tween()
 	fade_tween.tween_property(panel, "modulate:a", to, duration)
+
+
+func empty_hint() -> void:
+	hints = []
