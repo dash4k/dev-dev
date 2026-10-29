@@ -101,7 +101,8 @@ func take_damage(damage: float) -> void:
 	if hp <= 0.0:
 		dead = true
 		EventBus.boss_death.emit()
-		state_machine.call_deferred("transition_to", "death")
+		state_machine.initial_state = state_machine.states["dying"]
+		state_machine.call_deferred("transition_to", "dying")
 	return
 
 
