@@ -21,7 +21,7 @@ func show_panel() -> void:
 
 
 func _on_restart_pressed() -> void:
-	get_tree().change_scene_to_file("res://Assets/Scenes/game.tscn")
+	GameManager.restart_level()
 
 
 func _on_main_menu_pressed() -> void:
