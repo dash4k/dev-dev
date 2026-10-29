@@ -314,62 +314,49 @@ curve = SubResource("Curve2D_p11o7")
 position = Vector2(72, 0)
 
 [node name="Flower" parent="Flowers" index="0" unique_id=1404235280 instance=ExtResource("6_msn23")]
-position = Vector2(4296, -152)
-flower_type = "tulip"
+position = Vector2(4299, -150)
 
 [node name="Flower2" parent="Flowers" index="1" unique_id=805705353 instance=ExtResource("6_msn23")]
 position = Vector2(208, 72)
-flower_type = "tulip"
 
 [node name="Flower3" parent="Flowers" index="2" unique_id=211238034 instance=ExtResource("6_msn23")]
 position = Vector2(792, 72)
-flower_type = "tulip"
 
 [node name="Flower4" parent="Flowers" index="3" unique_id=1831163513 instance=ExtResource("6_msn23")]
-position = Vector2(1024, 66)
-flower_type = "tulip"
+position = Vector2(1020, 72)
 
 [node name="Flower5" parent="Flowers" index="4" unique_id=444083433 instance=ExtResource("6_msn23")]
 position = Vector2(1600, 24)
-flower_type = "tulip"
 
 [node name="Flower6" parent="Flowers" index="5" unique_id=956361827 instance=ExtResource("6_msn23")]
-position = Vector2(1952, -216)
-flower_type = "tulip"
+position = Vector2(1964, -216)
 
 [node name="Flower7" parent="Flowers" index="6" unique_id=861842561 instance=ExtResource("6_msn23")]
-position = Vector2(2568, -216)
-flower_type = "tulip"
+position = Vector2(2568, -212)
 
 [node name="Flower8" parent="Flowers" index="7" unique_id=693230314 instance=ExtResource("6_msn23")]
 position = Vector2(3064, -216)
-flower_type = "tulip"
 
 [node name="Flower9" parent="Flowers" index="8" unique_id=91231244 instance=ExtResource("6_msn23")]
 position = Vector2(3368, -216)
-flower_type = "tulip"
 
 [node name="Flower10" parent="Flowers" index="9" unique_id=563710930 instance=ExtResource("6_msn23")]
 position = Vector2(3624, 8)
-flower_type = "tulip"
 
 [node name="Flower11" parent="Flowers" index="10" unique_id=1475213091 instance=ExtResource("6_msn23")]
-position = Vector2(4616, -72)
-flower_type = "tulip"
+position = Vector2(4616, -71)
 
 [node name="Flower12" parent="Flowers" index="11" unique_id=1822570133 instance=ExtResource("6_msn23")]
-position = Vector2(5560, -72)
-flower_type = "tulip"
+position = Vector2(5561, -70)
 
 [node name="Flower13" parent="Flowers" index="12" unique_id=732174335 instance=ExtResource("6_msn23")]
-position = Vector2(5840, -72)
-flower_type = "tulip"
+position = Vector2(5847, -70)
 
 [node name="Flower14" parent="Flowers" index="13" unique_id=1800340474 instance=ExtResource("6_msn23")]
-position = Vector2(6568, -73)
-flower_type = "tulip"
+position = Vector2(6575, -70)
 
 [node name="TraverseAreas" parent="." index="12" unique_id=1252691293]
+visible = false
 position = Vector2(96, -1)
 
 [node name="TraverseArea" parent="TraverseAreas" index="0" unique_id=896814496 instance=ExtResource("8_0ufq0")]
@@ -379,47 +366,50 @@ position = Vector2(5120, -143)
 position = Vector2(160, 8)
 shape = SubResource("RectangleShape2D_n5733")
 
-[node name="DialogueTriggerZone" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="0" unique_id=117304563 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZones" parent="." index="13" unique_id=1542699451]
+visible = false
+
+[node name="DialogueTriggerZone" parent="DialogueTriggerZones" index="0" unique_id=117304563 instance=ExtResource("13_xl8b6")]
 position = Vector2(48, -28)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_7ukhm"), SubResource("Resource_n40mh"), SubResource("Resource_3pfo6"), SubResource("Resource_iusbg")])
 
-[node name="DialogueTriggerZone2" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="1" unique_id=224339892 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone2" parent="DialogueTriggerZones" index="1" unique_id=224339892 instance=ExtResource("13_xl8b6")]
 position = Vector2(240, -28)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_xl8b6")])
 
-[node name="DialogueTriggerZone3" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="2" unique_id=118124725 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone3" parent="DialogueTriggerZones" index="2" unique_id=118124725 instance=ExtResource("13_xl8b6")]
 position = Vector2(448, -28)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_ys1tx"), SubResource("Resource_ttsc2")])
 
-[node name="DialogueTriggerZone4" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="3" unique_id=1203347928 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone4" parent="DialogueTriggerZones" index="3" unique_id=1203347928 instance=ExtResource("13_xl8b6")]
 position = Vector2(1120, -24)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_lbrap"), SubResource("Resource_xai42"), SubResource("Resource_c8jce")])
 
-[node name="DialogueTriggerZone5" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="4" unique_id=1547878063 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone5" parent="DialogueTriggerZones" index="4" unique_id=1547878063 instance=ExtResource("13_xl8b6")]
 position = Vector2(1888, -72)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_5cg6o"), SubResource("Resource_u0xoj")])
 
-[node name="DialogueTriggerZone6" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="5" unique_id=1115685519 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone6" parent="DialogueTriggerZones" index="5" unique_id=1115685519 instance=ExtResource("13_xl8b6")]
 position = Vector2(2808, -312)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_p11o7")])
 
-[node name="DialogueTriggerZone7" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="6" unique_id=427316106 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone7" parent="DialogueTriggerZones" index="6" unique_id=427316106 instance=ExtResource("13_xl8b6")]
 position = Vector2(3992, -88)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_klwya"), SubResource("Resource_j7vlb"), SubResource("Resource_g3rwo")])
 
-[node name="DialogueTriggerZone8" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="7" unique_id=320912863 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone8" parent="DialogueTriggerZones" index="7" unique_id=320912863 instance=ExtResource("13_xl8b6")]
 position = Vector2(4824, -168)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_sxlx6"), SubResource("Resource_wu28u")])
 
-[node name="DialogueTriggerZone9" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="8" unique_id=303113486 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone9" parent="DialogueTriggerZones" index="8" unique_id=303113486 instance=ExtResource("13_xl8b6")]
 position = Vector2(5168, -168)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_citrs"), SubResource("Resource_xb627")])
 
-[node name="DialogueTriggerZone10" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="9" unique_id=219892178 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone10" parent="DialogueTriggerZones" index="9" unique_id=219892178 instance=ExtResource("13_xl8b6")]
 position = Vector2(6184, -168)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_me1nw")])
 
-[node name="DialogueTriggerZone11" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="10" unique_id=1554077350 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone11" parent="DialogueTriggerZones" index="10" unique_id=1554077350 instance=ExtResource("13_xl8b6")]
 position = Vector2(6800, -168)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_bpkbw"), SubResource("Resource_3v4sq")])
 
@@ -431,6 +421,7 @@ position = Vector2(11, 0)
 shape = SubResource("RectangleShape2D_l87sl")
 
 [node name="Extras" type="Node2D" parent="." index="16" unique_id=1364719091]
+visible = false
 
 [node name="Pines" type="Node2D" parent="Extras" index="0" unique_id=615800276]
 
