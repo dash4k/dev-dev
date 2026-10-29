@@ -6,12 +6,22 @@
 [ext_resource type="PackedScene" uid="uid://rb7yijh72xbv" path="res://Assets/Scenes/reset_position_cooldown_progress_bar.tscn" id="3_l5nkk"]
 [ext_resource type="PackedScene" uid="uid://cfa503a1plpv4" path="res://Assets/Scenes/health_bar.tscn" id="5_l5nkk"]
 [ext_resource type="PackedScene" uid="uid://dbt1i7h5bv83i" path="res://Assets/Scenes/boss_health_bar.tscn" id="6_vy1te"]
+[ext_resource type="Texture2D" uid="uid://cx77h1ns0u0yy" path="res://Assets/Sprites/Flowers/carnation.png" id="7_3xphj"]
+[ext_resource type="FontFile" uid="uid://bf88srmbu2ifn" path="res://Assets/Fonts/Kenney High.ttf" id="8_vfeuk"]
+[ext_resource type="Texture2D" uid="uid://cg4gm0b84irfp" path="res://Assets/Sprites/Flowers/tulip.png" id="9_iyu3e"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vy1te"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5733"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w41u0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l87sl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n5733"]
+font = ExtResource("8_vfeuk")
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
 
 [node name="HUD" type="Control" unique_id=1188939913 groups=["hud"]]
 layout_mode = 3
@@ -106,5 +116,48 @@ vertical_alignment = 1
 
 [node name="BossHealthBar" parent="." unique_id=1483348088 instance=ExtResource("6_vy1te")]
 layout_mode = 1
+
+[node name="FlowersCounter" type="Panel" parent="." unique_id=1695282181]
+texture_filter = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 45.0
+offset_bottom = 45.0
+scale = Vector2(0.7, 0.7)
+theme_override_styles/panel = SubResource("StyleBoxEmpty_l87sl")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="FlowersCounter" unique_id=530709691]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 51.0
+scale = Vector2(0.8, 0.8)
+theme_override_constants/separation = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FlowersCounter/VBoxContainer" unique_id=136782625]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="FlowersCounter/VBoxContainer/HBoxContainer" unique_id=1518209715]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+texture = ExtResource("7_3xphj")
+
+[node name="CarnationsCount" type="Label" parent="FlowersCounter/VBoxContainer/HBoxContainer" unique_id=751024660]
+layout_mode = 2
+text = "10/40"
+label_settings = SubResource("LabelSettings_n5733")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="FlowersCounter/VBoxContainer" unique_id=440563554]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="FlowersCounter/VBoxContainer/HBoxContainer2" unique_id=978534914]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+texture = ExtResource("9_iyu3e")
+
+[node name="TulipsCount" type="Label" parent="FlowersCounter/VBoxContainer/HBoxContainer2" unique_id=1615502151]
+layout_mode = 2
+text = "10/40"
+label_settings = SubResource("LabelSettings_n5733")
 
 [connection signal="timeout" from="Timers/HealthBarTimer" to="." method="_on_health_bar_timer_timeout"]
