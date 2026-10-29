@@ -1,6 +1,6 @@
 extends Node
 
-var starting_area := 1
+var starting_area := 3
 var current_area := 1
 var area_path := "res://Assets/Scenes/Areas/"
 
@@ -75,6 +75,10 @@ func add_dialogues(zone: Area2D, dialogues: Array[DialogueLine]) -> void:
 		else:
 			game.dialogue_box.add_dialogue(dialogue.name, dialogue.text)
 	zone.queue_free()
+
+
+func add_dialogue(character_name: String, dialogue: String) -> void:
+	game.dialogue_box.add_dialogue(character_name, dialogue)
 
 
 func active_dialogue() -> bool:
