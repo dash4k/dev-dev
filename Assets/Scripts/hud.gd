@@ -8,6 +8,8 @@ extends Control
 @onready var health_bar_timer: Timer = $Timers/HealthBarTimer
 @onready var fps_label: RichTextLabel = $FPS/FPSLabel
 @onready var boss_health_bar: Control = $BossHealthBar
+@onready var carnations_count: Label = $FlowersCounter/VBoxContainer/HBoxContainer/CarnationsCount
+@onready var tulips_count: Label = $FlowersCounter/VBoxContainer/HBoxContainer2/TulipsCount
 
 var cooldown_bars: Dictionary = {}
 
@@ -147,3 +149,18 @@ func _on_boss_health_change(health: float) -> void:
 
 func _on_boss_death() -> void:
 	boss_health_bar.visible = false
+
+
+func initialize_flowers_count() -> void:
+	carnations_count.text = str(GameManager.carnation) + "/" + str(GameManager.max_carnation)
+	tulips_count.text = str(GameManager.tulip) + "/" + str(GameManager.max_tulip)
+
+
+func update_flowers_count(flower: String) -> void:
+	match flower.to_lower():
+		"carnation":
+			carnations_count.text = str(GameManager.carnation) + "/" + str(GameManager.max_carnation)
+		"tulip":
+			tulips_count.text = str(GameManager.tulip) + "/" + str(GameManager.max_tulip)
+		_:
+			return
