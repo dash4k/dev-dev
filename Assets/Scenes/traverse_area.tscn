@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://b0nj7j3wlvryc"]
 
 [ext_resource type="Script" uid="uid://dw0jffpegr6ct" path="res://Assets/Scripts/traverse_area.gd" id="1_7xosa"]
+[ext_resource type="PackedScene" uid="uid://cfjc87gg5keig" path="res://Assets/Scenes/arrow_hint_horizontal.tscn" id="2_fbjpr"]
 
 [node name="TraverseArea" type="Area2D" unique_id=896814496 groups=["traverse_area"]]
 collision_layer = 256
-collision_mask = 0
+collision_mask = 2
 script = ExtResource("1_7xosa")
+
+[node name="ArrowHintHorizontal" parent="." unique_id=1610421799 instance=ExtResource("2_fbjpr")]
+clip_contents = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
