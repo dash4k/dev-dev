@@ -1,6 +1,6 @@
 extends Node
 
-var starting_area := 3
+var starting_area := 1
 var current_area := 1
 var area_path := "res://Assets/Scenes/Areas/"
 
