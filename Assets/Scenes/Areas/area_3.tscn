@@ -434,7 +434,6 @@ position = Vector2(91, 48)
 shape = SubResource("RectangleShape2D_n5733")
 
 [node name="Extras" type="Node2D" parent="." index="16" unique_id=641375793]
-visible = false
 
 [node name="Pine" parent="Extras" index="0" unique_id=51715773 instance=ExtResource("9_xt6n6")]
 position = Vector2(1840, -81)
