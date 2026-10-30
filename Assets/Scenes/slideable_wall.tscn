@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://vjyxr74kve1h"]
 
 [ext_resource type="Script" uid="uid://ckauyujsx1kfv" path="res://Assets/Scripts/slideable_wall.gd" id="1_w1ygy"]
+[ext_resource type="PackedScene" uid="uid://bikhw40w6vnjk" path="res://Assets/Scenes/arrow_hint_down.tscn" id="2_hiun3"]
 
 [node name="SlideWall" type="Area2D" unique_id=480824707 groups=["slide_walls"]]
 collision_layer = 128
-collision_mask = 0
+collision_mask = 2
 script = ExtResource("1_w1ygy")
+
+[node name="ArrowHintDown" parent="." unique_id=1953878364 instance=ExtResource("2_hiun3")]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
