@@ -20,7 +20,7 @@
 [ext_resource type="TileSet" uid="uid://4el04bw3giic" path="res://Assets/Treses/foreground-background_tile_set.tres" id="18_c8jce"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nlyig"]
-size = Vector2(20, 249)
+size = Vector2(30, 249)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w41u0"]
 size = Vector2(20, 288)
@@ -216,6 +216,7 @@ position = Vector2(-31, 623)
 [node name="Ladder1" type="Node" parent="Ladders" parent_id_path=PackedInt32Array(2097885529) index="0" unique_id=819282630]
 
 [node name="Ladder" parent="Ladders/Ladder1" index="0" unique_id=1038917034 instance=ExtResource("2_8wi1m")]
+visible = true
 position = Vector2(1960, -88)
 climb_type = "right"
 
@@ -230,7 +231,8 @@ climb_type = "right"
 [node name="Ladder2" type="Node" parent="Ladders" parent_id_path=PackedInt32Array(2097885529) index="1" unique_id=890596787]
 
 [node name="Ladder" parent="Ladders/Ladder2" index="0" unique_id=480824707 instance=ExtResource("2_8wi1m")]
-position = Vector2(3496, -93)
+visible = true
+position = Vector2(3498, -93)
 climb_type = "left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ladders/Ladder2/Ladder" index="0" unique_id=719850515]
@@ -356,7 +358,6 @@ position = Vector2(5847, -70)
 position = Vector2(6575, -70)
 
 [node name="TraverseAreas" parent="." index="12" unique_id=1252691293]
-visible = false
 position = Vector2(96, -1)
 
 [node name="TraverseArea" parent="TraverseAreas" index="0" unique_id=896814496 instance=ExtResource("8_0ufq0")]
@@ -366,50 +367,47 @@ position = Vector2(5120, -143)
 position = Vector2(160, 8)
 shape = SubResource("RectangleShape2D_n5733")
 
-[node name="DialogueTriggerZones" parent="." index="13" unique_id=1542699451]
-visible = false
-
-[node name="DialogueTriggerZone" parent="DialogueTriggerZones" index="0" unique_id=117304563 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="0" unique_id=117304563 instance=ExtResource("13_xl8b6")]
 position = Vector2(48, -28)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_7ukhm"), SubResource("Resource_n40mh"), SubResource("Resource_3pfo6"), SubResource("Resource_iusbg")])
 
-[node name="DialogueTriggerZone2" parent="DialogueTriggerZones" index="1" unique_id=224339892 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone2" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="1" unique_id=224339892 instance=ExtResource("13_xl8b6")]
 position = Vector2(240, -28)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_xl8b6")])
 
-[node name="DialogueTriggerZone3" parent="DialogueTriggerZones" index="2" unique_id=118124725 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone3" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="2" unique_id=118124725 instance=ExtResource("13_xl8b6")]
 position = Vector2(448, -28)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_ys1tx"), SubResource("Resource_ttsc2")])
 
-[node name="DialogueTriggerZone4" parent="DialogueTriggerZones" index="3" unique_id=1203347928 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone4" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="3" unique_id=1203347928 instance=ExtResource("13_xl8b6")]
 position = Vector2(1120, -24)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_lbrap"), SubResource("Resource_xai42"), SubResource("Resource_c8jce")])
 
-[node name="DialogueTriggerZone5" parent="DialogueTriggerZones" index="4" unique_id=1547878063 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone5" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="4" unique_id=1547878063 instance=ExtResource("13_xl8b6")]
 position = Vector2(1888, -72)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_5cg6o"), SubResource("Resource_u0xoj")])
 
-[node name="DialogueTriggerZone6" parent="DialogueTriggerZones" index="5" unique_id=1115685519 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone6" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="5" unique_id=1115685519 instance=ExtResource("13_xl8b6")]
 position = Vector2(2808, -312)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_p11o7")])
 
-[node name="DialogueTriggerZone7" parent="DialogueTriggerZones" index="6" unique_id=427316106 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone7" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="6" unique_id=427316106 instance=ExtResource("13_xl8b6")]
 position = Vector2(3992, -88)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_klwya"), SubResource("Resource_j7vlb"), SubResource("Resource_g3rwo")])
 
-[node name="DialogueTriggerZone8" parent="DialogueTriggerZones" index="7" unique_id=320912863 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone8" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="7" unique_id=320912863 instance=ExtResource("13_xl8b6")]
 position = Vector2(4824, -168)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_sxlx6"), SubResource("Resource_wu28u")])
 
-[node name="DialogueTriggerZone9" parent="DialogueTriggerZones" index="8" unique_id=303113486 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone9" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="8" unique_id=303113486 instance=ExtResource("13_xl8b6")]
 position = Vector2(5168, -168)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_citrs"), SubResource("Resource_xb627")])
 
-[node name="DialogueTriggerZone10" parent="DialogueTriggerZones" index="9" unique_id=219892178 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone10" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="9" unique_id=219892178 instance=ExtResource("13_xl8b6")]
 position = Vector2(6184, -168)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_me1nw")])
 
-[node name="DialogueTriggerZone11" parent="DialogueTriggerZones" index="10" unique_id=1554077350 instance=ExtResource("13_xl8b6")]
+[node name="DialogueTriggerZone11" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="10" unique_id=1554077350 instance=ExtResource("13_xl8b6")]
 position = Vector2(6800, -168)
 dialogues = Array[ExtResource("14_ys1tx")]([SubResource("Resource_bpkbw"), SubResource("Resource_3v4sq")])
 
@@ -421,7 +419,6 @@ position = Vector2(11, 0)
 shape = SubResource("RectangleShape2D_l87sl")
 
 [node name="Extras" type="Node2D" parent="." index="16" unique_id=1364719091]
-visible = false
 
 [node name="Pines" type="Node2D" parent="Extras" index="0" unique_id=615800276]
 

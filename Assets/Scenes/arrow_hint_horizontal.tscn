@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cfjc87gg5keig"]
+
+[ext_resource type="Script" uid="uid://dqvmn5n8hxsst" path="res://Assets/Scripts/arrow_hint_horizontal.gd" id="1_8n7ev"]
+[ext_resource type="Texture2D" uid="uid://dmxkldofxf3qc" path="res://Assets/Sprites/UI/Arrows/Arrow.png" id="2_vjdao"]
+
+[node name="ArrowHintHorizontal" type="Control" unique_id=1610421799]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_8n7ev")
+arrow_texture = ExtResource("2_vjdao")

@@ -389,12 +389,13 @@ func _on_roll_timer_timeout() -> void:
 
 
 func _on_sword_hitboxes_body_entered(body: Node2D) -> void:
-	var damage = 10 if attack_1 else 5
-	var sword_knockback = 150 if attack_1 else 100
+	var damage = 10.0 if attack_1 else 5.0
+	var sword_knockback = 150.0 if attack_1 else 100.0
+	var bonus_damage := 15.0 * GameManager.carnation + 10.0 * GameManager.tulip
 	if body.is_in_group("enemies"):
-		body.take_damage(damage, global_position, sword_knockback)
+		body.take_damage(damage + bonus_damage, global_position, sword_knockback)
 	elif body.is_in_group("boss"):
-		body.take_damage(damage)
+		body.take_damage(damage + bonus_damage)
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:

@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://b4gvpj8ua3ogp"]
 
 [ext_resource type="Script" uid="uid://ns1yfnxyrqn6" path="res://Assets/Scripts/ladder.gd" id="1_jofnh"]
+[ext_resource type="PackedScene" uid="uid://ceneqi6ncais6" path="res://Assets/Scenes/arrow_hint_vertical.tscn" id="2_atbia"]
 
 [node name="Ladder" type="Area2D" unique_id=480824707 groups=["ladders"]]
+visible = false
 collision_layer = 32
-collision_mask = 32
+collision_mask = 2
 script = ExtResource("1_jofnh")
+
+[node name="ArrowHintVertical" parent="." unique_id=1343398500 instance=ExtResource("2_atbia")]
+clip_contents = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

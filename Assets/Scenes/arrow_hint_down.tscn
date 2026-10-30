@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bikhw40w6vnjk"]
+
+[ext_resource type="Script" uid="uid://cp066kclke6br" path="res://Assets/Scripts/arrow_hint_down.gd" id="1_tlsrc"]
+[ext_resource type="Texture2D" uid="uid://dmxkldofxf3qc" path="res://Assets/Sprites/UI/Arrows/Arrow.png" id="2_u3gv1"]
+
+[node name="ArrowHintDown" type="Control" unique_id=1953878364]
+custom_minimum_size = Vector2(12, 0)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 12.0
+script = ExtResource("1_tlsrc")
+arrow_texture = ExtResource("2_u3gv1")
