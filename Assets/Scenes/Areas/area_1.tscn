@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://byhn8mft3ivv4"]
 
 [ext_resource type="PackedScene" uid="uid://b4c88rk46qay6" path="res://Assets/Scenes/area_template.tscn" id="1_uidp5"]
+[ext_resource type="Script" uid="uid://c20rhsb28xu7c" path="res://Assets/Scripts/area_1.gd" id="2_5cg6o"]
 [ext_resource type="PackedScene" uid="uid://b4gvpj8ua3ogp" path="res://Assets/Scenes/ladder.tscn" id="2_8wi1m"]
 [ext_resource type="PackedScene" uid="uid://de5sp84qj4kse" path="res://Assets/Scenes/ledge_top.tscn" id="3_7fk0h"]
 [ext_resource type="PackedScene" uid="uid://bme845l3odtr4" path="res://Assets/Scenes/area_start_position.tscn" id="3_pnluw"]
@@ -16,6 +17,7 @@
 [ext_resource type="Script" uid="uid://b4teuu7vbmney" path="res://Assets/Scripts/dialogue_line.gd" id="14_ys1tx"]
 [ext_resource type="PackedScene" uid="uid://cpk2y2oygdxrb" path="res://Assets/Scenes/bushes.tscn" id="15_ys1tx"]
 [ext_resource type="PackedScene" uid="uid://bybq6uu4utivv" path="res://Assets/Scenes/pine.tscn" id="16_ttsc2"]
+[ext_resource type="AudioStream" uid="uid://bjsjoj1tldpg" path="res://Assets/SFX/Musics/Goofball.wav" id="17_c8jce"]
 [ext_resource type="PackedScene" uid="uid://bcdie8r3kkhgr" path="res://Assets/Scenes/tile.tscn" id="17_xai42"]
 [ext_resource type="TileSet" uid="uid://4el04bw3giic" path="res://Assets/Treses/foreground-background_tile_set.tres" id="18_c8jce"]
 
@@ -24,20 +26,6 @@ size = Vector2(30, 249)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w41u0"]
 size = Vector2(20, 288)
-
-[sub_resource type="Curve2D" id="Curve2D_xai42"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46)
-}
-point_count = 2
-
-[sub_resource type="Curve2D" id="Curve2D_c8jce"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46)
-}
-point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_5cg6o"]
 resource_local_to_scene = true
@@ -54,6 +42,20 @@ _data = {
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_p11o7"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_klwya"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_j7vlb"]
 resource_local_to_scene = true
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46)
@@ -183,7 +185,8 @@ metadata/_custom_type_script = "uid://b4teuu7vbmney"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l87sl"]
 size = Vector2(24, 82)
 
-[node name="AreaTemplate" unique_id=1981788532 instance=ExtResource("1_uidp5")]
+[node name="Area1" unique_id=1981788532 instance=ExtResource("1_uidp5")]
+script = ExtResource("2_5cg6o")
 metadata/_edit_horizontal_guides_ = [75.0, 10.0]
 
 [node name="Parallax1" parent="." index="0" unique_id=6991563 instance=ExtResource("3_ys1tx")]
@@ -290,27 +293,27 @@ retract_together = true
 [node name="SpikeWall" parent="SpikeWalls/SpikeWallController" index="1" unique_id=296181038 instance=ExtResource("8_pnluw")]
 position = Vector2(6280, -58)
 rotation = 3.1415927
-curve = SubResource("Curve2D_xai42")
+curve = SubResource("Curve2D_5cg6o")
 
 [node name="SpikeWall2" parent="SpikeWalls/SpikeWallController" index="2" unique_id=1245319839 instance=ExtResource("8_pnluw")]
 position = Vector2(6300, -58)
 rotation = 3.1415927
-curve = SubResource("Curve2D_c8jce")
+curve = SubResource("Curve2D_u0xoj")
 
 [node name="SpikeWall3" parent="SpikeWalls/SpikeWallController" index="3" unique_id=1440797562 instance=ExtResource("8_pnluw")]
 position = Vector2(6320, -58)
 rotation = 3.1415927
-curve = SubResource("Curve2D_5cg6o")
+curve = SubResource("Curve2D_p11o7")
 
 [node name="SpikeWall4" parent="SpikeWalls/SpikeWallController" index="4" unique_id=1384631934 instance=ExtResource("8_pnluw")]
 position = Vector2(6340, -58)
 rotation = 3.1415927
-curve = SubResource("Curve2D_u0xoj")
+curve = SubResource("Curve2D_klwya")
 
 [node name="SpikeWall5" parent="SpikeWalls/SpikeWallController" index="5" unique_id=790399769 instance=ExtResource("8_pnluw")]
 position = Vector2(6360, -58)
 rotation = 3.1415927
-curve = SubResource("Curve2D_p11o7")
+curve = SubResource("Curve2D_j7vlb")
 
 [node name="Flowers" parent="." index="10" unique_id=538119190]
 position = Vector2(72, 0)
@@ -417,6 +420,10 @@ position = Vector2(6896, 184)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaExit" index="0" unique_id=1362518252]
 position = Vector2(11, 0)
 shape = SubResource("RectangleShape2D_l87sl")
+
+[node name="BackGroundMusic" parent="." index="15" unique_id=1117408590]
+stream = ExtResource("17_c8jce")
+autoplay = false
 
 [node name="Extras" type="Node2D" parent="." index="16" unique_id=1364719091]
 
