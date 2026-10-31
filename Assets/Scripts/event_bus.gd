@@ -29,3 +29,9 @@ signal dialogue_started()
 
 @warning_ignore("unused_signal")
 signal dialogue_ended()
+
+@warning_ignore("unused_signal")
+signal cutscene_walk_ended()
+
+@warning_ignore("unused_signal")
+signal cutscene_action_ended()
