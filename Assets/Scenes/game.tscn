@@ -34,6 +34,9 @@ layer = 0
 
 [node name="GameOver" parent="GameOverLayer" unique_id=730230431 instance=ExtResource("4_hni1o")]
 
+[node name="CreditLayer" type="CanvasLayer" parent="." unique_id=1672851916]
+layer = 0
+
 [node name="Player" parent="." unique_id=1397218673 instance=ExtResource("1_pfbgl")]
 z_index = 2
 position = Vector2(967, -55)
