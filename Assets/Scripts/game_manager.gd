@@ -2,6 +2,7 @@ extends Node
 
 var starting_area := 1
 var current_area := 1
+var ending_area := 4
 var area_path := "res://Assets/Scenes/Areas/"
 
 var reloading := false
@@ -58,6 +59,14 @@ func load_area(area_number: int) -> void:
 	var instance := scene.instantiate()
 	game.area_container.add_child(instance)
 
+	if current_area == ending_area:
+		game.player.process_mode = Node.PROCESS_MODE_DISABLED
+		game.player.visible = false
+		game.player.camera.enabled = false
+		var end_cam := instance.get_node("EndingCamera") as Camera2D
+		end_cam.make_current()
+		game.hide_hud()
+
 	game.player.teleport_to_spawn_point()
 	reloading = false
 
@@ -109,3 +118,7 @@ func restart_level() -> void:
 
 func toggle_new_game() -> void:
 	new_game = true
+
+
+func toggle_credit() -> void:
+	game.show_credit_layer()
