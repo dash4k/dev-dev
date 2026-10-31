@@ -380,7 +380,7 @@ metadata/_custom_type_script = "uid://b4teuu7vbmney"
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n5733"]
 size = Vector2(202, 160)
 
-[node name="AreaTemplate" unique_id=1981788532 instance=ExtResource("1_2eamy")]
+[node name="Area3" unique_id=1981788532 instance=ExtResource("1_2eamy")]
 script = ExtResource("2_cxcjk")
 metadata/_edit_horizontal_guides_ = [74.0]
 metadata/_edit_vertical_guides_ = [0.0, 4480.0]
