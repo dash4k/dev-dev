@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dbpf5hr7qc61b" path="res://Assets/Sprites/World/Background 3/mountains.png" id="5_xqxek"]
 [ext_resource type="Texture2D" uid="uid://b1aql4bqofuci" path="res://Assets/Sprites/World/Background 3/trees.png" id="6_slvc3"]
 
-[node name="Parallax1" type="Node2D" unique_id=149935544]
+[node name="Parallax3" type="Node2D" unique_id=149935544]
 process_thread_group = 2
 process_thread_group_order = 0
 process_thread_messages = 0
