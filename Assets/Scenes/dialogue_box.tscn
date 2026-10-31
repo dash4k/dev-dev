@@ -60,6 +60,44 @@ region = Rect2(384, 0, 48, 35)
 atlas = ExtResource("2_5sxsw")
 region = Rect2(432, 0, 48, 35)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_5sxsw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_td03f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gid4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xefv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucnjt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afm2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e77fa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrrji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46625")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vn2qo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_scv1l")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_faius"]
 animations = [{
 "frames": [{
@@ -211,6 +249,14 @@ theme_override_constants/separation = 0
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_n5733")
+
+[node name="DevIcon" type="AnimatedSprite2D" parent="DialoguePanel/HBoxContainer/Panel2" unique_id=541770999]
+visible = false
+position = Vector2(-5, -7)
+scale = Vector2(1.2857146, 1.2857145)
+sprite_frames = SubResource("SpriteFrames_5sxsw")
+autoplay = "default"
+centered = false
 
 [node name="MainCharacterIcon" type="AnimatedSprite2D" parent="DialoguePanel/HBoxContainer/Panel2" unique_id=857896921]
 visible = false

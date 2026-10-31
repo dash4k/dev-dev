@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bnjv3lkfisygd"]
+
+[ext_resource type="Texture2D" uid="uid://7aw218l46lvd" path="res://Assets/Sprites/World/Background 4/myst.png" id="1_pxtiv"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q5xtn"]
+load_path = "res://.godot/imported/sky.png-612f56a51eb29243eb21367498764a36.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aefh6"]
+load_path = "res://.godot/imported/far-mountains.png-6aa0fc1cc2403286eb52117ee3e40836.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_syo8p"]
+load_path = "res://.godot/imported/far-trees.png-3f0d1ec462ebf76db59762926fcabf11.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ji2gc"]
+load_path = "res://.godot/imported/middle-mountains.png-aef367f896c929f6d58f7dc5c6fe84fd.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m4ju5"]
+load_path = "res://.godot/imported/near-trees.png-a404c61cedc6133cf1ad9df0a59ff0f3.ctex"
+
+[node name="Parallax4" type="Node2D" unique_id=514004630]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1714777730]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(160, 84)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1922250745]
+texture = SubResource("CompressedTexture2D_q5xtn")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1193022203]
+scroll_scale = Vector2(0.1, 0.1)
+scroll_offset = Vector2(160, 84)
+repeat_size = Vector2(320, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1886293642]
+position = Vector2(319, -1)
+texture = SubResource("CompressedTexture2D_aefh6")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1787945409]
+scroll_scale = Vector2(0.2, 0.2)
+scroll_offset = Vector2(160, 84)
+repeat_size = Vector2(320, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1047277407]
+position = Vector2(319, -1)
+texture = SubResource("CompressedTexture2D_syo8p")
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=1235185310]
+scroll_scale = Vector2(0.3, 0.3)
+scroll_offset = Vector2(160, 84)
+repeat_size = Vector2(320, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=209166898]
+position = Vector2(319, -1)
+texture = SubResource("CompressedTexture2D_ji2gc")
+
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=790853821]
+scroll_scale = Vector2(0.4, 0.4)
+scroll_offset = Vector2(160, 84)
+repeat_size = Vector2(320, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=950668396]
+position = Vector2(319, -1)
+texture = ExtResource("1_pxtiv")
+
+[node name="Parallax2D6" type="Parallax2D" parent="." unique_id=205516555]
+scroll_scale = Vector2(0.5, 0.5)
+scroll_offset = Vector2(160, 84)
+repeat_size = Vector2(320, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D6" unique_id=142351451]
+position = Vector2(319, -1)
+texture = SubResource("CompressedTexture2D_m4ju5")

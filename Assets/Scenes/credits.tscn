@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cwgc41l4xrpny"]
+
+[ext_resource type="Script" uid="uid://bas6b4pmgcfex" path="res://Assets/Scripts/credits.gd" id="1_u8ubb"]
+[ext_resource type="FontFile" uid="uid://c4fbg5kk7ul1d" path="res://Assets/Fonts/Kenney Rocket Square.ttf" id="2_lj8af"]
+[ext_resource type="FontFile" uid="uid://c68fqy2smjk54" path="res://Assets/Fonts/Kenney Pixel.ttf" id="3_0la8h"]
+[ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="4_l20o5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0la8h"]
+font = ExtResource("2_lj8af")
+font_size = 12
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_n5733"]
+font = ExtResource("3_0la8h")
+
+[sub_resource type="LabelSettings" id="LabelSettings_l20o5"]
+font = ExtResource("4_l20o5")
+font_size = 4
+
+[node name="Credits" type="Control" unique_id=847983449]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u8ubb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=126244313]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Scroll" type="Control" parent="." unique_id=1464460539]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Scroll" unique_id=1823765152]
+layout_mode = 1
+offset_right = 183.0
+offset_bottom = 159.0
+theme_override_constants/separation = 40
+
+[node name="Title" type="Label" parent="Scroll/VBoxContainer" unique_id=120332855]
+layout_mode = 2
+text = "DEV's Flower
+adventure"
+label_settings = SubResource("LabelSettings_0la8h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Scroll/VBoxContainer" unique_id=1029780921]
+layout_mode = 2
+
+[node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer" unique_id=1892744558]
+layout_mode = 2
+text = "anyelir biru studio"
+label_settings = SubResource("LabelSettings_0la8h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer" unique_id=471194134]
+layout_mode = 2
+text = "@Dash4K"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Scroll/VBoxContainer" unique_id=276086384]
+layout_mode = 2
+text = "I love you so much Dev ❤︎"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="SkipLabel" type="Label" parent="." unique_id=2076076727]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Press esc to skip....."
+label_settings = SubResource("LabelSettings_l20o5")
+
+[node name="Timer" type="Timer" parent="." unique_id=543005097]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

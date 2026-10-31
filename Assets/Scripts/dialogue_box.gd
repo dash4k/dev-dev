@@ -10,6 +10,7 @@ var tween: Tween
 @onready var end: Label = $DialoguePanel/HBoxContainer/Panel/End
 @onready var main_character_icon: AnimatedSprite2D = $DialoguePanel/HBoxContainer/Panel2/MainCharacterIcon
 @onready var knight_icon: AnimatedSprite2D = $DialoguePanel/HBoxContainer/Panel2/KnightIcon
+@onready var dev_icon: AnimatedSprite2D = $DialoguePanel/HBoxContainer/Panel2/DevIcon
 
 enum State {
 	READY,
@@ -56,15 +57,23 @@ func hide_dialogue() -> void:
 
 func match_dialogue(character: String) -> void:
 	match character:
+		"Dev":
+			dev_icon.visible = true
+			main_character_icon.visible = false
+			knight_icon.visible = false
+			character_name.text = "Dev"
 		"MainCharacter":
+			dev_icon.visible = false
 			main_character_icon.visible = true
 			knight_icon.visible = false
 			character_name.text = "De"
 		"Knight":
+			dev_icon.visible = false
 			main_character_icon.visible = false
 			knight_icon.visible = true
 			character_name.text = "Wong Ireng"
 		_:
+			dev_icon.visible = false
 			main_character_icon.visible = false
 			knight_icon.visible = false
 			character_name.text = ""

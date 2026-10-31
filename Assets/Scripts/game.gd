@@ -11,6 +11,7 @@ extends Node2D
 @onready var dialogue_layer: CanvasLayer = $DialogueLayer
 @onready var dialogue_box: Control = $DialogueLayer/DialogueBox
 @onready var hint_box: Control = $HintLayer/HintBox
+@onready var credit_layer: CanvasLayer = $CreditLayer
 
 
 func _ready() -> void:
@@ -38,3 +39,9 @@ func show_hud() -> void:
 func hide_hint() -> void:
 	hint_box.panel.hide()
 	hint_box.empty_hint()
+
+
+func show_credit_layer() -> void:
+	credit_layer.layer += 2
+	var credits = preload("res://Assets/Scenes/credits.tscn").instantiate()
+	credit_layer.add_child(credits)

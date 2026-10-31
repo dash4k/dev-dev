@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bmioghwma7b4i"]
+
+[ext_resource type="Script" uid="uid://cum141y4brui3" path="res://Assets/Scripts/state_machine/stateMachine.gd" id="1_jc4gk"]
+[ext_resource type="Script" uid="uid://bm17o4y1y7tjf" path="res://Assets/Scripts/cutscene_character.gd" id="1_nt4tw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5733"]
+
+[node name="CutsceneCharacter" type="CharacterBody2D" unique_id=325471466]
+collision_layer = 2
+script = ExtResource("1_nt4tw")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1400539941 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_jc4gk")
+initial_state = NodePath("")
+metadata/_custom_type_script = "uid://cum141y4brui3"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2056353740]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=410281054]
+sprite_frames = SubResource("SpriteFrames_n5733")
