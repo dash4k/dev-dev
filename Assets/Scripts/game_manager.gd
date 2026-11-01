@@ -1,9 +1,9 @@
 extends Node
 
+const MIN_LOADING_TIME: float = 0.5
 var starting_area := 1
 var current_area := 1
 var ending_area := 4
-var area_path := "res://Assets/Scenes/Areas/"
 
 var reloading := false
 var game_over := false
@@ -46,11 +46,17 @@ func load_area(area_number: int) -> void:
 	if not game.area_container or not game.player or not game.hud:
 		return
 	reloading = true
+	game.player.process_mode = Node.PROCESS_MODE_DISABLED
+	game.show_loading_layer()
 
-	var full_path: String = area_path + "area_" + str(area_number) + ".tscn"
-	var scene: PackedScene = load(full_path) as PackedScene
+	var start_time := Time.get_ticks_msec()
+
+	var scene: PackedScene = load(Constants.SCENE_PATH["area" + str(area_number)]) as PackedScene
 	if !scene:
 		return
+
+	Utils.finish_timer(game.player)
+	await Utils.fade_bus("Master", -80.0)
 
 	for child in game.area_container.get_children():
 		child.queue_free()
@@ -59,6 +65,15 @@ func load_area(area_number: int) -> void:
 	var instance := scene.instantiate()
 	game.area_container.add_child(instance)
 
+
+	var elapsed := (Time.get_ticks_msec() - start_time) / 1000.0
+	if elapsed < MIN_LOADING_TIME:
+		await get_tree().create_timer(MIN_LOADING_TIME - elapsed).timeout
+
+	game.player.process_mode = Node.PROCESS_MODE_INHERIT
+	game.player.teleport_to_spawn_point()
+	reloading = false
+	
 	if current_area == ending_area:
 		game.player.process_mode = Node.PROCESS_MODE_DISABLED
 		game.player.visible = false
@@ -67,8 +82,9 @@ func load_area(area_number: int) -> void:
 		end_cam.make_current()
 		game.hide_hud()
 
-	game.player.teleport_to_spawn_point()
-	reloading = false
+	game.hide_loading_layer()
+
+	Utils.fade_bus("Master", 0.0)
 
 
 func toggle_game_over() -> void:
