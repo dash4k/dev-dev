@@ -305,18 +305,6 @@ region = Rect2(2305, 705, 142, 62)
 atlas = ExtResource("1_yoj02")
 region = Rect2(2449, 705, 142, 62)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ob8n6"]
-atlas = ExtResource("1_yoj02")
-region = Rect2(2305, 961, 142, 62)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0e57i"]
-atlas = ExtResource("1_yoj02")
-region = Rect2(2449, 961, 142, 62)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yl8um"]
-atlas = ExtResource("1_yoj02")
-region = Rect2(1, 1025, 142, 62)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_koxhb"]
 atlas = ExtResource("1_yoj02")
 region = Rect2(2017, 65, 142, 62)
@@ -1008,26 +996,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ob8n6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0e57i")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yl8um")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_t3jlu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6d6ge")
-}],
-"loop": 0,
-"name": &"hostile_hurt",
-"speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_koxhb")
 }, {
 "duration": 1.0,
@@ -1425,11 +1393,13 @@ script = ExtResource("1_ynsgy")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=625773086]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_n5733")
-animation = &"heavy_attack_2"
+animation = &"light_attack_4"
 autoplay = "idle"
-frame = 1
+frame = 10
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1767505484]
+visible = false
 position = Vector2(-2, 16)
 shape = SubResource("CapsuleShape2D_n5733")
 
@@ -1489,6 +1459,7 @@ script = ExtResource("19_kqwt1")
 script = ExtResource("20_57kb7")
 
 [node name="LightAttackHitboxes" type="Area2D" parent="." unique_id=117321155]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
@@ -1518,6 +1489,7 @@ polygon = PackedVector2Array(20, 18, 27, 16, 39, 12, 49, 5, 50, 5, 60, 6, 61, 6,
 disabled = true
 
 [node name="HeavyAttackHitboxes" type="Area2D" parent="." unique_id=146653093]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
@@ -1536,6 +1508,7 @@ polygon = PackedVector2Array(-16, 17, -45, 17, -45, 16, -43, 15, -40, 13, -38, 1
 disabled = true
 
 [node name="AttackRange" type="Area2D" parent="." unique_id=904562311]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
