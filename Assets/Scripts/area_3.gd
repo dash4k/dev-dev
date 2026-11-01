@@ -4,6 +4,7 @@ var camera: Camera2D = null
 @onready var knight: CharacterBody2D = $Enemies/Knight
 @onready var ground_10: TileMapLayer = $TileMapLayers/Ground_10
 @onready var escape_ground: TileMapLayer = $TileMapLayers/EscapeGround
+@onready var back_ground_music: AudioStreamPlayer = $BackGroundMusic
 
 
 func _ready() -> void:
@@ -31,5 +32,8 @@ func _on_boss_death() -> void:
 	GameManager.add_dialogue("Knight", "Impossible...")
 	GameManager.add_dialogue("MainCharacter", "Adios...")
 	await EventBus.dialogue_ended
+	back_ground_music.stop()
+	back_ground_music.stream = Constants.PLAYER_SFX.VICTORY
+	back_ground_music.play()
 	ground_10.queue_free()
 	escape_ground.show()

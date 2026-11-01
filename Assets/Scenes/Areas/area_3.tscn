@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://kynirtw4oukc" path="res://Assets/Sprites/Tiles/tileset.png" id="5_i7w0t"]
 [ext_resource type="PackedScene" uid="uid://j77p28ohpge4" path="res://Assets/Scenes/dialogue_trigger_zone.tscn" id="9_4wjtf"]
 [ext_resource type="PackedScene" uid="uid://bybq6uu4utivv" path="res://Assets/Scenes/pine.tscn" id="9_xt6n6"]
+[ext_resource type="AudioStream" uid="uid://s0r883w7dusf" path="res://Assets/SFX/Musics/Final Battle - For Love.wav" id="10_4wjtf"]
 [ext_resource type="PackedScene" uid="uid://cpk2y2oygdxrb" path="res://Assets/Scenes/bushes.tscn" id="10_8prkv"]
 [ext_resource type="Script" uid="uid://b4teuu7vbmney" path="res://Assets/Scripts/dialogue_line.gd" id="10_gr4fq"]
 
@@ -432,6 +433,9 @@ position = Vector2(4552, -32)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaExit" index="0" unique_id=1649986367]
 position = Vector2(91, 48)
 shape = SubResource("RectangleShape2D_n5733")
+
+[node name="BackGroundMusic" parent="." index="15" unique_id=1117408590]
+stream = ExtResource("10_4wjtf")
 
 [node name="Extras" type="Node2D" parent="." index="16" unique_id=641375793]
 
