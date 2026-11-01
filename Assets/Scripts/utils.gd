@@ -31,3 +31,16 @@ func fade_bus(bus_name: String, to_db: float, time: float = AUDIO_FADE_TIME) -> 
 		time
 	)
 	await tween.finished
+
+
+func play_sfx(root: Node, sfx_name: String, pitch_variation_start: float = 1.0, pitch_variation_end: float = 1.0, bus_name: String = "SFX") -> void:
+	var stream: AudioStream = Constants.PLAYER_SFX.get(sfx_name)
+	if not stream:
+		return
+	var p := AudioStreamPlayer2D.new()
+	p.stream = stream
+	p.pitch_scale = randf_range(pitch_variation_start, pitch_variation_end)
+	p.bus = bus_name
+	root.add_child(p)
+	p.finished.connect(p.queue_free)
+	p.play()
