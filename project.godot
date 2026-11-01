@@ -54,6 +54,7 @@ game=""
 player_start_position=""
 dialogue_box=""
 boss=""
+loading_scene=""
 
 [input]
 

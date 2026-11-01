@@ -36,6 +36,7 @@ position = Vector2(139, 146)
 
 [node name="EndingCamera" type="Camera2D" parent="." index="17" unique_id=413561564]
 offset = Vector2(160, 90)
+process_callback = 0
 
 [node name="CutsceneCharacters" type="Node2D" parent="." index="18" unique_id=1133603068]
 

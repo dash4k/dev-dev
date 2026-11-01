@@ -2,6 +2,7 @@ extends Control
 
 const CHAR_READ_RATE := 0.05
 var active: bool = false
+var on_hold: bool = false
 var tween: Tween
 
 @onready var dialogue_panel: Panel = $DialoguePanel
@@ -39,6 +40,9 @@ func _process(_delta: float) -> void:
 				change_state(State.FINISHED)
 				return
 		State.FINISHED:
+			if !on_hold:
+				toggle_end_text()
+				on_hold = true
 			if Input.is_action_just_pressed("accept"):
 				if dialogues.is_empty():
 					hide_dialogue()
@@ -86,11 +90,13 @@ func add_dialogue(new_name: String, new_text: String) -> void:
 func display_dialogue() -> void:
 	EventBus.dialogue_started.emit()
 	active = true
+	on_hold = false
 	var new_dialogue_to_show = dialogues.pop_front()
 	var new_name = new_dialogue_to_show["name"]
 	var new_text = new_dialogue_to_show["text"]
 	change_state(State.READING)
 	match_dialogue(new_name)
+	end.text = ""
 	text.text = new_text
 	text.visible_ratio = 0.0
 	dialogue_panel.show()
@@ -99,12 +105,7 @@ func display_dialogue() -> void:
 	tween = create_tween()
 	tween.tween_property(text, "visible_ratio", 1.0, len(new_text) * CHAR_READ_RATE).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
 	await tween.finished
-	end.text = "▼"
 	change_state(State.FINISHED)
-	if tween:
-		tween.kill()
-	tween = create_tween().set_loops()
-	tween.tween_property(end, "visible", false, 1.0).from(true)
 
 
 func change_state(new_state) -> void:
@@ -115,3 +116,11 @@ func change_state(new_state) -> void:
 
 func empty_dialogue() -> void:
 	dialogues = []
+
+
+func toggle_end_text() -> void:
+	end.text = "▼"
+	if tween:
+		tween.kill()
+	tween = create_tween().set_loops()
+	tween.tween_property(end, "visible", false, 1.0).from(true)

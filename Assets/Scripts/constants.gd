@@ -1,7 +1,13 @@
 extends Node
 
 const SCENE_PATH: Dictionary = {
-	"bullet": "uid://tw4kjcg1oh58"
+	"bullet": "uid://tw4kjcg1oh58",
+	"credit": "uid://cwgc41l4xrpny",
+	"loading": "uid://brnqv3jqf1o51",
+	"area1": "uid://byhn8mft3ivv4",
+	"area2": "uid://gyklbxf438t4",
+	"area3": "uid://dy7lcjrdc4fbm",
+	"area4": "uid://dxkfi2o2lft02",
 }
 
 const PLAYER_SFX: Dictionary = {

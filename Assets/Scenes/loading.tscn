@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://brnqv3jqf1o51"]
+
+[ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="1_d0bli"]
+[ext_resource type="Script" uid="uid://dlming87k5inv" path="res://Assets/Scripts/loading.gd" id="1_qhhqg"]
+[ext_resource type="Texture2D" uid="uid://bqrrs6fod5xxq" path="res://Assets/Sprites/Main Character/Default Skin/Run/player run 48x48.png" id="2_qhhqg"]
+[ext_resource type="Shader" uid="uid://onn6ak2gfjns" path="res://Assets/Shaders/white_flash.gdshader" id="3_2gabp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5733"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2gabp"]
+font = ExtResource("1_d0bli")
+font_size = 4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n5733"]
+shader = ExtResource("3_2gabp")
+shader_parameter/flash_amount = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qo08y"]
+atlas = ExtResource("2_qhhqg")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb463"]
+atlas = ExtResource("2_qhhqg")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2oim5"]
+atlas = ExtResource("2_qhhqg")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oy747"]
+atlas = ExtResource("2_qhhqg")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2n5w"]
+atlas = ExtResource("2_qhhqg")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvh0u"]
+atlas = ExtResource("2_qhhqg")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4exgy"]
+atlas = ExtResource("2_qhhqg")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftrwi"]
+atlas = ExtResource("2_qhhqg")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5733"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qo08y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mb463")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2oim5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oy747")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2n5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvh0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4exgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftrwi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Loading" type="Control" unique_id=1839598161 groups=["loading_scene"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qhhqg")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2118393]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1328791130]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = 19.0
+offset_right = 41.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_n5733")
+text = "Loading Assets....."
+label_settings = SubResource("LabelSettings_2gabp")
+vertical_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=89622728]
+material = SubResource("ShaderMaterial_n5733")
+position = Vector2(159, 93)
+sprite_frames = SubResource("SpriteFrames_n5733")
+autoplay = "default"
