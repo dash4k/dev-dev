@@ -1,7 +1,10 @@
 extends State
 
+var sfx_played := false
+
 
 func enter(_msg: Dictionary = {}) -> void:
+	sfx_played = false
 	character.animated_sprite.play("heavy_attack_1")
 	character.velocity = Vector2.ZERO
 
@@ -12,6 +15,9 @@ func exit() -> void:
 
 func physics_update(_delta: float) -> void:
 	match character.animated_sprite.frame:
+		6:
+			sfx_played = true
+			Utils.play_sfx(character, "HEAVY_ATTACK_1", 1.0, 1.1, "SFX_BOSS")
 		9, 10:
 			character.heavy_attack_collisions[0].disabled = false
 		_:

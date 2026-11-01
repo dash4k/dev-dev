@@ -11,6 +11,7 @@ func enter(_msg: Dictionary = {}) -> void:
 
 	await get_tree().physics_frame
 	character.animated_sprite.play("hostile_land")
+	Utils.play_sfx(character, "TELEPORT", 0.9, 1.1, "SFX_BOSS")
 	await character.animated_sprite.animation_finished
 	state_machine.transition_to("hostileidle")
 
