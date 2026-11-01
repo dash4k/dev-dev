@@ -36,17 +36,17 @@ func _update_sfx() -> void:
 		2:
 			if not character.sfx_played:
 				character.sfx_played = true
-				character.play_sfx("SWORD_STAB", 1, 1.2)
+				Utils.play_sfx(character, "SWORD_STAB", 1, 1.2)
 		7, 11:
 			if not character.sfx_played:
 				character.sfx_played = true
-				character.play_sfx("SWORD_SWISH", 0.7, 0.9)
+				Utils.play_sfx(character, "SWORD_SWISH", 0.7, 0.9)
 		5, 6, 10, 13:
 			if not character.impact_played:
 				match character.sword_clash_target():
 					"enemy":
 						character.impact_played = true
-						character.play_sfx("SWORD_HIT", 0.7, 1.1)
+						Utils.play_sfx(character, "SWORD_HIT", 0.7, 1.1)
 					"environment":
 						character.impact_played = true
-						character.play_sfx("SWORD_CLANG", 0.7, 0.9)
+						Utils.play_sfx(character, "SWORD_CLANG", 0.7, 0.9)

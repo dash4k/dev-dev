@@ -9,7 +9,7 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.animated_sprite.play("jump_double")
 	character.velocity.y = character.JUMPING_VELOCITY * character.DOUBLE_JUMPING_VELOCITY_MULTIPLIER
 	character.standing_hitbox.disabled = false
-	character.play_sfx("DOUBLE_JUMPING", 0.5, 0.7)
+	Utils.play_sfx(character, "DOUBLE_JUMPING", 0.5, 0.7)
 
 
 func exit() -> void:

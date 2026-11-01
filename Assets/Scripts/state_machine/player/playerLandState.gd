@@ -9,7 +9,7 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.velocity.y = 0
 	character.ducking_hitbox.disabled = false
 	character.top_obstacle_hitbox.disabled = false
-	character.play_sfx("LANDING", 1, 1.3)
+	Utils.play_sfx(character, "LANDING", 1, 1.3)
 
 
 func exit() -> void:
