@@ -327,19 +327,6 @@ func stop_coyote_time() -> void:
 	coyote_timer.stop()
 
 
-func play_sfx(sfx_name: String, pitch_variation_start: float = 1.0, pitch_variation_end: float = 1.0) -> void:
-	var stream: AudioStream = Constants.PLAYER_SFX.get(sfx_name)
-	if not stream:
-		return
-	var p := AudioStreamPlayer2D.new()
-	p.stream = stream
-	p.pitch_scale = randf_range(pitch_variation_start, pitch_variation_end)
-	p.bus = "SFX"
-	add_child(p)
-	p.finished.connect(p.queue_free)
-	p.play()
-
-
 func sword_clash_target() -> String:
 	var hit_environment := false
 	for body in sword_hitboxes.get_overlapping_bodies():
