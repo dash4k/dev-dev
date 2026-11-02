@@ -20,6 +20,9 @@ const PLAYER_SFX: Dictionary = {
 	"JUMPING" = preload("uid://brtgcjk5xqjdy"),
 	"LANDING" = preload("uid://7fmqjxu55805"),
 	"FLOWER_PICKUP" = preload("uid://psq68px7q56u"),
+}
+
+const BOSS_SFX: Dictionary = {
 	"LIGHT_ATTACK_1" = preload("uid://lv307uroawtt"),
 	"HEAVY_ATTACK_1" = preload("uid://c2tb7fvcy0yfj"),
 	"HEAVY_ATTACK_2" = preload("uid://1hex0epeqexo"),
