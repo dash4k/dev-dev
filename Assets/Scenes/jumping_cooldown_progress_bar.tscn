@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2hmhi02r8cre"]
 
 [ext_resource type="PackedScene" uid="uid://c2cam6nx35js2" path="res://Assets/Scenes/circular_progress_bar.tscn" id="1_6ogya"]
+[ext_resource type="Material" uid="uid://cb24txv6r5wga" path="res://Assets/Treses/white_flash.tres" id="2_37sm3"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_37sm3"]
 load_path = "res://.godot/imported/player jump 48x48.png-6e1d59be9f8c7cc506df964eaea56ac2.ctex"
@@ -25,6 +26,7 @@ grow_vertical = 1
 scale = Vector2(0.01, 0.01)
 
 [node name="Icon" parent="." index="1" unique_id=2082713805]
+material = ExtResource("2_37sm3")
 position = Vector2(5.4, 5)
 scale = Vector2(0.15, 0.15)
 texture = SubResource("CompressedTexture2D_37sm3")
