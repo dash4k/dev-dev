@@ -17,7 +17,7 @@ func physics_update(_delta: float) -> void:
 	match character.animated_sprite.frame:
 		6:
 			sfx_played = true
-			Utils.play_sfx(character, "HEAVY_ATTACK_1", 1.0, 1.1, "SFX_BOSS")
+			Utils.play_sfx(character, "HEAVY_ATTACK_1", 1.0, 1.1, "SFX_BOSS", "boss")
 		9, 10:
 			character.heavy_attack_collisions[0].disabled = false
 		_:
