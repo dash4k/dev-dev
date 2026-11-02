@@ -18,7 +18,7 @@ func physics_update(_delta: float) -> void:
 		0:
 			if not sfx_played:
 				sfx_played = true
-				Utils.play_sfx(character, "HEAVY_ATTACK_2", 0.95, 1.1, "SFX_BOSS")
+				Utils.play_sfx(character, "HEAVY_ATTACK_2", 0.95, 1.1, "SFX_BOSS", "boss")
 		1, 2:
 			character.heavy_attack_collisions[1].disabled = false
 		_:

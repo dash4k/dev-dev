@@ -33,8 +33,16 @@ func fade_bus(bus_name: String, to_db: float, time: float = AUDIO_FADE_TIME) -> 
 	await tween.finished
 
 
-func play_sfx(root: Node, sfx_name: String, pitch_variation_start: float = 1.0, pitch_variation_end: float = 1.0, bus_name: String = "SFX") -> void:
-	var stream: AudioStream = Constants.PLAYER_SFX.get(sfx_name)
+func play_sfx(root: Node, sfx_name: String, pitch_variation_start: float = 1.0, pitch_variation_end: float = 1.0, bus_name: String = "SFX", source: String = "player") -> void:
+	var stream: AudioStream = null
+	match source.to_lower():
+		"player":
+			stream = Constants.PLAYER_SFX.get(sfx_name)
+		"boss":
+			stream = Constants.BOSS_SFX.get(sfx_name)
+		_:
+			push_error("SFX: no source named '%s'" % source)
+			return
 	if not stream:
 		return
 	var p := AudioStreamPlayer2D.new()

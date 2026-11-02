@@ -3,17 +3,13 @@
 [ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="1_d0bli"]
 [ext_resource type="Script" uid="uid://dlming87k5inv" path="res://Assets/Scripts/loading.gd" id="1_qhhqg"]
 [ext_resource type="Texture2D" uid="uid://bqrrs6fod5xxq" path="res://Assets/Sprites/Main Character/Default Skin/Run/player run 48x48.png" id="2_qhhqg"]
-[ext_resource type="Shader" uid="uid://onn6ak2gfjns" path="res://Assets/Shaders/white_flash.gdshader" id="3_2gabp"]
+[ext_resource type="Material" uid="uid://cb24txv6r5wga" path="res://Assets/Treses/white_flash.tres" id="3_2gabp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5733"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2gabp"]
 font = ExtResource("1_d0bli")
 font_size = 4
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_n5733"]
-shader = ExtResource("3_2gabp")
-shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qo08y"]
 atlas = ExtResource("2_qhhqg")
@@ -116,7 +112,7 @@ label_settings = SubResource("LabelSettings_2gabp")
 vertical_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=89622728]
-material = SubResource("ShaderMaterial_n5733")
+material = ExtResource("3_2gabp")
 position = Vector2(159, 93)
 sprite_frames = SubResource("SpriteFrames_n5733")
 autoplay = "default"

@@ -18,7 +18,7 @@ func physics_update(_delta: float) -> void:
 		3, 4:
 			character.light_attack_collisions[0].disabled = false
 			if not sfx_played:
-				Utils.play_sfx(character, "LIGHT_ATTACK_1", 1.1, 1.1, "SFX_BOSS")
+				Utils.play_sfx(character, "LIGHT_ATTACK_1", 1.1, 1.1, "SFX_BOSS", "boss")
 				sfx_played = true
 		_:
 			character.light_attack_collisions[0].disabled = true

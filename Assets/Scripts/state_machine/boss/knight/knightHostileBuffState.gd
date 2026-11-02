@@ -12,4 +12,4 @@ func enter(_msg: Dictionary = {}) -> void:
 	character.buff_timer.start(5)
 	character.buff_cooldown.start(10)
 	state_machine.transition_to("hostileidle")
-	Utils.play_sfx(character, "DRINKING", 0.9, 1.1, "SFX_BOSS")
+	Utils.play_sfx(character, "DRINKING", 0.9, 1.1, "SFX_BOSS", "boss")

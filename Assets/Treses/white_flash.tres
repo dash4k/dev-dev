@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cb24txv6r5wga"]
+
+[ext_resource type="Shader" uid="uid://onn6ak2gfjns" path="res://Assets/Shaders/white_flash.gdshader" id="1_ps6wc"]
+
+[resource]
+shader = ExtResource("1_ps6wc")
