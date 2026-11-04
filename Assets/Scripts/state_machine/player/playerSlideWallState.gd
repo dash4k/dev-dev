@@ -8,10 +8,11 @@ func enter(_msg: Dictionary = {}) -> void:
 		state_machine.transition_to("idle")
 		return
 
+	character.animated_sprite.play("wall_slide")
 	if character.current_wall.slide_type == "left":
-		character.animated_sprite.play("wall_slide_left")
+		character.animated_sprite.flip_h = false
 	elif character.current_wall.slide_type == "right":
-		character.animated_sprite.play("wall_slide_right")
+		character.animated_sprite.flip_h = true
 
 	character.standing_hitbox.disabled = false
 
