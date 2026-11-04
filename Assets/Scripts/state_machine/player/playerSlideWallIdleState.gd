@@ -10,12 +10,13 @@ func enter(_msg: Dictionary = {}) -> void:
 
 	character.global_position.x = character.current_wall.global_position.x
 
+	character.animated_sprite.play("wall_land")
 	if character.animated_sprite.flip_h:
 		character.change_direction(1.0)
 	if character.current_wall.slide_type == "left":
-		character.animated_sprite.play("wall_land_left")
+		character.animated_sprite.flip_h = false
 	elif character.current_wall.slide_type == "right":
-		character.animated_sprite.play("wall_land_right")
+		character.animated_sprite.flip_h = true
 
 	character.velocity.x = 0.0
 	character.velocity.y = 0.0
