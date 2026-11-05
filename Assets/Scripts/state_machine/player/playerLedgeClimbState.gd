@@ -41,10 +41,7 @@ func physics_update(_delta: float) -> void:
 				3:
 					character.global_position.x += (2 * direction)
 		if character.ledge_climbing_allow_ascending:
-			if character.on_ladder:
-				character.global_position.y -= 0.7
-			else:
-				character.global_position.y -= 0.8
+			character.global_position.y -= 0.7
 	else:
 		state_machine.transition_to("land")
 		return
