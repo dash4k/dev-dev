@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://rb7yijh72xbv"]
 
 [ext_resource type="PackedScene" uid="uid://c2cam6nx35js2" path="res://Assets/Scenes/circular_progress_bar.tscn" id="1_juaee"]
-[ext_resource type="Texture2D" uid="uid://dopw58cjin145" path="res://Assets/Sprites/Main Character/Default Skin/Hurt-Damaged/Player Hurt 48x48.png" id="2_jx73l"]
 [ext_resource type="Material" uid="uid://cb24txv6r5wga" path="res://Assets/Treses/white_flash.tres" id="2_poked"]
+[ext_resource type="Texture2D" uid="uid://c6h8ei3am1xph" path="res://Assets/Sprites/UI/Icons/ResetIcon.png" id="3_jx73l"]
 
 [node name="ResetPositionCooldownProgressBar" unique_id=217886662 instance=ExtResource("1_juaee")]
 custom_minimum_size = Vector2(10, 10)
@@ -27,5 +27,6 @@ scale = Vector2(0.01, 0.01)
 material = ExtResource("2_poked")
 position = Vector2(6, 6)
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("2_jx73l")
+texture = ExtResource("3_jx73l")
+region_enabled = false
 region_rect = Rect2(-0.97727966, 0.4905243, 49.333313, 48.333344)
