@@ -407,7 +407,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oklsc"]
-size = Vector2(42.5, 32)
+size = Vector2(22.5, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tauvr"]
 size = Vector2(46, 19)
@@ -424,7 +424,7 @@ autoplay = "idle"
 frame = 3
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=620716050]
-position = Vector2(13.75, -18)
+position = Vector2(3.75, -18)
 shape = SubResource("RectangleShape2D_oklsc")
 
 [node name="AttackHitboxes" parent="." index="3" unique_id=2146546361]
