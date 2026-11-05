@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="1_d0bli"]
 [ext_resource type="Script" uid="uid://dlming87k5inv" path="res://Assets/Scripts/loading.gd" id="1_qhhqg"]
-[ext_resource type="Texture2D" uid="uid://bqrrs6fod5xxq" path="res://Assets/Sprites/Main Character/Default Skin/Run/player run 48x48.png" id="2_qhhqg"]
+[ext_resource type="Texture2D" uid="uid://bqrrs6fod5xxq" path="res://Assets/Sprites/UI/Icons/LoadingIcon.png" id="2_qhhqg"]
 [ext_resource type="Material" uid="uid://cb24txv6r5wga" path="res://Assets/Treses/white_flash.tres" id="3_2gabp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5733"]
