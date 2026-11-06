@@ -1786,6 +1786,18 @@ size = Vector2(11, 31)
 radius = 2.0
 height = 6.0
 
+[sub_resource type="Gradient" id="Gradient_52fvq"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n5733"]
+gradient = SubResource("Gradient_52fvq")
+width = 256
+height = 256
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Player" type="CharacterBody2D" unique_id=1432088565 groups=["player"]]
 collision_layer = 2
 collision_mask = 21
@@ -1994,6 +2006,8 @@ one_shot = true
 one_shot = true
 
 [node name="ResetPositionTimer" type="Timer" parent="ResetPositionTimers" unique_id=626978313]
+wait_time = 5.0
+autostart = true
 
 [node name="LadderDetector" type="Area2D" parent="." unique_id=103639310]
 visible = false
@@ -2015,7 +2029,7 @@ shape = SubResource("RectangleShape2D_w41u0")
 
 [node name="FlowerDetector" type="Area2D" parent="." unique_id=2010549333]
 visible = false
-collision_layer = 0
+collision_layer = 1024
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FlowerDetector" unique_id=1519789505]
@@ -2047,6 +2061,11 @@ collision_layer = 0
 position = Vector2(0, -26)
 shape = SubResource("CapsuleShape2D_jcyfg")
 disabled = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=908426718]
+position = Vector2(0, -23)
+color = Color(1, 1, 0.40784314, 1)
+texture = SubResource("GradientTexture2D_n5733")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
