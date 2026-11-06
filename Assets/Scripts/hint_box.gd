@@ -1,6 +1,6 @@
 extends Control
 
-const CHAR_READ_RATE := 0.01
+const CHAR_READ_RATE := 0.02
 var active: bool = false
 var tween: Tween
 var fade_tween: Tween
