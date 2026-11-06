@@ -55,7 +55,7 @@ const SLIDING_SPEED_MULTIPLIER := 2
 
 # Climbing variables
 const TRAVERSE_SPEED_MULTIPLIER := 0.5
-const PULL_FRAMES: Array[int] = [7, 8, 9]
+const PULL_FRAMES: Array[int] = [6, 7, 8]
 var current_ladder: Area2D = null
 var current_ledge: Area2D = null
 var current_traverse_area: Area2D = null
@@ -135,9 +135,11 @@ var impact_played := false
 # State Machine
 @onready var state_machine: Node = $StateMachine
 
+# Light
+@onready var point_light: PointLight2D = $PointLight2D
+
 
 func _ready() -> void:
-	reset_position_timer.start(5)
 	ladder_detector_shape = ladder_detector_collision_shape_2d.shape
 	ladder_detector_top_local_offset = ladder_detector_collision_shape_2d.position.y - ladder_detector_shape.size.y / 2
 	floor_snap_length = 16.0
