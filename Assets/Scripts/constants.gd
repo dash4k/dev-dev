@@ -20,6 +20,7 @@ const PLAYER_SFX: Dictionary = {
 	"JUMPING" = preload("uid://brtgcjk5xqjdy"),
 	"LANDING" = preload("uid://7fmqjxu55805"),
 	"FLOWER_PICKUP" = preload("uid://psq68px7q56u"),
+	"DEATH" = preload("uid://cb2ugltlssc1w"),
 }
 
 const BOSS_SFX: Dictionary = {
@@ -37,4 +38,5 @@ const BOSS_SFX: Dictionary = {
 	"DEATH" = preload("uid://dtbck3hcuaeyi"),
 	"TELEPORT" = preload("uid://xsr2n3pldbev"),
 	"VICTORY" = preload("uid://d3urq5qxubkxy"),
+	"BATTLE" = preload("uid://bp3kcdxhwwe8k"),
 }
