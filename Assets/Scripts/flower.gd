@@ -22,11 +22,9 @@ func _setup_animation() -> void:
 			animated_sprite.play("tulip")
 
 
-func _on_player_detector_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		interact_hint.show_hint()
+func _on_player_detector_area_shape_entered(_area_rid: RID, _area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	interact_hint.show_hint()
 
 
-func _on_player_detector_body_exited(body: Node2D) -> void:
-	if body.is_in_group("player"):
-		interact_hint.hide_hint()
+func _on_player_detector_area_shape_exited(_area_rid: RID, _area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	interact_hint.hide_hint()
