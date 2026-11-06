@@ -10,6 +10,10 @@ func enter(_msg: Dictionary = {}) -> void:
 
 	character.velocity.y = 0.0
 	character.animated_sprite.play("traverse_climb")
+	if direction < 0.0:
+		character.animated_sprite.flip_h = true
+	elif direction > 0.0:
+		character.animated_sprite.flip_h = false
 	character.traversing = true
 
 	character.standing_hitbox.disabled = false

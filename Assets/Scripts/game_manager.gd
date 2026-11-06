@@ -71,6 +71,7 @@ func load_area(area_number: int) -> void:
 		await get_tree().create_timer(MIN_LOADING_TIME - elapsed).timeout
 
 	game.player.process_mode = Node.PROCESS_MODE_INHERIT
+	game.player.reset_position_timer.start(5)
 	game.player.teleport_to_spawn_point()
 	reloading = false
 	
@@ -82,6 +83,11 @@ func load_area(area_number: int) -> void:
 		end_cam.make_current()
 		game.hide_hud()
 
+	if current_area != 2:
+		game.player.point_light.enabled = false
+	else:
+		game.player.point_light.enabled = true
+
 	game.hide_loading_layer()
 
 	Utils.fade_bus("Master", 0.0)
@@ -91,14 +97,23 @@ func toggle_game_over() -> void:
 	game.show_game_over_layer()
 	game.hide_hud()
 	game.hide_hint()
+	var bgm := game.get_tree().get_first_node_in_group("background_music") as AudioStreamPlayer
+	bgm.stream = Constants.PLAYER_SFX.DEATH
+	bgm.play()
 
 
 func add_dialogues(zone: Area2D, dialogues: Array[DialogueLine]) -> void:
+	var contain_hint := false
 	for dialogue in dialogues:
 		if dialogue.name == "System":
 			game.hint_box.add_hint(dialogue.text)
+			contain_hint = true
 		else:
 			game.dialogue_box.add_dialogue(dialogue.name, dialogue.text)
+	if game.dialogue_box.dialogue_empty() and contain_hint:
+		game.hint_box.active = true
+	else:
+		game.hint_box.active = false
 	zone.queue_free()
 
 

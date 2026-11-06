@@ -19,6 +19,7 @@ func _ready() -> void:
 	await EventBus.dialogue_ended
 	cutscene_de.state_machine.transition_to("giveflower")
 	await EventBus.cutscene_action_ended
+	cutscene_dev.state_machine.transition_to("idleflower")
 	GameManager.add_dialogue("Dev", "What for...?")
 	GameManager.add_dialogue("MainCharacter", "For being the greatest person that have ever lived...")
 	GameManager.add_dialogue("Dev", "You're weird you know...")

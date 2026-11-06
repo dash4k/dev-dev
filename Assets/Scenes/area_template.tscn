@@ -40,7 +40,7 @@ position = Vector2(252, 1)
 [node name="AreaExit" parent="." unique_id=1112155356 instance=ExtResource("16_a8f4o")]
 position = Vector2(295, -1)
 
-[node name="BackGroundMusic" type="AudioStreamPlayer" parent="." unique_id=1117408590]
+[node name="BackGroundMusic" type="AudioStreamPlayer" parent="." unique_id=1117408590 groups=["background_music"]]
 autoplay = true
 mix_target = 2
 playback_type = 1

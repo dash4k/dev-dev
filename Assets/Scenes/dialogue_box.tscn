@@ -3,8 +3,9 @@
 [ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="1_cypls"]
 [ext_resource type="Script" uid="uid://csy5nj51fxene" path="res://Assets/Scripts/dialogue_box.gd" id="1_wotw0"]
 [ext_resource type="FontFile" uid="uid://gj0dllvxqjb5" path="res://Assets/Fonts/Kenney Mini.ttf" id="2_3nnnn"]
-[ext_resource type="Texture2D" uid="uid://coq6j412tyj0o" path="res://Assets/Sprites/Main Character/Default Skin/Idle/Player Idle 48x48.png" id="2_5sxsw"]
+[ext_resource type="Texture2D" uid="uid://udak6l66nrc6" path="res://Assets/Sprites/Dev/Idle.png" id="2_divda"]
 [ext_resource type="Texture2D" uid="uid://c3aysketteijn" path="res://Assets/Sprites/Enemies/Knight/Black_Knight_All_In_One_New.png" id="3_divda"]
+[ext_resource type="Texture2D" uid="uid://cbr6hdn8fr0b1" path="res://Assets/Sprites/Main Character/Default/Idle.png" id="3_td03f"]
 [ext_resource type="FontFile" uid="uid://bolrja3jxcrt0" path="res://Assets/Fonts/Kenney Blocks.ttf" id="4_wotw0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mmsli"]
@@ -21,44 +22,28 @@ border_width_bottom = 2
 corner_radius_top_left = 5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_td03f"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(0, 0, 48, 35)
+atlas = ExtResource("2_divda")
+region = Rect2(0, 0, 64, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8gid4"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(48, 0, 48, 35)
+atlas = ExtResource("2_divda")
+region = Rect2(64, 0, 64, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2xefv"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(96, 0, 48, 35)
+atlas = ExtResource("2_divda")
+region = Rect2(128, 0, 64, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ucnjt"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(144, 0, 48, 35)
+atlas = ExtResource("2_divda")
+region = Rect2(192, 0, 64, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_afm2p"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(192, 0, 48, 35)
+atlas = ExtResource("2_divda")
+region = Rect2(256, 0, 64, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e77fa"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(240, 0, 48, 35)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lrrji"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(288, 0, 48, 35)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_46625"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(336, 0, 48, 35)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vn2qo"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(384, 0, 48, 35)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_scv1l"]
-atlas = ExtResource("2_5sxsw")
-region = Rect2(432, 0, 48, 35)
+atlas = ExtResource("2_divda")
+region = Rect2(320, 0, 64, 42)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5sxsw"]
 animations = [{
@@ -80,60 +65,46 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e77fa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lrrji")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_46625")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vn2qo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_scv1l")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 3.0
 }]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_divda"]
+atlas = ExtResource("3_td03f")
+region = Rect2(0, 0, 64, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcjuy"]
+atlas = ExtResource("3_td03f")
+region = Rect2(448, 0, 64, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ksw52"]
+atlas = ExtResource("3_td03f")
+region = Rect2(512, 0, 64, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gseij"]
+atlas = ExtResource("3_td03f")
+region = Rect2(576, 0, 64, 42)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_faius"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_td03f")
+"texture": SubResource("AtlasTexture_divda")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8gid4")
+"texture": SubResource("AtlasTexture_qcjuy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2xefv")
+"texture": SubResource("AtlasTexture_ksw52")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ucnjt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_afm2p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e77fa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lrrji")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_46625")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vn2qo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_scv1l")
+"texture": SubResource("AtlasTexture_gseij")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 2.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h4wtn"]
@@ -252,7 +223,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_n5733")
 
 [node name="DevIcon" type="AnimatedSprite2D" parent="DialoguePanel/HBoxContainer/Panel2" unique_id=541770999]
 visible = false
-position = Vector2(-5, -7)
+position = Vector2(-17, -16)
 scale = Vector2(1.2857146, 1.2857145)
 sprite_frames = SubResource("SpriteFrames_5sxsw")
 autoplay = "default"
@@ -260,11 +231,11 @@ centered = false
 
 [node name="MainCharacterIcon" type="AnimatedSprite2D" parent="DialoguePanel/HBoxContainer/Panel2" unique_id=857896921]
 visible = false
-position = Vector2(-5, -6.999998)
+position = Vector2(-17, -16.000004)
 scale = Vector2(1.2857146, 1.2857145)
 sprite_frames = SubResource("SpriteFrames_faius")
 autoplay = "default"
-frame_progress = 0.9447816
+frame_progress = 0.38382763
 centered = false
 
 [node name="KnightIcon" type="AnimatedSprite2D" parent="DialoguePanel/HBoxContainer/Panel2" unique_id=846382875]

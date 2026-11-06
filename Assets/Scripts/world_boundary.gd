@@ -4,6 +4,6 @@ class_name WorldBoundary
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		body.teleport_to_spawn_point()
+		body.take_damage(body.hp_max)
 	elif body.is_in_group("enemies"):
 		body.death()

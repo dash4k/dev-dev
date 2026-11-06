@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bgmbvtr7wkw38"]
 
 [ext_resource type="PackedScene" uid="uid://c2cam6nx35js2" path="res://Assets/Scenes/circular_progress_bar.tscn" id="1_sclha"]
-[ext_resource type="Texture2D" uid="uid://belqua81k1p3t" path="res://Assets/Sprites/Main Character/Default Skin/Roll/Player Roll 48x48.png" id="2_c1p1u"]
 [ext_resource type="Material" uid="uid://cb24txv6r5wga" path="res://Assets/Treses/white_flash.tres" id="2_hqrlp"]
+[ext_resource type="Texture2D" uid="uid://cpmvdiwrj5qn1" path="res://Assets/Sprites/UI/Icons/RollIcon.png" id="3_c1p1u"]
 
 [node name="RollingCooldownProgressBar" unique_id=217886662 instance=ExtResource("1_sclha")]
 custom_minimum_size = Vector2(10, 10)
@@ -28,5 +28,6 @@ material = ExtResource("2_hqrlp")
 position = Vector2(5.6, 5.6)
 rotation = 0.61086524
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("2_c1p1u")
+texture = ExtResource("3_c1p1u")
+region_enabled = false
 region_rect = Rect2(48.081642, 0.59353256, 49.333313, 48.333344)

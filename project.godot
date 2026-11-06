@@ -55,6 +55,7 @@ player_start_position=""
 dialogue_box=""
 boss=""
 loading_scene=""
+background_music=""
 
 [input]
 
@@ -136,6 +137,7 @@ accept={
 2d_physics/layer_8="slideable_wall"
 2d_physics/layer_9="traverse_area"
 2d_physics/layer_10="traverse_area_exit"
+2d_physics/layer_11="flower_detector"
 
 [physics]
 

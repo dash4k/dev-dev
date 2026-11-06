@@ -24,6 +24,8 @@ func _on_dialogue_trigger_zone_body_entered(_body: Node2D) -> void:
 func _on_dialogue_trigger_zone_tree_exited() -> void:
 	await EventBus.dialogue_ended
 	EventBus.start_boss_battle.emit(knight.hp_max, knight.boss_name)
+	back_ground_music.stream = Constants.BOSS_SFX.BATTLE
+	back_ground_music.play()
 
 
 func _on_boss_death() -> void:
@@ -33,7 +35,7 @@ func _on_boss_death() -> void:
 	GameManager.add_dialogue("MainCharacter", "Adios...")
 	await EventBus.dialogue_ended
 	back_ground_music.stop()
-	back_ground_music.stream = Constants.PLAYER_SFX.VICTORY
+	back_ground_music.stream = Constants.BOSS_SFX.VICTORY
 	back_ground_music.play()
 	ground_10.queue_free()
 	escape_ground.show()
