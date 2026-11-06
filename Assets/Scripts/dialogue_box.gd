@@ -124,3 +124,7 @@ func toggle_end_text() -> void:
 		tween.kill()
 	tween = create_tween().set_loops()
 	tween.tween_property(end, "visible", false, 1.0).from(true)
+
+
+func dialogue_empty() -> bool:
+	return dialogues.is_empty()
