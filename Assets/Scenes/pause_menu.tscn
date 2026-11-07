@@ -83,6 +83,20 @@ theme_override_styles/hover = ExtResource("3_dadan")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_w41u0")
 text = "Resume"
 
+[node name="Settings" type="Button" parent="Panel/VBoxContainer" unique_id=1257594086]
+process_mode = 3
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("3_48c7y")
+theme_override_colors/font_color = Color(0.89411765, 0.7607843, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("2_dadan")
+theme_override_font_sizes/font_size = 4
+theme_override_styles/normal = ExtResource("3_dadan")
+theme_override_styles/pressed = ExtResource("3_dadan")
+theme_override_styles/hover = ExtResource("3_dadan")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_w41u0")
+text = "Settings"
+
 [node name="MainMenu" type="Button" parent="Panel/VBoxContainer" unique_id=1252146588]
 process_mode = 3
 layout_mode = 2
@@ -112,5 +126,6 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_j2q5q")
 text = "exit game"
 
 [connection signal="pressed" from="Panel/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
