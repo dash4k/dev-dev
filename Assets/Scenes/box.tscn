@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b82sqh5j4en0w"]
 
-[ext_resource type="Texture2D" uid="uid://c45cv2ux0ygay" path="res://icon.svg" id="1_eb7ec"]
 [ext_resource type="Script" uid="uid://bychnky3i5kmq" path="res://Assets/Scripts/box.gd" id="1_vpanj"]
+[ext_resource type="Texture2D" uid="uid://cs7umknygfc48" path="res://Assets/Sprites/Extras/MoveableObject/MoveableObject.png" id="2_vyw83"]
 [ext_resource type="PackedScene" uid="uid://54kyultksgy1" path="res://Assets/Scenes/interact_hint.tscn" id="3_vyw83"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l87sl"]
@@ -15,10 +15,9 @@ collision_layer = 4
 collision_mask = 3
 script = ExtResource("1_vpanj")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1146709593]
+[node name="MoveableObject" type="Sprite2D" parent="." unique_id=1409438915]
 position = Vector2(0, -28.5)
-scale = Vector2(0.17187499, 0.6171875)
-texture = ExtResource("1_eb7ec")
+texture = ExtResource("2_vyw83")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=786770434]
 position = Vector2(0, -28.5)
