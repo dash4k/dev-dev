@@ -413,15 +413,15 @@ size = Vector2(22.5, 32)
 size = Vector2(46, 19)
 
 [node name="Slime" unique_id=329681865 instance=ExtResource("1_oklsc")]
+type = "slime"
 knockback_strength = 2.0
 detection_range = 100.0
 hitbox_active_frames = Array[int]([10, 11, 12, 13, 14, 15, 16])
+sfx_frame = 8
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
 sprite_frames = SubResource("SpriteFrames_u1xua")
-animation = &"walk"
 autoplay = "idle"
-frame = 3
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=620716050]
 position = Vector2(3.75, -18)

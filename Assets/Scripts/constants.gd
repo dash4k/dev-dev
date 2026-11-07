@@ -8,6 +8,7 @@ const SCENE_PATH: Dictionary = {
 	"area2": "uid://gyklbxf438t4",
 	"area3": "uid://dy7lcjrdc4fbm",
 	"area4": "uid://dxkfi2o2lft02",
+	"settings": "uid://bb8vpr6f0oylj",
 }
 
 const PLAYER_SFX: Dictionary = {
@@ -39,4 +40,9 @@ const BOSS_SFX: Dictionary = {
 	"TELEPORT" = preload("uid://xsr2n3pldbev"),
 	"VICTORY" = preload("uid://d3urq5qxubkxy"),
 	"BATTLE" = preload("uid://bp3kcdxhwwe8k"),
+}
+
+const ENEMY_SFX: Dictionary = {
+	"rat" = preload("uid://c02jnln5xfpoq"),
+	"slime" = preload("uid://dyehlyt48ctdh"),
 }

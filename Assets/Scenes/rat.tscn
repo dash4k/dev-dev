@@ -316,6 +316,7 @@ radius = 3.0
 
 [node name="Rat" unique_id=329681865 instance=ExtResource("1_2wq36")]
 hitbox_active_frames = Array[int]([7, 8, 9])
+sfx_frame = 6
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1927891886]
 sprite_frames = SubResource("SpriteFrames_si1mj")

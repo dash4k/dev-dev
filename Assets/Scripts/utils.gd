@@ -40,6 +40,8 @@ func play_sfx(root: Node, sfx_name: String, pitch_variation_start: float = 1.0, 
 			stream = Constants.PLAYER_SFX.get(sfx_name)
 		"boss":
 			stream = Constants.BOSS_SFX.get(sfx_name)
+		"enemy":
+			stream = Constants.ENEMY_SFX.get(sfx_name)
 		_:
 			push_error("SFX: no source named '%s'" % source)
 			return

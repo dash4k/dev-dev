@@ -1,0 +1,292 @@
+[gd_scene format=3 uid="uid://bb8vpr6f0oylj"]
+
+[ext_resource type="Theme" uid="uid://v47eit7ll8nh" path="res://Assets/Treses/new_theme.tres" id="1_36uk7"]
+[ext_resource type="Script" uid="uid://7h6ffolua3dy" path="res://Assets/Scripts/settings.gd" id="1_wj3io"]
+[ext_resource type="FontFile" uid="uid://bpehdsr53fyoq" path="res://Assets/Fonts/Kenney Rocket.ttf" id="2_hb0pr"]
+[ext_resource type="StyleBox" uid="uid://wvcjj7uqy2rk" path="res://Assets/Treses/new_style_box_flat.tres" id="3_kskr8"]
+[ext_resource type="FontFile" uid="uid://c4fbg5kk7ul1d" path="res://Assets/Fonts/Kenney Rocket Square.ttf" id="4_wj3io"]
+[ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="5_hb0pr"]
+[ext_resource type="PackedScene" uid="uid://8gbmm7sequhe" path="res://Assets/Scenes/input_button.tscn" id="6_kskr8"]
+[ext_resource type="PackedScene" uid="uid://puh6lmm5leda" path="res://Assets/Scenes/audio_input.tscn" id="7_7ffnl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kskr8"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ffnl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uoab5"]
+font = ExtResource("4_wj3io")
+font_size = 12
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_36uk7"]
+font = ExtResource("5_hb0pr")
+font_size = 8
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Settings" type="Control" unique_id=1007945456]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wj3io")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=867065022]
+layer = 10
+
+[node name="Menus" type="Panel" parent="CanvasLayer" unique_id=524497428]
+offset_right = 60.0
+offset_bottom = 180.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kskr8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Menus" unique_id=1156454050]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.0
+offset_top = 5.0
+offset_right = 25.0
+offset_bottom = 46.0
+grow_horizontal = 2
+
+[node name="Audio" type="Button" parent="CanvasLayer/Menus/VBoxContainer" unique_id=157786917]
+process_mode = 3
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_36uk7")
+theme_override_colors/font_color = Color(0.89411765, 0.7607843, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("2_hb0pr")
+theme_override_font_sizes/font_size = 5
+theme_override_styles/normal = ExtResource("3_kskr8")
+theme_override_styles/pressed = ExtResource("3_kskr8")
+theme_override_styles/hover = ExtResource("3_kskr8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7ffnl")
+text = "Audio"
+
+[node name="Input" type="Button" parent="CanvasLayer/Menus/VBoxContainer" unique_id=1986957618]
+process_mode = 3
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_36uk7")
+theme_override_colors/font_color = Color(0.89411765, 0.7607843, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("2_hb0pr")
+theme_override_font_sizes/font_size = 5
+theme_override_styles/normal = ExtResource("3_kskr8")
+theme_override_styles/pressed = ExtResource("3_kskr8")
+theme_override_styles/hover = ExtResource("3_kskr8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7ffnl")
+text = "Input"
+
+[node name="Back" type="Button" parent="CanvasLayer/Menus" unique_id=47891728]
+process_mode = 3
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 164.0
+offset_right = 55.0
+offset_bottom = 175.0
+size_flags_vertical = 3
+theme = ExtResource("1_36uk7")
+theme_override_colors/font_color = Color(0.89411765, 0.7607843, 0.12941177, 1)
+theme_override_fonts/font = ExtResource("2_hb0pr")
+theme_override_font_sizes/font_size = 5
+theme_override_styles/normal = ExtResource("3_kskr8")
+theme_override_styles/pressed = ExtResource("3_kskr8")
+theme_override_styles/hover = ExtResource("3_kskr8")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7ffnl")
+text = "Back"
+
+[node name="Contents" type="Panel" parent="CanvasLayer" unique_id=337268257]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_bottom = 180.0
+grow_horizontal = 0
+
+[node name="Audio" type="VBoxContainer" parent="CanvasLayer/Contents" unique_id=250063881]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="CanvasLayer/Contents/Audio" unique_id=1334708743]
+layout_mode = 2
+text = "Audio"
+label_settings = SubResource("LabelSettings_uoab5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Master" type="HBoxContainer" parent="CanvasLayer/Contents/Audio" unique_id=1485905331]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Contents/Audio/Master" unique_id=261179797]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "Master"
+label_settings = SubResource("LabelSettings_36uk7")
+horizontal_alignment = 1
+
+[node name="AudioInput" parent="CanvasLayer/Contents/Audio/Master" unique_id=1980542901 instance=ExtResource("7_7ffnl")]
+layout_mode = 2
+
+[node name="Music" type="HBoxContainer" parent="CanvasLayer/Contents/Audio" unique_id=270234238]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Contents/Audio/Music" unique_id=1614642245]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "Music"
+label_settings = SubResource("LabelSettings_36uk7")
+horizontal_alignment = 1
+
+[node name="AudioInput" parent="CanvasLayer/Contents/Audio/Music" unique_id=639103099 instance=ExtResource("7_7ffnl")]
+layout_mode = 2
+bus_name = "Music"
+
+[node name="SFX" type="HBoxContainer" parent="CanvasLayer/Contents/Audio" unique_id=935356624]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Contents/Audio/SFX" unique_id=26544965]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "SFX"
+label_settings = SubResource("LabelSettings_36uk7")
+horizontal_alignment = 1
+
+[node name="AudioInput" parent="CanvasLayer/Contents/Audio/SFX" unique_id=613892638 instance=ExtResource("7_7ffnl")]
+layout_mode = 2
+bus_name = "SFX"
+
+[node name="BossSFX" type="HBoxContainer" parent="CanvasLayer/Contents/Audio" unique_id=970733563]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Contents/Audio/BossSFX" unique_id=498720458]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "Boss SFX"
+label_settings = SubResource("LabelSettings_36uk7")
+horizontal_alignment = 1
+
+[node name="AudioInput" parent="CanvasLayer/Contents/Audio/BossSFX" unique_id=2084921935 instance=ExtResource("7_7ffnl")]
+layout_mode = 2
+bus_name = "SFX_BOSS"
+
+[node name="Input" type="VBoxContainer" parent="CanvasLayer/Contents" unique_id=1736097274]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="CanvasLayer/Contents/Input" unique_id=2005193368]
+layout_mode = 2
+text = "Input"
+label_settings = SubResource("LabelSettings_uoab5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Contents/Input" unique_id=1217801658]
+layout_mode = 2
+
+[node name="Master" type="HBoxContainer" parent="CanvasLayer/Contents/Input/VBoxContainer" unique_id=1501829437]
+clip_contents = true
+layout_mode = 2
+
+[node name="InputButton" parent="CanvasLayer/Contents/Input/VBoxContainer/Master" unique_id=1405995625 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "move_right"
+
+[node name="InputButton2" parent="CanvasLayer/Contents/Input/VBoxContainer/Master" unique_id=761098679 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "move_left"
+
+[node name="Master2" type="HBoxContainer" parent="CanvasLayer/Contents/Input/VBoxContainer" unique_id=1213439653]
+clip_contents = true
+layout_mode = 2
+
+[node name="InputButton" parent="CanvasLayer/Contents/Input/VBoxContainer/Master2" unique_id=777112719 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "jump"
+
+[node name="InputButton2" parent="CanvasLayer/Contents/Input/VBoxContainer/Master2" unique_id=759317640 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "run"
+
+[node name="Master3" type="HBoxContainer" parent="CanvasLayer/Contents/Input/VBoxContainer" unique_id=1217975976]
+clip_contents = true
+layout_mode = 2
+
+[node name="InputButton" parent="CanvasLayer/Contents/Input/VBoxContainer/Master3" unique_id=1847757459 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+
+[node name="InputButton2" parent="CanvasLayer/Contents/Input/VBoxContainer/Master3" unique_id=1744904619 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "down"
+
+[node name="Master4" type="HBoxContainer" parent="CanvasLayer/Contents/Input/VBoxContainer" unique_id=235660081]
+clip_contents = true
+layout_mode = 2
+
+[node name="InputButton" parent="CanvasLayer/Contents/Input/VBoxContainer/Master4" unique_id=2038344249 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "attack_1"
+
+[node name="InputButton2" parent="CanvasLayer/Contents/Input/VBoxContainer/Master4" unique_id=443202879 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "attack_2"
+
+[node name="Master5" type="HBoxContainer" parent="CanvasLayer/Contents/Input/VBoxContainer" unique_id=339401915]
+clip_contents = true
+layout_mode = 2
+
+[node name="InputButton" parent="CanvasLayer/Contents/Input/VBoxContainer/Master5" unique_id=2123319498 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "shoot"
+
+[node name="InputButton2" parent="CanvasLayer/Contents/Input/VBoxContainer/Master5" unique_id=1848413156 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "interact"
+
+[node name="Master6" type="HBoxContainer" parent="CanvasLayer/Contents/Input/VBoxContainer" unique_id=1786607573]
+clip_contents = true
+layout_mode = 2
+
+[node name="InputButton" parent="CanvasLayer/Contents/Input/VBoxContainer/Master6" unique_id=1133863535 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "pause"
+
+[node name="InputButton2" parent="CanvasLayer/Contents/Input/VBoxContainer/Master6" unique_id=1693975231 instance=ExtResource("6_kskr8")]
+layout_mode = 2
+action_name = "accept"
+
+[connection signal="pressed" from="CanvasLayer/Menus/VBoxContainer/Audio" to="." method="_on_audio_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menus/VBoxContainer/Input" to="." method="_on_input_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menus/Back" to="." method="_on_back_pressed"]

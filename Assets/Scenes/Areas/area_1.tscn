@@ -133,17 +133,17 @@ metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_klwya"]
 script = ExtResource("14_ys1tx")
-text = "While interacting with boxes, press [← ] or [→ ] to move the interacted box around"
+text = "While interacting with moveable objects, press [← ] or [→ ] to move the interacted object around"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_j7vlb"]
 script = ExtResource("14_ys1tx")
-text = "Each box have one ledge on each sides..."
+text = "Each moveable object have one ledge on each sides..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_g3rwo"]
 script = ExtResource("14_ys1tx")
-text = "Pressing [↑ ]  while jumping or in air near any ledge area (on a box or any area) will trigger ledge climbing..."
+text = "Pressing [↑ ]  while jumping or in air near any ledge area (on an object or any area) will trigger ledge climbing..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_sxlx6"]
