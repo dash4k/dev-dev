@@ -8,6 +8,7 @@ const SCENE_PATH: Dictionary = {
 	"area2": "uid://gyklbxf438t4",
 	"area3": "uid://dy7lcjrdc4fbm",
 	"area4": "uid://dxkfi2o2lft02",
+	"settings": "uid://bb8vpr6f0oylj",
 }
 
 const PLAYER_SFX: Dictionary = {
