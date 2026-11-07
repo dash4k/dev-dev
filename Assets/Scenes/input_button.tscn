@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://8gbmm7sequhe"]
+
+[ext_resource type="Script" uid="uid://bdwhri2ag8nkp" path="res://Assets/Scripts/input_button.gd" id="1_q2fya"]
+[ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="2_ppdes"]
+[ext_resource type="FontFile" uid="uid://c68fqy2smjk54" path="res://Assets/Fonts/Kenney Pixel.ttf" id="3_af8mw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_y40al"]
+font = ExtResource("2_ppdes")
+font_size = 6
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="InputButton" type="Control" unique_id=1405995625]
+custom_minimum_size = Vector2(120, 15)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 15.0
+script = ExtResource("1_q2fya")
+action_name = "crouch"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1147395926]
+custom_minimum_size = Vector2(100, 15)
+layout_mode = 1
+offset_right = 104.0
+offset_bottom = 15.0
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=428183410]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "Action :"
+label_settings = SubResource("LabelSettings_y40al")
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1589148665]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_af8mw")
+theme_override_font_sizes/font_size = 8
+text = "KEY"
