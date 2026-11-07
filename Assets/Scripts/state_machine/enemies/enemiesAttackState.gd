@@ -3,10 +3,12 @@ extends State
 ## Enemy is attacking player: player is on the radius of enemy's attack hitbox range
 @export var attack_cooldown := 0.1
 var _cooldown := 0.0
+var _sfx_played := false
 
 
 func enter(_msg: Dictionary = {}) -> void:
 	_cooldown = 0.0
+	_sfx_played = false
 	_start_attack()
 
 
@@ -20,6 +22,7 @@ func physics_update(_delta: float) -> void:
 
 	if character.attacking:
 		_cooldown = attack_cooldown
+		_try_play_sfx()
 		return
 
 	if _cooldown > 0.0:
@@ -55,3 +58,13 @@ func _decide_next() -> void:
 	else:
 		state_machine.transition_to("search")
 		return
+
+
+func _try_play_sfx() -> void:
+	if _sfx_played:
+		return
+	if character.animated_sprite.animation != "attack":
+		return
+	if character.animated_sprite.frame >= character.sfx_frame:
+		_sfx_played = true
+		Utils.play_sfx(character, character.type, 0.9, 1.1, "SFX", "enemy")
