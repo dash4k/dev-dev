@@ -35,3 +35,12 @@ signal cutscene_walk_ended()
 
 @warning_ignore("unused_signal")
 signal cutscene_action_ended()
+
+@warning_ignore("unused_signal")
+signal settings_hidden()
+
+@warning_ignore("unused_signal")
+signal loading_start()
+
+@warning_ignore("unused_signal")
+signal loading_finished()
