@@ -40,3 +40,8 @@ const BOSS_SFX: Dictionary = {
 	"VICTORY" = preload("uid://d3urq5qxubkxy"),
 	"BATTLE" = preload("uid://bp3kcdxhwwe8k"),
 }
+
+const ENEMY_SFX: Dictionary = {
+	"rat" = preload("uid://c02jnln5xfpoq"),
+	"slime" = preload("uid://dyehlyt48ctdh"),
+}
