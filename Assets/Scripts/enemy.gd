@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export_enum("rat", "slime") var type: String = "rat"
 @export var hp_max := 100.0
 @export var hp := hp_max
 @export var defense := 0
@@ -15,6 +16,7 @@ extends CharacterBody2D
 @export var eye_offset: Vector2 = Vector2(0, -8)
 @export var awareness_radius := 50.0
 @export var attack_vertical_tolerance := 30.0
+@export var sfx_frame := 0
 
 @onready var body: CharacterBody2D = $"."
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
