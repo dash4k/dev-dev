@@ -46,6 +46,7 @@ func load_area(area_number: int) -> void:
 	if not game.area_container or not game.player or not game.hud:
 		return
 	reloading = true
+	EventBus.loading_start.emit()
 	game.player.process_mode = Node.PROCESS_MODE_DISABLED
 	game.show_loading_layer()
 
@@ -89,7 +90,6 @@ func load_area(area_number: int) -> void:
 		game.player.point_light.enabled = true
 
 	game.hide_loading_layer()
-
 	Utils.fade_bus("Master", 0.0)
 
 
