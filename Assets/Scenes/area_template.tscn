@@ -43,4 +43,5 @@ position = Vector2(295, -1)
 [node name="BackGroundMusic" type="AudioStreamPlayer" parent="." unique_id=1117408590 groups=["background_music"]]
 autoplay = true
 mix_target = 2
+bus = &"Music"
 playback_type = 1
