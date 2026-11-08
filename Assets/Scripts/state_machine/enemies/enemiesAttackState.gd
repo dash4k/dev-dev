@@ -42,6 +42,7 @@ func _start_attack() -> void:
 
 
 func _decide_next() -> void:
+	_sfx_played = false
 	var aware: bool = character.can_see_player() or character.alerted
 	var in_range: bool = character.attack_zone() == 0
 
