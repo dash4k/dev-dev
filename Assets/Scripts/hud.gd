@@ -6,7 +6,6 @@ extends Control
 @onready var cooldowns_container: HBoxContainer = $CooldownProgressBar/HBoxContainer
 @onready var health_bar: Control = $StatusBar/VBoxContainer/HealthBar
 @onready var health_bar_timer: Timer = $Timers/HealthBarTimer
-@onready var fps_label: RichTextLabel = $FPS/FPSLabel
 @onready var boss_health_bar: Control = $BossHealthBar
 @onready var carnations_count: Label = $FlowersCounter/VBoxContainer/HBoxContainer/CarnationsCount
 @onready var tulips_count: Label = $FlowersCounter/VBoxContainer/HBoxContainer2/TulipsCount
@@ -35,10 +34,6 @@ func _ready() -> void:
 	EventBus.start_boss_battle.connect(_on_start_boss_battle)
 	EventBus.boss_health_change.connect(_on_boss_health_change)
 	EventBus.boss_death.connect(_on_boss_death)
-
-
-func _physics_process(_delta: float) -> void:
-	fps_label.text = "%d" % Engine.get_frames_per_second()
 
 
 func _on_cooldown_started(ability_name, duration) -> void:
