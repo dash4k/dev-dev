@@ -74,13 +74,215 @@ vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer" unique_id=471194134]
 layout_mode = 2
-text = "@Dash4K"
+text = "@dash4K"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Scroll/VBoxContainer" unique_id=1111070386]
+layout_mode = 2
+
+[node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=2117982625]
+layout_mode = 2
+text = "SFX cREDITS"
+label_settings = SubResource("LabelSettings_0la8h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=2135850415]
+layout_mode = 2
+text = "@Kenney"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=849558750]
+layout_mode = 2
+text = "@freesound_community"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=1112735873]
+layout_mode = 2
+text = "@MUSICHOLDER"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=1944597126]
+layout_mode = 2
+text = "@Lumora_Studios"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=240754201]
+layout_mode = 2
+text = "@Driken5482"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=1107409015]
+layout_mode = 2
+text = "@Universfield"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=1375356540]
+layout_mode = 2
+text = "@DavidDumaisAudio"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=356419241]
+layout_mode = 2
+text = "@u_fe12rqkbth"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label10" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=563653145]
+layout_mode = 2
+text = "@gargamel10"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label11" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=1505432235]
+layout_mode = 2
+text = "@PoorArtistt"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label12" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=981967669]
+layout_mode = 2
+text = "@ZenoWaves"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label13" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=837211791]
+layout_mode = 2
+text = "@Nahtt"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label14" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=1681327247]
+layout_mode = 2
+text = "@CryptologyMedia"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label15" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=1177122330]
+layout_mode = 2
+text = "@dash4k"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Scroll/VBoxContainer" unique_id=737860989]
+layout_mode = 2
+
+[node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer3" unique_id=1593396827]
+layout_mode = 2
+text = "Music credits"
+label_settings = SubResource("LabelSettings_0la8h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer3" unique_id=54849402]
+layout_mode = 2
+text = "@xDeviruchi"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Scroll/VBoxContainer/VBoxContainer3" unique_id=131347193]
+layout_mode = 2
+text = "@dash4k"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="Scroll/VBoxContainer" unique_id=312271656]
+layout_mode = 2
+
+[node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=98707382]
+layout_mode = 2
+text = "graphic Art Credits"
+label_settings = SubResource("LabelSettings_0la8h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1556860057]
+layout_mode = 2
+text = "@ZeggyGames"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1883425172]
+layout_mode = 2
+text = "@Fellor"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1398239572]
+layout_mode = 2
+text = "@Inkfire"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1549863879]
+layout_mode = 2
+text = "@CaptainSkolot"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=992032545]
+layout_mode = 2
+text = "@Kauzz"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=499348837]
+layout_mode = 2
+text = "@Admurin"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1854360803]
+layout_mode = 2
+text = "@ansimuz"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label10" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=260930037]
+layout_mode = 2
+text = "@yeaylow"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label11" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1246929964]
+layout_mode = 2
+text = "@galihthecreator"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=122089190]
+layout_mode = 2
+text = "@dash4k"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="Scroll/VBoxContainer" unique_id=613959810]
+layout_mode = 2
+
+[node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer5" unique_id=903431871]
+layout_mode = 2
+text = "honorable mention"
+label_settings = SubResource("LabelSettings_0la8h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer5" unique_id=262062848]
+layout_mode = 2
+text = "The love of my life, Dev 💕"
 label_settings = SubResource("LabelSettings_n5733")
 horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="Scroll/VBoxContainer" unique_id=276086384]
 layout_mode = 2
-text = "I love you so much Dev ❤︎"
+text = "P.S. I love you so much Dev..."
 label_settings = SubResource("LabelSettings_n5733")
 horizontal_alignment = 1
 

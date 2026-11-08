@@ -1,7 +1,7 @@
 extends Node2D
 
 var camera: Camera2D = null
-@onready var knight: CharacterBody2D = $Enemies/Knight
+@onready var knight: CharacterBody2D = $Knight
 @onready var ground_10: TileMapLayer = $TileMapLayers/Ground_10
 @onready var escape_ground: TileMapLayer = $TileMapLayers/EscapeGround
 @onready var back_ground_music: AudioStreamPlayer = $BackGroundMusic

@@ -315,19 +315,19 @@ sources/0 = SubResource("TileSetAtlasSource_xt6n6")
 [sub_resource type="Resource" id="Resource_7ic8x"]
 script = ExtResource("10_gr4fq")
 name = "MainCharacter"
-text = "Yo..."
+text = "Amigos or enemigos...?"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_xknst"]
 script = ExtResource("10_gr4fq")
 name = "Knight"
-text = "GTFO."
+text = "Any last word?"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_8u17l"]
 script = ExtResource("10_gr4fq")
 name = "MainCharacter"
-text = "What's your problem bro..."
+text = "Oh no..."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_1nynl"]
@@ -351,7 +351,7 @@ metadata/_custom_type_script = "uid://b4teuu7vbmney"
 [sub_resource type="Resource" id="Resource_260t4"]
 script = ExtResource("10_gr4fq")
 name = "MainCharacter"
-text = "Is it a count down...?"
+text = "Is it a countdown...?"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_1fr4m"]
@@ -363,13 +363,13 @@ metadata/_custom_type_script = "uid://b4teuu7vbmney"
 [sub_resource type="Resource" id="Resource_stbjj"]
 script = ExtResource("10_gr4fq")
 name = "MainCharacter"
-text = "I'm so dead... am I...?"
+text = "I'm so dead... aren’t I...?"
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_f2h76"]
 script = ExtResource("10_gr4fq")
 name = "Knight"
-text = "YNTKTS..."
+text = "You are about to be."
 metadata/_custom_type_script = "uid://b4teuu7vbmney"
 
 [sub_resource type="Resource" id="Resource_ajgg7"]
@@ -414,10 +414,6 @@ tile_set = SubResource("TileSet_8prkv")
 [node name="EscapeGround" parent="TileMapLayers" parent_id_path=PackedInt32Array(876128550) index="4" unique_id=1577554971 instance=ExtResource("4_oy882")]
 tile_map_data = PackedByteArray("AACIAAYAAAACAAEAAACUAAYAAAACAAEAAACgAAYAAAACAAEAAACsAAYAAAACAAEAAAC4AAYAAAACAAEAAADEAAYAAAACAAEAAAA=")
 
-[node name="Knight" parent="Enemies" parent_id_path=PackedInt32Array(173096359) index="0" unique_id=187167799 instance=ExtResource("4_y10e4")]
-position = Vector2(1710, 12)
-scale = Vector2(2, 2)
-
 [node name="DialogueTriggerZone" parent="DialogueTriggerZones" parent_id_path=PackedInt32Array(1542699451) index="0" unique_id=117304563 instance=ExtResource("9_4wjtf")]
 position = Vector2(1660, -93)
 scale = Vector2(2, 2)
@@ -448,6 +444,10 @@ position = Vector2(1786, 64)
 
 [node name="Bushes2" parent="Extras" index="2" unique_id=424403714 instance=ExtResource("10_8prkv")]
 position = Vector2(1898, 64)
+
+[node name="Knight" parent="." index="17" unique_id=187167799 instance=ExtResource("4_y10e4")]
+position = Vector2(1765, 13)
+scale = Vector2(2, 2)
 
 [connection signal="body_entered" from="DialogueTriggerZones/DialogueTriggerZone" to="." method="_on_dialogue_trigger_zone_body_entered"]
 [connection signal="tree_exited" from="DialogueTriggerZones/DialogueTriggerZone" to="." method="_on_dialogue_trigger_zone_tree_exited"]
