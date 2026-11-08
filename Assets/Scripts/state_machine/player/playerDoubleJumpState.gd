@@ -20,6 +20,14 @@ func exit() -> void:
 
 
 func physics_update(_delta: float) -> void:
+	if Input.is_action_just_pressed("jump"):
+		if character.on_traverse_area:
+			state_machine.transition_to("traverseclimbidle")
+			return
+		if character.at_ledge_top:
+			state_machine.transition_to("ledgeclimb")
+			return
+
 	var direction := Input.get_axis("move_left", "move_right")
 	character.change_direction(direction)
 
