@@ -4,7 +4,7 @@
 [ext_resource type="StyleBox" uid="uid://cu4v1eqrjq67l" path="res://Assets/Treses/new_style_box_flat1.tres" id="1_yrtse"]
 [ext_resource type="FontFile" uid="uid://bcq3if8nwty1e" path="res://Assets/Fonts/Kenney Mini Square.ttf" id="2_1oluy"]
 [ext_resource type="FontFile" uid="uid://b8l3wnat7ewjs" path="res://Assets/Fonts/Kenney Future.ttf" id="3_lh3da"]
-[ext_resource type="Texture2D" uid="uid://c45cv2ux0ygay" path="res://icon.svg" id="4_bowhd"]
+[ext_resource type="Texture2D" uid="uid://cjsie4wg1ugi8" path="res://icon.svg" id="4_bowhd"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n5733"]
 
