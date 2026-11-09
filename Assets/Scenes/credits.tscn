@@ -85,7 +85,7 @@ vertical_alignment = 1
 
 [node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer" unique_id=471194134]
 layout_mode = 2
-text = "@dash4K"
+text = "@dash4k"
 label_settings = SubResource("LabelSettings_n5733")
 horizontal_alignment = 1
 
@@ -98,12 +98,6 @@ text = "Sound Effects"
 label_settings = SubResource("LabelSettings_0la8h")
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=2135850415]
-layout_mode = 2
-text = "@Kenney"
-label_settings = SubResource("LabelSettings_n5733")
-horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=849558750]
 layout_mode = 2
@@ -215,6 +209,12 @@ label_settings = SubResource("LabelSettings_0la8h")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Label1" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1503533591]
+layout_mode = 2
+text = "@Kenney"
+label_settings = SubResource("LabelSettings_n5733")
+horizontal_alignment = 1
+
 [node name="Label2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1556860057]
 layout_mode = 2
 text = "@ZeggyGames"
@@ -229,13 +229,13 @@ horizontal_alignment = 1
 
 [node name="Label5" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1398239572]
 layout_mode = 2
-text = "@Inkfire"
+text = "@JordanGuillou"
 label_settings = SubResource("LabelSettings_n5733")
 horizontal_alignment = 1
 
 [node name="Label6" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1549863879]
 layout_mode = 2
-text = "@CaptainSkolot"
+text = "@RehanDev"
 label_settings = SubResource("LabelSettings_n5733")
 horizontal_alignment = 1
 
@@ -265,7 +265,7 @@ horizontal_alignment = 1
 
 [node name="Label11" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=1246929964]
 layout_mode = 2
-text = "@galihthecreator"
+text = "@Galih"
 label_settings = SubResource("LabelSettings_n5733")
 horizontal_alignment = 1
 
