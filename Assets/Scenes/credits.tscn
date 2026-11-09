@@ -3,10 +3,20 @@
 [ext_resource type="Script" uid="uid://bas6b4pmgcfex" path="res://Assets/Scripts/credits.gd" id="1_u8ubb"]
 [ext_resource type="FontFile" uid="uid://c4fbg5kk7ul1d" path="res://Assets/Fonts/Kenney Rocket Square.ttf" id="2_lj8af"]
 [ext_resource type="FontFile" uid="uid://c68fqy2smjk54" path="res://Assets/Fonts/Kenney Pixel.ttf" id="3_0la8h"]
+[ext_resource type="FontFile" uid="uid://2735d1mdn0uv" path="res://Assets/Fonts/Kenney Future Narrow.ttf" id="3_tvk8m"]
 [ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="4_l20o5"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0la8h"]
 font = ExtResource("2_lj8af")
+font_size = 12
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 12
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e8vu4"]
+font = ExtResource("3_tvk8m")
 font_size = 12
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
@@ -67,8 +77,9 @@ layout_mode = 2
 
 [node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer" unique_id=1892744558]
 layout_mode = 2
-text = "anyelir biru studio"
-label_settings = SubResource("LabelSettings_0la8h")
+text = "Eternal Carnation
+Game Studio"
+label_settings = SubResource("LabelSettings_e8vu4")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -83,7 +94,7 @@ layout_mode = 2
 
 [node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer2" unique_id=2117982625]
 layout_mode = 2
-text = "SFX cREDITS"
+text = "Sound Effects"
 label_settings = SubResource("LabelSettings_0la8h")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -177,7 +188,7 @@ layout_mode = 2
 
 [node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer3" unique_id=1593396827]
 layout_mode = 2
-text = "Music credits"
+text = "Musics"
 label_settings = SubResource("LabelSettings_0la8h")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -199,7 +210,7 @@ layout_mode = 2
 
 [node name="Title2" type="Label" parent="Scroll/VBoxContainer/VBoxContainer4" unique_id=98707382]
 layout_mode = 2
-text = "graphic Art Credits"
+text = "Graphics"
 label_settings = SubResource("LabelSettings_0la8h")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -282,7 +293,7 @@ horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="Scroll/VBoxContainer" unique_id=276086384]
 layout_mode = 2
-text = "P.S. I love you so much Dev..."
+text = "P.S. I love you so much Dev :D"
 label_settings = SubResource("LabelSettings_n5733")
 horizontal_alignment = 1
 
