@@ -2,9 +2,14 @@
 
 [ext_resource type="FontFile" uid="uid://c4fbg5kk7ul1d" path="res://Assets/Fonts/Kenney Rocket Square.ttf" id="1_6udtp"]
 [ext_resource type="Script" uid="uid://rsr6v5b5oi5c" path="res://Assets/Scripts/pause_menu.gd" id="1_kvkuv"]
+[ext_resource type="Shader" uid="uid://dtfp0c226am1p" path="res://Assets/Shaders/blur.gdshader" id="2_d7po0"]
 [ext_resource type="FontFile" uid="uid://bpehdsr53fyoq" path="res://Assets/Fonts/Kenney Rocket.ttf" id="2_dadan"]
 [ext_resource type="Theme" uid="uid://v47eit7ll8nh" path="res://Assets/Treses/new_theme.tres" id="3_48c7y"]
 [ext_resource type="StyleBox" uid="uid://wvcjj7uqy2rk" path="res://Assets/Treses/new_style_box_flat.tres" id="3_dadan"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7apeh"]
+shader = ExtResource("2_d7po0")
+shader_parameter/blur_amount = 4.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_n5733"]
 font = ExtResource("1_6udtp")
@@ -30,6 +35,7 @@ grow_vertical = 2
 script = ExtResource("1_kvkuv")
 
 [node name="Panel" type="Panel" parent="." unique_id=1504420011]
+material = SubResource("ShaderMaterial_7apeh")
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
