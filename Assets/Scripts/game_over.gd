@@ -1,6 +1,6 @@
 extends Control
 
-@onready var panel: Panel = $Panel
+@onready var panel: Panel = $BlurPanel
 var tween: Tween = null
 
 func _ready() -> void:
