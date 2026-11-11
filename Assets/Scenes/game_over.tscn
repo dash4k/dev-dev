@@ -2,9 +2,16 @@
 
 [ext_resource type="FontFile" uid="uid://c4fbg5kk7ul1d" path="res://Assets/Fonts/Kenney Rocket Square.ttf" id="1_302cm"]
 [ext_resource type="Script" uid="uid://5jgl6s65bswo" path="res://Assets/Scripts/game_over.gd" id="1_uvs0b"]
+[ext_resource type="Shader" uid="uid://dtfp0c226am1p" path="res://Assets/Shaders/blur.gdshader" id="2_eg02k"]
 [ext_resource type="Theme" uid="uid://v47eit7ll8nh" path="res://Assets/Treses/new_theme.tres" id="2_uvs0b"]
 [ext_resource type="FontFile" uid="uid://bpehdsr53fyoq" path="res://Assets/Fonts/Kenney Rocket.ttf" id="3_eg02k"]
 [ext_resource type="StyleBox" uid="uid://wvcjj7uqy2rk" path="res://Assets/Treses/new_style_box_flat.tres" id="4_j1l6g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uvs0b"]
+shader = ExtResource("2_eg02k")
+shader_parameter/blur_amount = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eg02k"]
 
 [sub_resource type="Theme" id="Theme_cavjt"]
 
@@ -31,7 +38,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_uvs0b")
 
-[node name="Panel" type="Panel" parent="." unique_id=227800308]
+[node name="BlurPanel" type="Panel" parent="." unique_id=1945620551]
+material = SubResource("ShaderMaterial_uvs0b")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eg02k")
+
+[node name="Panel" type="Panel" parent="BlurPanel" unique_id=227800308]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -47,7 +64,7 @@ grow_vertical = 2
 theme = SubResource("Theme_cavjt")
 theme_override_styles/panel = SubResource("StyleBoxFlat_ulc11")
 
-[node name="Title" type="Label" parent="Panel" unique_id=349547072]
+[node name="Title" type="Label" parent="BlurPanel/Panel" unique_id=349547072]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -62,7 +79,7 @@ label_settings = SubResource("LabelSettings_2iypb")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=159014384]
+[node name="VBoxContainer" type="VBoxContainer" parent="BlurPanel/Panel" unique_id=159014384]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -77,7 +94,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 5
 
-[node name="Restart" type="Button" parent="Panel/VBoxContainer" unique_id=1392635106]
+[node name="Restart" type="Button" parent="BlurPanel/Panel/VBoxContainer" unique_id=1392635106]
 process_mode = 3
 layout_mode = 2
 size_flags_vertical = 3
@@ -91,7 +108,7 @@ theme_override_styles/hover = ExtResource("4_j1l6g")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_gu83f")
 text = "restart"
 
-[node name="MainMenu" type="Button" parent="Panel/VBoxContainer" unique_id=1800639949]
+[node name="MainMenu" type="Button" parent="BlurPanel/Panel/VBoxContainer" unique_id=1800639949]
 process_mode = 3
 layout_mode = 2
 size_flags_vertical = 3
@@ -105,7 +122,7 @@ theme_override_styles/hover = ExtResource("4_j1l6g")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_gu83f")
 text = "Back To Main Menu"
 
-[node name="Quit" type="Button" parent="Panel/VBoxContainer" unique_id=1841048032]
+[node name="Quit" type="Button" parent="BlurPanel/Panel/VBoxContainer" unique_id=1841048032]
 process_mode = 3
 layout_mode = 2
 size_flags_vertical = 3
@@ -119,6 +136,6 @@ theme_override_styles/hover = ExtResource("4_j1l6g")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_gu83f")
 text = "exit game"
 
-[connection signal="pressed" from="Panel/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="BlurPanel/Panel/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="BlurPanel/Panel/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="BlurPanel/Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

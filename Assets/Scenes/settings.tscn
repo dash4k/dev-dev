@@ -6,6 +6,7 @@
 [ext_resource type="StyleBox" uid="uid://wvcjj7uqy2rk" path="res://Assets/Treses/new_style_box_flat.tres" id="3_kskr8"]
 [ext_resource type="FontFile" uid="uid://c4fbg5kk7ul1d" path="res://Assets/Fonts/Kenney Rocket Square.ttf" id="4_wj3io"]
 [ext_resource type="FontFile" uid="uid://dlr6lutvjxoc0" path="res://Assets/Fonts/Kenney Mini Square Mono.ttf" id="5_hb0pr"]
+[ext_resource type="Shader" uid="uid://dtfp0c226am1p" path="res://Assets/Shaders/blur.gdshader" id="5_uoab5"]
 [ext_resource type="PackedScene" uid="uid://8gbmm7sequhe" path="res://Assets/Scenes/input_button.tscn" id="6_kskr8"]
 [ext_resource type="PackedScene" uid="uid://puh6lmm5leda" path="res://Assets/Scenes/audio_input.tscn" id="7_7ffnl"]
 
@@ -13,6 +14,12 @@
 bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ffnl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7po0"]
+shader = ExtResource("5_uoab5")
+shader_parameter/blur_amount = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_phrah"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_uoab5"]
 font = ExtResource("4_wj3io")
@@ -108,12 +115,14 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_7ffnl")
 text = "Back"
 
 [node name="Contents" type="Panel" parent="CanvasLayer" unique_id=337268257]
+material = SubResource("ShaderMaterial_d7po0")
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -260.0
 offset_bottom = 180.0
 grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_phrah")
 
 [node name="Audio" type="VBoxContainer" parent="CanvasLayer/Contents" unique_id=250063881]
 visible = false
