@@ -13,11 +13,17 @@ func _exit_tree() -> void:
 
 
 func show_panel() -> void:
+	var mat := panel.material as ShaderMaterial
 	panel.show()
 	panel.modulate.a = 0.0
 
 	tween = create_tween()
-	tween.tween_property(panel, "modulate:a", 1.0, 2.5)
+	tween.tween_property(panel, "modulate:a", 1.0, 2)
+	mat.set_shader_parameter("blur_amount", 0.0)
+
+	await tween.finished
+	tween = create_tween()
+	tween.tween_property(mat, "shader_parameter/blur_amount", 4.0, 3.0)
 
 
 func _on_restart_pressed() -> void:
