@@ -37,7 +37,6 @@ The default controls use keyboard keys, but you can remap each input in the sett
 
 ## Licenses
 * **Code License:** [MIT License](LICENSE)
-* **Third-Party Assets:**
 
 ## Credits
 
